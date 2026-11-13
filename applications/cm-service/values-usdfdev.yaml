@@ -16,10 +16,7 @@ config:
     hostname: "rsp-db-rw.postgres-db"
     echo: false
   features:
-    API_V1: 0
     API_V2: 1
-    WEBAPP_V1: 0
-    DAEMON_V1: 0
     DAEMON_V2: 1
     DAEMON_CAMPAIGNS: 1
     DAEMON_NODES: 1
@@ -43,10 +40,8 @@ config:
     mountPath: "/sdf/group/rubin/repo"
     repositories:
       "dp2_prep": "/sdf/group/rubin/repo/dp2_prep"
-      "/repo/main": "/sdf/group/rubin/repo/main/butler.yaml"
-      "/repo/main+sasquatch_dev": "/sdf/group/rubin/repo/main/butler+sasquatch_dev.yaml"
-      "/repo/embargo": "s3://embargo@rubin-summit-users/butler.yaml"
-      "/repo/embargo+sasquatch_dev": "s3://embargo@rubin-summit-users/butler+sasquatch_dev.yaml"
+      "embargo_future": "s3://embargo@rubin-summit-users/butler_future.yaml"
+      "main_future": "/sdf/group/rubin/repo/main/butler_future.yaml"
     repository_index: "/sdf/home/l/lsstsvc1/.lsst/data-repos.cmservice-dev.yaml"
     authentication_file: "/sdf/home/l/lsstsvc1/.lsst/db-auth.cmservice-dev.yaml"
   htcondor:
@@ -68,7 +63,7 @@ backend:
   prefix: "/api"
   docsPath: "/docs"
   image:
-    tag: "0.9.3"
+    tag: "tickets-DM-57422-reject_failed"
     pullPolicy: Always
 
 ingress:
