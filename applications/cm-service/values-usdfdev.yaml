@@ -68,7 +68,7 @@ backend:
   prefix: "/api"
   docsPath: "/docs"
   image:
-    tag: "0.9.3"
+    tag: "tickets-DM-56962-kafka_trigger"
     pullPolicy: Always
 
 ingress:
