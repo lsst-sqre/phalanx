@@ -36,8 +36,6 @@ config:
     servers:
       ppdbtap:
         enabled: true
-        schemas:
-          - "ppdb"
       ssotap:
         enabled: true
       tap:
