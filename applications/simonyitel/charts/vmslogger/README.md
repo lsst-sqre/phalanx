@@ -7,7 +7,7 @@ VMS loggers that record VMS telemetry and push the files to the LFA
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | affinity | object | `{}` | Affinity rules for the logger pods |
-| command | list | `["vmslogger"]` | Command used to start the logger. The device name and config file arguments are appended automatically. |
+| command | list | `[]` | Command used to start the logger. The device name and config file arguments are appended automatically. |
 | image.pullPolicy | string | `"Always"` | The policy to apply when pulling an image for deployment |
 | image.repository | string | `""` | The Docker registry name of the container image to run vmslogger in |
 | image.revision | int | `nil` | The cycle revision to add to the image tag |

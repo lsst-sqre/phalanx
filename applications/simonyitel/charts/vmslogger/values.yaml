@@ -10,8 +10,7 @@ image:
 
 # -- Command used to start the logger. The device name and config file
 # arguments are appended automatically.
-command:
-  - vmslogger
+command: []
 
 # -- Name of the key in the namespace secret holding the LFA S3 credentials
 lfaCredentialsKey: lfa-credentials.ini

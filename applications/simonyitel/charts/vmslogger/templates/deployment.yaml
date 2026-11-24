@@ -45,27 +45,15 @@ spec:
         - name: vmslogger
           image: {{ include "vmslogger.image" $ }}
           imagePullPolicy: {{ $.Values.image.pullPolicy }}
-          {{- if $.Values.install.enabled }}
-            command:
-              - /bin/bash
-              - -c
-            args:
-              - |
-                set -euo pipefail
-                pip install --no-deps "git+{{ $.Values.install.repo }}@{{ required "install.ref must be set" $.Values.install.ref }}"
-                {{- with $.Values.install.extraPackages }}
-                pip install {{ join " " . }}
-                {{- end }}
-                exec vmslogger {{ .device }} --config-file /etc/vmslogger/config.yaml
-            {{- else }}
+            {{- if $.Values.command }}
             command:
               {{- toYaml $.Values.command | nindent 12 }}
+            {{- end }}
             args:
               - {{ .device | quote }}
               - --config-file
               - /etc/vmslogger/config.yaml
-            {{- end }}
-          envFrom:
+            envFrom:
             - configMapRef:
                 name: csc-env-config
           env:

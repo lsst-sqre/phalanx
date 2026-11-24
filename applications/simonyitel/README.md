@@ -47,7 +47,7 @@ Deployment for the Simonyi Survey Telescope CSCs
 | vmslogger.enabled | bool | `false` | Enable the VMS loggers |
 | wfoods.enabled | bool | `false` | Enable the WFOODS simulator CSC |
 | vmslogger.affinity | object | `{}` | Affinity rules for the logger pods |
-| vmslogger.command | list | `["vmslogger"]` | Command used to start the logger. The device name and config file arguments are appended automatically. |
+| vmslogger.command | list | `[]` | Command used to start the logger. The device name and config file arguments are appended automatically. |
 | vmslogger.image.pullPolicy | string | `"Always"` | The policy to apply when pulling an image for deployment |
 | vmslogger.image.repository | string | `""` | The Docker registry name of the container image to run vmslogger in |
 | vmslogger.image.revision | int | `nil` | The cycle revision to add to the image tag |
