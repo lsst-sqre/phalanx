@@ -1,0 +1,15 @@
+{{- range .Values.loggers }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: vmslogger-{{ .name }}-data
+  namespace: {{ $.Values.global.controlSystem.appNamespace }}
+spec:
+  accessModes:
+    - {{ $.Values.storage.accessMode | quote }}
+  storageClassName: {{ $.Values.storage.storageClass }}
+  resources:
+    requests:
+      storage: {{ $.Values.storage.claimSize }}
+{{- end }}

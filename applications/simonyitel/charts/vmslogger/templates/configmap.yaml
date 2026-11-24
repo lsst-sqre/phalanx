@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vmslogger-config
+  namespace: {{ .Values.global.controlSystem.appNamespace }}
+data:
+  config.yaml: |
+    logger:
+      {{- toYaml .Values.logger | nindent 6 }}
+    s3:
+      endpoint: {{ .Values.global.controlSystem.s3EndpointUrl | quote }}
+      {{- toYaml .Values.s3 | nindent 6 }}
