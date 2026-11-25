@@ -5,11 +5,6 @@ cadc-tap:
     kafka:
       enabled: true
 
-    urlRewrite:
-      enabled: true
-      rules:
-        - "ivoa.ObsCore:access_url"
-
   cloudsql:
     enabled: true
     instanceConnectionName: "science-platform-int-dc5d:us-central1:science-platform-int-8f439af2"

@@ -183,6 +183,10 @@ config:
   # Requires `cloudsql.enabled` and a separate `gcsUploadBucket`.
   gcsUploadWorkloadIdentity: false
 
+  # -- Whether to use signed URLs for the results and inline uploads.
+  # Only used when `gcsBucketType` is GCS
+  gcsSignedResults: false
+
   # -- Data Database name
   database: "dp2"
 
