@@ -26,7 +26,7 @@ IVOA TAP service
 | config.bigquery.geoPointTables | list | DiaObject, DiaSource and DiaForcedSource in `config.bigquery.schema` | TAP names of the tables that have a `geo_point` column. Spatial queries on these tables use `geo_point` so that BigQuery can use the clustering on it. Other tables build the point from their own columns. |
 | config.bigquery.image.pullPolicy | string | `"IfNotPresent"` | Pull policy for the TAP image |
 | config.bigquery.image.repository | string | `"ghcr.io/lsst-sqre/lsst-tap-service"` | TAP image to use |
-| config.bigquery.image.tag | string | `"3.33.2"` | Tag of TAP image to use |
+| config.bigquery.image.tag | string | `"3.34.0"` | Tag of TAP image to use |
 | config.bigquery.project | string | None, must be set if backend is `bigquery` | BigQuery project ID |
 | config.bigquery.schema | string | `""` | Schema name for table mappings (optional) |
 | config.bigquery.tableMappings | list | `[]` | Table name mappings for query rewriting (as visible:backend pairs). There is no built-in default mapping for any table, so every table queryable through this schema must have an entry here. Example: ["ppdb.mpc_orbits:`ppdb-dev-5c07.ppdb_public.mpc_orbits`"] |
@@ -37,6 +37,7 @@ IVOA TAP service
 | config.gcsBucket | string | `"async-results.lsst.codes"` | Name of GCS bucket in which to store results |
 | config.gcsBucketType | string | `"GCS"` | GCS bucket type (GCS or S3) |
 | config.gcsBucketUrl | string | `"https://storage.googleapis.com"` | Base URL for results stored in GCS bucket |
+| config.gcsSignedResults | bool | `false` | Whether to use signed URLs for the results and inline uploads. Only used when `gcsBucketType` is GCS |
 | config.gcsUploadBucket | string | Same as `gcsBucket` | Name of the bucket in which to store uploaded tables. Must be the same type as `gcsBucket`. |
 | config.gcsUploadWorkloadIdentity | bool | `false` | Access the upload bucket as the pod's Workload Identity (`cloudsql.serviceAccount`) instead of the `google_creds.json`. Requires `cloudsql.enabled` and a separate `gcsUploadBucket`. |
 | config.googleCredentialsEnabled | bool | `true` | Whether to mount the `google_creds.json` service account credentials. Only needed when `gcsBucketType` is GCS. |
@@ -60,12 +61,12 @@ IVOA TAP service
 | config.pg.host | string | None, must be set if backend is `pg` | Host to connect to |
 | config.pg.image.pullPolicy | string | `"IfNotPresent"` | Pull policy for the TAP image |
 | config.pg.image.repository | string | `"ghcr.io/lsst-sqre/lsst-tap-service"` | TAP image to use |
-| config.pg.image.tag | string | `"3.33.2"` | Tag of TAP image to use. |
+| config.pg.image.tag | string | `"3.34.0"` | Tag of TAP image to use. |
 | config.pg.username | string | None, must be set if backend is `pg` | Username to connect with |
 | config.qserv.host | string | `"mock-db:3306"` (the mock QServ) | QServ hostname:port to connect to |
 | config.qserv.image.pullPolicy | string | `"IfNotPresent"` | Pull policy for the TAP image |
 | config.qserv.image.repository | string | `"ghcr.io/lsst-sqre/lsst-tap-service"` | TAP image to use |
-| config.qserv.image.tag | string | `"3.33.2"` | Tag of TAP image to use |
+| config.qserv.image.tag | string | `"3.34.0"` | Tag of TAP image to use |
 | config.qserv.jdbcParams | string | `""` | Extra JDBC connection parameters |
 | config.qserv.passwordEnabled | bool | false | Whether the Qserv database is password protected. Only used for direct-to-Qserv execution (`config.kafka.enabled: false`). |
 | config.qserv.schemaMappings | string | `""` | Schema name mappings: comma-separated list of user_schema:internal_schema pairs. Example: "dp1:dp1_pilot" dp1 queries execute against dp1_pilot. |

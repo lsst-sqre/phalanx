@@ -10,6 +10,9 @@ cadc-tap:
         jobStatus: "lsst.ppdbtap.job-status"
         jobDelete: "lsst.ppdbtap.job-delete"
 
+    gcsBucket: "rubin-tap-results-dev-us"
+    gcsSignedResults: true
+    googleCredentialsEnabled: false
     gcsUploadBucket: "rubin-tap-uploads-dev-us"
     gcsUploadWorkloadIdentity: true
 

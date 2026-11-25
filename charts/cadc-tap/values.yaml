@@ -76,7 +76,7 @@ config:
       pullPolicy: "IfNotPresent"
 
       # -- Tag of TAP image to use.
-      tag: "3.33.2"
+      tag: "3.34.0"
 
   qserv:
     # -- QServ hostname:port to connect to
@@ -105,7 +105,7 @@ config:
       pullPolicy: "IfNotPresent"
 
       # -- Tag of TAP image to use
-      tag: "3.33.2"
+      tag: "3.34.0"
 
     # -- Whether the Qserv database is password protected. Only used for
     # direct-to-Qserv execution (`config.kafka.enabled: false`).
@@ -152,7 +152,7 @@ config:
       pullPolicy: "IfNotPresent"
 
       # -- Tag of TAP image to use
-      tag: "3.33.2"
+      tag: "3.34.0"
 
   # -- Address to a MySQL database containing TAP schema data
   tapSchemaAddress: "cadc-tap-schema-db:3306"
@@ -182,6 +182,10 @@ config:
   # (`cloudsql.serviceAccount`) instead of the `google_creds.json`.
   # Requires `cloudsql.enabled` and a separate `gcsUploadBucket`.
   gcsUploadWorkloadIdentity: false
+
+  # -- Whether to use signed URLs for the results and inline uploads.
+  # Only used when `gcsBucketType` is GCS
+  gcsSignedResults: false
 
   # -- Data Database name
   database: "dp2"

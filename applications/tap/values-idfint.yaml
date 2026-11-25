@@ -2,13 +2,14 @@ cadc-tap:
   replicaCount: 4
 
   config:
+    gcsBucket: "rubin-tap-results-int-us"
+    gcsSignedResults: true
+    googleCredentialsEnabled: false
+    gcsUploadBucket: "rubin-tap-uploads-int-us"
+    gcsUploadWorkloadIdentity: true
+
     kafka:
       enabled: true
-
-    urlRewrite:
-      enabled: true
-      rules:
-        - "ivoa.ObsCore:access_url"
 
     qserv:
       tableMappings:
