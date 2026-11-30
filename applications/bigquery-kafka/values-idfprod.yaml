@@ -1,5 +1,5 @@
 config:
-  bigqueryProject: "ppdb-prod"
+  bigqueryProject: "ppdb-prod-84a4"
   bigqueryJobProject: "science-platform-stable-6994"
   bigqueryUploadProject: "science-platform-stable-6994"
   bigqueryLocation: "US"

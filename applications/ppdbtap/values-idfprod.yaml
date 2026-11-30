@@ -15,7 +15,7 @@ cadc-tap:
     gcsUploadWorkloadIdentity: true
 
     bigquery:
-      project: "ppdb-prod"
+      project: "ppdb-prod-84a4"
       dataset: "ppdb_public"
 
       upload:
@@ -27,15 +27,15 @@ cadc-tap:
         - "ppdb.DiaForcedSource"
 
       tableMappings:
-        - "ppdb.DiaObject:`ppdb-prod.ppdb_public.DiaObject`"
-        - "ppdb.DiaSource:`ppdb-prod.ppdb_public.DiaSource`"
-        - "ppdb.DiaForcedSource:`ppdb-prod.ppdb_public.DiaForcedSource`"
-        - "ppdb.SSObservation:`ppdb-prod.ppdb_public.SSObservation`"
-        - "ppdb.NearbySSO:`ppdb-prod.ppdb_public.NearbySSO`"
-        - "ppdb.SSObject:`ppdb-prod.ppdb_public.SSObject`"
-        - "ppdb.mpc_orbits:`ppdb-prod.ppdb_public.mpc_orbits`"
-        - "ppdb.current_identifications:`ppdb-prod.ppdb_public.current_identifications`"
-        - "ppdb.numbered_identifications:`ppdb-prod.ppdb_public.numbered_identifications`"
+        - "ppdb.DiaObject:`ppdb-prod-84a4.ppdb_public.DiaObject`"
+        - "ppdb.DiaSource:`ppdb-prod-84a4.ppdb_public.DiaSource`"
+        - "ppdb.DiaForcedSource:`ppdb-prod-84a4.ppdb_public.DiaForcedSource`"
+        - "ppdb.SSObservation:`ppdb-prod-84a4.ppdb_public.SSObservation`"
+        - "ppdb.NearbySSO:`ppdb-prod-84a4.ppdb_public.NearbySSO`"
+        - "ppdb.SSObject:`ppdb-prod-84a4.ppdb_public.SSObject`"
+        - "ppdb.mpc_orbits:`ppdb-prod-84a4.ppdb_public.mpc_orbits`"
+        - "ppdb.current_identifications:`ppdb-prod-84a4.ppdb_public.current_identifications`"
+        - "ppdb.numbered_identifications:`ppdb-prod-84a4.ppdb_public.numbered_identifications`"
 
   cloudsql:
     enabled: true
