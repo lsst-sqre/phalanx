@@ -639,7 +639,7 @@ config:
         databasePasswordKey: "obsforgetap-database-password"
       ppdbtap:
         enabled: false
-        schemaVersion: "releases/w.2026.48"
+        schemaVersion: "releases/PPDB-deploy-v1"
         schemas:
           - "ppdb"
         databaseUrl: "postgresql://ppdbtap@127.0.0.1:5432/ppdbtap"
