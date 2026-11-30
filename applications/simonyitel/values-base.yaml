@@ -466,7 +466,10 @@ vmslogger:
     revision: 2
   enabled: true
   command:
-  - vmslogger
+  - /bin/bash
+  - -c
+  - sleep infinity
+
   s3:
     bucket_name: rubinobs-lfa-ls
   loggers:
