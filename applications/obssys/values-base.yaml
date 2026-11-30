@@ -20,7 +20,7 @@ atqueue:
     repository: ts-dockerhub.lsst.org/scriptqueue
   env:
     DAF_BUTLER_REPOSITORY_INDEX: /project/data-repos.yaml
-    RUN_ARG: 2 --state enabled
+    RUN_ARG: 2 --state enabled --standard /net/obs-env/auto_base_packages/ts_standardscripts/python/lsst/ts/standardscripts/data/atqueue/ --external /net/obs-env/auto_base_packages/ts_externalscripts/python/lsst/ts/externalscripts/data/atqueue/
     USER_USERNAME: user
     IMAGE_SERVER_URL: http://lsstcam-mcm.ls.lsst.org
     AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
@@ -110,7 +110,7 @@ mtqueue:
     repository: ts-dockerhub.lsst.org/scriptqueue
   env:
     DAF_BUTLER_REPOSITORY_INDEX: /project/data-repos.yaml
-    RUN_ARG: 1 --state enabled
+    RUN_ARG: 1 --state enabled --standard /net/obs-env/auto_base_packages/ts_standardscripts/python/lsst/ts/standardscripts/data/mtqueue/ --external /net/obs-env/auto_base_packages/ts_externalscripts/python/lsst/ts/externalscripts/data/mtqueue/
     USER_USERNAME: user
     IMAGE_SERVER_URL: http://lsstcam-mcm.ls.lsst.org
     AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
