@@ -465,11 +465,6 @@ vmslogger:
     repository: ts-dockerhub.lsst.org/vms_logger
     revision: 2
   enabled: true
-  command:
-  - /bin/bash
-  - -c
-  - sleep infinity
-
   s3:
     bucket_name: rubinobs-lfa-ls
   loggers:

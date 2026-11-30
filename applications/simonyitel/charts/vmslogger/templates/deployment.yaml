@@ -49,14 +49,12 @@ spec:
           command:
             {{- toYaml $.Values.command | nindent 12 }}
           {{- end }}
-          args:
-            - {{ .device | quote }}
-            - --config-file
-            - /etc/vmslogger/config.yaml
           envFrom:
           - configMapRef:
               name: csc-env-config
           env:
+            - name: RUN_ARG
+              value: {{ printf "%s --config-file /etc/vmslogger/config.yaml" .device | quote }}
             - name: LSST_KAFKA_SECURITY_PASSWORD
               valueFrom:
                 secretKeyRef:
