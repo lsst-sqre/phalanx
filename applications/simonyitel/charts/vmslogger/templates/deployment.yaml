@@ -34,6 +34,7 @@ spec:
           command:
             - /bin/sh
             - -c
+            - sleep infinity
             - cp /secrets-raw/aws-credentials.ini /secrets/aws-credentials.ini && chmod 0600 /secrets/aws-credentials.ini
           volumeMounts:
             - name: raw-secrets
