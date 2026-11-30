@@ -14,7 +14,7 @@ image:
 
   # -- Tag of image to use
   # @default -- The appVersion of the chart
-  tag: tickets-SSW-3082
+  tag: v0.4.0-alpha.2
 
 config:
   # -- Repertoire EFD database label
