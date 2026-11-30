@@ -8,10 +8,14 @@ config:
   metrics:
     enabled: true
   sentry:
-    enabled: false
+    enabled: true
   slack:
     enabled: false
   bigqueryMaxBytesBilled: 1000000000000
+fastWorker:
+  resources:
+    limits:
+      memory: "2Gi"
 slowWorker:
   autoscaling:
     maxReplicas: 50
