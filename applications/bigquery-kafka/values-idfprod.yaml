@@ -7,7 +7,7 @@ config:
   metrics:
     enabled: true
   sentry:
-    enabled: false
+    enabled: true
   slack:
     enabled: true
   bigqueryMaxBytesBilled: 1000000000000
