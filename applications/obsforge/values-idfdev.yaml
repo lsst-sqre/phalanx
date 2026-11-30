@@ -1,6 +1,6 @@
 image:
   pullPolicy: "Always"
-  tag: tickets-DM-57228
+  tag: tickets-DM-57275
 
 config:
   databaseUrl: "postgresql://obsforge@obsforge-db-dev.slac.stanford.edu:5432/obsdb"
