@@ -45,17 +45,17 @@ spec:
         - name: vmslogger
           image: {{ include "vmslogger.image" $ }}
           imagePullPolicy: {{ $.Values.image.pullPolicy }}
-            {{- if $.Values.command }}
-            command:
-              {{- toYaml $.Values.command | nindent 12 }}
-            {{- end }}
-            args:
-              - {{ .device | quote }}
-              - --config-file
-              - /etc/vmslogger/config.yaml
-            envFrom:
-            - configMapRef:
-                name: csc-env-config
+          {{- if $.Values.command }}
+          command:
+            {{- toYaml $.Values.command | nindent 12 }}
+          {{- end }}
+          args:
+            - {{ .device | quote }}
+            - --config-file
+            - /etc/vmslogger/config.yaml
+          envFrom:
+          - configMapRef:
+              name: csc-env-config
           env:
             - name: LSST_KAFKA_SECURITY_PASSWORD
               valueFrom:
