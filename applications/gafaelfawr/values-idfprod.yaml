@@ -55,19 +55,23 @@ config:
     enabled: true
 
   # User quota settings for services.
+  # Disabled for everyone except admins for the PPDB rollout.
   quota:
+    bypass:
+      - "g_admins"
     default:
       api:
-        herald: 250
-        hips: 1000
-        sia: 70
-        tap: 1000
-        vo-cutouts: 35
+        herald: 0
+        hips: 0
+        sia: 0
+        tap: 0
+        vo-cutouts: 0
       disk:
         "/home": 52428800000
       notebook:
-        cpu: 4.0
-        memory: 32
+        cpu: 0
+        memory: 0
+        spawn: false
       tap:
         qserv:
           concurrent: 12
