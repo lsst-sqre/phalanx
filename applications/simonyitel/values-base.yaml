@@ -462,7 +462,8 @@ mtvms-m2-sim:
 
 vmslogger:
   image:
-    repository: ts-dockerhub.lsst.org/vmslogger
+    repository: ts-dockerhub.lsst.org/vms_logger
+    revision: 2
   enabled: true
   command:
   - vmslogger
