@@ -684,13 +684,13 @@ wfoods:
 
 vmslogger:
   image:
-    repository: ts-dockerhub.lsst.org/vmslogger
-    revision: 0
-  enabled: true
+    repository: ts-dockerhub.lsst.org/vms_logger
+    revision: 2
+  enabled: false
   command:
   - vmslogger
   s3:
-    bucket_name: rubinobs-lfa-ls
+    bucket_name: rubinobs-lfa-cp
   loggers:
   - name: m1m3
     device: M1M3
