@@ -6,11 +6,12 @@ redis:
     storageClass: "wekafs--sdf-k8s01"
 
 config:
+  databaseUrl: postgresql://gafaelfawr@rsp-db-rw.postgres-db:5432/gafaelfawr
+  slackAlerts: true
+  updateSchema: true
+
   sentry:
     enabled: true
-  slackAlerts: true
-
-  databaseUrl: postgresql://gafaelfawr@rsp-db-rw.postgres-db:5432/gafaelfawr
 
   oidcServer:
     enabled: true

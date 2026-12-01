@@ -3,6 +3,7 @@ config:
   logLevel: "DEBUG"
   slackAlerts: true
   tokenLifetime: "2d"
+  updateSchema: true
 
   metrics:
     enabled: true
@@ -45,6 +46,10 @@ config:
       notebook:
         cpu: 4.0
         memory: 16
+      tap:
+        ppdb:
+          concurrent: 12
+          bytesProcessed: 1099511627776
 
   groupMapping:
     "admin:jupyterlab":
