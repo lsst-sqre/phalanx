@@ -200,7 +200,7 @@ earthquake-ess302:
 eas:
   enabled: true
   image:
-    revision: 0
+    revision: 2
     repository: ts-dockerhub.lsst.org/eas
   <<: *efd-auth
   secretFixup:
