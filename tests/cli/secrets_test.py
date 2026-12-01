@@ -116,6 +116,12 @@ def test_list(data: PhalanxData) -> None:
     data.assert_text_matches(result.output, "secrets/list")
 
 
+def test_list_application(data: PhalanxData) -> None:
+    result = run_cli("secrets", "list", "idfdev", "--application", "nublado")
+    assert result.exit_code == 0
+    data.assert_text_matches(result.output, "secrets/list_application")
+
+
 def test_list_path_search(data: PhalanxData) -> None:
     """Test that we can find the root of the tree from a subdirectory."""
     cwd = Path.cwd()

@@ -705,14 +705,26 @@ def secrets_audit(
     default=None,
     help="Path to root of Phalanx configuration.",
 )
+@click.option(
+    "-a",
+    "--application",
+    type=str,
+    default=None,
+    help="If given, list secrets from this application only.",
+)
 @_report_usage_errors
-def secrets_list(environment: str, *, config: Path | None) -> None:
+def secrets_list(
+    environment: str,
+    *,
+    config: Path | None,
+    application: str | None,
+) -> None:
     """List all secrets required for a given environment."""
     if not config:
         config = _find_config()
     factory = Factory(config)
     secrets_service = factory.create_secrets_service()
-    secrets = secrets_service.list_secrets(environment)
+    secrets = secrets_service.list_secrets(environment, application)
     for secret in secrets:
         print(secret.application, secret.key)
 

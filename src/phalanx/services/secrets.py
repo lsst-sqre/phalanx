@@ -11,6 +11,7 @@ from pydantic import SecretStr
 
 from ..constants import ONEPASSWORD_ENCODED_WARNING
 from ..exceptions import (
+    ApplicationDoesNotExistError,
     MalformedOnepasswordSecretError,
     MissingOnepasswordSecretsError,
     NoOnepasswordConfigError,
@@ -219,20 +220,31 @@ class SecretsService:
             raise NoOnepasswordConfigError(msg)
         return onepassword_secrets
 
-    def list_secrets(self, env_name: str) -> list[Secret]:
+    def list_secrets(
+        self, env_name: str, app_name: str | None = None
+    ) -> list[Secret]:
         """List all required secrets for the given environment.
 
         Parameters
         ----------
         env_name
             Name of the environment.
+        app_name
+            Name of an application to list secrets for. If not given, list
+            secrets for all applications.
 
         Returns
         -------
         list of Secret
-            Secrets required for the given environment.
+            Secrets required for the given environment and application, if
+            provided.
         """
         environment = self._config.load_environment(env_name)
+        if app_name:
+            application = environment.applications.get(app_name)
+            if application is None:
+                raise ApplicationDoesNotExistError(app_name)
+            return list(application.secrets.values())
         return environment.all_secrets()
 
     def sync(

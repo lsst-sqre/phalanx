@@ -9,6 +9,7 @@ from .models.kubernetes import NamespacedResource, Service
 from .models.secrets import Secret
 
 __all__ = [
+    "ApplicationDoesNotExistError",
     "ApplicationExistsError",
     "ArgoCDStatusTimedOutError",
     "CommandFailedError",
@@ -118,6 +119,20 @@ class UsageError(Exception):
     without the backtrace. Use this as a base class for user errors and
     configuration errors where the backtrace is not useful.
     """
+
+
+class ApplicationDoesNotExistError(UsageError):
+    """Application does not exist or is not enabled.
+
+    Parameters
+    ----------
+    name
+        Name of the application.
+    """
+
+    def __init__(self, name: str) -> None:
+        msg = f"Application {name} does not exist or is not enabled"
+        super().__init__(msg)
 
 
 class ApplicationExistsError(UsageError):
