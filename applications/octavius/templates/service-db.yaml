@@ -6,6 +6,10 @@ metadata:
     {{- include "octavius.labels" . | nindent 4 }}
 spec:
   clusterIP: None
+  # Replica set members find each other (and themselves) by their per-pod DNS
+  # names, which must exist before any member is Ready or no primary can be
+  # elected
+  publishNotReadyAddresses: true
   ports:
     - port: 27017
       targetPort: 27017
