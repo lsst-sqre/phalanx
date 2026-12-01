@@ -8,7 +8,7 @@ env:
   HELM_VERSION: "v4.3.1"
 
   # Version of helm-docs to use for linting.
-  HELM_DOCS_VERSION: "1.14.2"
+  HELM_DOCS_VERSION: "1.15.1"
 
   # Version of the Helm unittest plugin for Helm tests.
   HELM_UNITTEST_VERSION: "1.2.1"
