@@ -85,6 +85,56 @@ def test_audit_exclude(
     data.assert_text_matches(result.output, "secrets/audit-exclude")
 
 
+def test_audit_include(
+    data: PhalanxData, factory: Factory, mock_vault: MockVaultClient
+) -> None:
+    input_path = data.path("input")
+    config_storage = factory.create_config_storage()
+    environment = config_storage.load_environment("idfdev")
+    mock_vault.load_test_data(data, environment.vault_path_prefix, "idfdev")
+
+    secrets_path = input_path / "secrets" / "idfdev.yaml"
+    result = run_cli(
+        "secrets",
+        "audit",
+        "--secrets",
+        str(secrets_path),
+        "--include",
+        "argocd",
+        "--include",
+        "unknown",
+        "idfdev",
+        env={"VAULT_TOKEN": "sometoken"},
+    )
+    assert result.exit_code == 1
+    data.assert_text_matches(result.output, "secrets/audit-include")
+
+
+def test_audit_exclusive_options(
+    data: PhalanxData, factory: Factory, mock_vault: MockVaultClient
+) -> None:
+    input_path = data.path("input")
+    config_storage = factory.create_config_storage()
+    environment = config_storage.load_environment("idfdev")
+    mock_vault.load_test_data(data, environment.vault_path_prefix, "idfdev")
+
+    secrets_path = input_path / "secrets" / "idfdev.yaml"
+    result = run_cli(
+        "secrets",
+        "audit",
+        "--secrets",
+        str(secrets_path),
+        "--exclude",
+        "argocd",
+        "--include",
+        "nublado",
+        "idfdev",
+        env={"VAULT_TOKEN": "sometoken"},
+    )
+    assert result.exit_code == 2
+    data.assert_text_matches(result.output, "secrets/audit-exclusive-options")
+
+
 def test_audit_onepassword_missing(
     *,
     data: PhalanxData,

@@ -235,14 +235,20 @@ class VaultClient:
         )
 
     def get_environment_secrets(
-        self, exclude: set[str] | None = None
+        self, exclude: set[str] | None = None, include: set[str] | None = None
     ) -> dict[str, dict[str, SecretStr]]:
         """Get the secrets for an environment currently stored in Vault.
 
         Parameters
         ----------
         exclude
-            Applications to exclude, ignoring their Vault entries.
+            Applications to exclude, ignoring their Vault entries. If an app is
+            in this set, it will not be included even if it is in the include
+            set.
+        include
+            Applications to include, including only these apps' vault entries.
+            If an app is in the exclude set, it will not be included even if it
+            is in this set.
 
         Returns
         -------
@@ -253,7 +259,9 @@ class VaultClient:
             exclude = set()
         vault_secrets = {}
         for application in self.list_application_secrets():
-            if application in exclude:
+            if exclude and application in exclude:
+                continue
+            if include and application not in include:
                 continue
             with suppress(VaultNotFoundError):
                 vault_secret = self.get_application_secret(application)

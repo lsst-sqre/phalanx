@@ -650,11 +650,24 @@ def secrets() -> None:
     help="Path to root of Phalanx configuration.",
 )
 @click.option(
+    "--include",
+    "-i",
+    default=[],
+    multiple=True,
+    help=(
+        "Only include Vault entries for the give applications. Only one of"
+        " --include or --exclude can be given."
+    ),
+)
+@click.option(
     "--exclude",
     "-e",
     default=[],
     multiple=True,
-    help="Ignore Vault entries for the given applications.",
+    help=(
+        "Ignore Vault entries for the given applications. Only one of"
+        " --include or --exclude can be given."
+    ),
 )
 @click.option(
     "--secrets",
@@ -667,6 +680,7 @@ def secrets_audit(
     environment: str,
     *,
     config: Path | None,
+    include: list[str],
     exclude: list[str],
     secrets: Path | None,
 ) -> None:
@@ -685,12 +699,19 @@ def secrets_audit(
     permission denied errors, so if the Vault token doesn't have write access
     or if the path doesn't exist, all secrets will be reported as missing.
     """
+    if include and exclude:
+        raise UsageError("Only one of --include or --exclude can be provided.")
     if not config:
         config = _find_config()
     static_secrets = StaticSecrets.from_path(secrets) if secrets else None
     factory = Factory(config)
     secrets_service = factory.create_secrets_service()
-    report = secrets_service.audit(environment, set(exclude), static_secrets)
+    report = secrets_service.audit(
+        env_name=environment,
+        include=set(include),
+        exclude=set(exclude),
+        static_secrets=static_secrets,
+    )
     if report:
         sys.stdout.write(report)
         sys.exit(1)

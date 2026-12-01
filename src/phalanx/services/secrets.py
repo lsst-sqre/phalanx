@@ -100,7 +100,9 @@ class SecretsService:
 
     def audit(
         self,
+        *,
         env_name: str,
+        include: set[str],
         exclude: set[str],
         static_secrets: StaticSecrets | None = None,
     ) -> str:
@@ -116,8 +118,12 @@ class SecretsService:
         ----------
         env_name
             Name of the environment to audit.
+        include
+            Applications to include from the audit. If none are given, all
+            applications will be included.
         exclude
-            Applications to exclude from the audit.
+            Applications to exclude from the audit. If none are given, all
+            applications will be included.
         static_secrets
             User-provided static secrets.
 
@@ -138,9 +144,11 @@ class SecretsService:
 
         # Retrieve all the current secrets from Vault and resolve all of the
         # secrets.
-        secrets = environment.all_secrets(exclude)
+        secrets = environment.all_secrets(exclude, include)
         try:
-            vault_secrets = vault_client.get_environment_secrets(exclude)
+            vault_secrets = vault_client.get_environment_secrets(
+                exclude, include
+            )
         except VaultNotFoundError:
             vault_secrets = {}
         try:
