@@ -1,4 +1,5 @@
 image:
+  tag: "tickets-DM-57212"
   pullPolicy: Always
 
 ingress:
