@@ -76,8 +76,6 @@ def test_audit_exclude(
         str(secrets_path),
         "--exclude",
         "argocd",
-        "--exclude",
-        "unknown",
         "idfdev",
         env={"VAULT_TOKEN": "sometoken"},
     )
@@ -101,8 +99,6 @@ def test_audit_include(
         str(secrets_path),
         "--include",
         "argocd",
-        "--include",
-        "unknown",
         "idfdev",
         env={"VAULT_TOKEN": "sometoken"},
     )
@@ -308,11 +304,17 @@ def test_sync(
     assert re.match("^[0-9a-f]{64}$", nublado["proxy_token"])
     postgres = _get_app_secret(mock_vault, f"{base_vault_path}/postgres")
     assert postgres["nublado3_password"] == nublado["hub_db_password"]
+    copied = _get_app_secret(mock_vault, f"{base_vault_path}/secret-copy")
+    generated = _get_app_secret(
+        mock_vault, f"{base_vault_path}/secret-generate"
+    )
+    assert copied["copied-generated-secret"] == generated["generated-secret"]
 
-    # Now sync again with --delete. The only change should be that the stray
-    # Gafaelfawr Vault secret key is deleted. This also tests that if the
-    # static secrets are already in Vault, there's no need to provide a source
-    # for static secrets and the Phalanx CLI will silently cope.
+    # Now sync again with --delete. The only changes should be that the stray
+    # Gafaelfawr Vault secret key is deleted, and the secret for the unknown
+    # app is deleted this also tests that if the static secrets are already in
+    # Vault, there's no need to provide a source for static secrets and the
+    # Phalanx CLI will silently cope.
     result = run_cli(
         "secrets",
         "sync",
@@ -473,7 +475,12 @@ def test_sync_regenerate(
     environment = config_storage.load_environment("idfdev")
     mock_vault.load_test_data(data, environment.vault_path_prefix, "idfdev")
     _, base_vault_path = environment.vault_path_prefix.split("/", 1)
-    before = _get_app_secret(mock_vault, f"{base_vault_path}/gafaelfawr")
+    before_gafaelfawr = _get_app_secret(
+        mock_vault, f"{base_vault_path}/gafaelfawr"
+    )
+    before_generate = _get_app_secret(
+        mock_vault, f"{base_vault_path}/secret-generate"
+    )
 
     result = run_cli(
         "secrets",
@@ -500,9 +507,16 @@ def test_sync_regenerate(
     # check that some secrets that would have been left alone without
     # --regenerate were regenerated and are syntactically valid.
     after = _get_app_secret(mock_vault, f"{base_vault_path}/gafaelfawr")
-    assert before["bootstrap-token"] != after["bootstrap-token"]
+    assert before_gafaelfawr["bootstrap-token"] != after["bootstrap-token"]
     assert re.match("^[0-9a-f]{64}$", after["redis-password"])
-    assert before["redis-password"] != after["redis-password"]
+    assert before_gafaelfawr["redis-password"] != after["redis-password"]
+
+    after = _get_app_secret(mock_vault, f"{base_vault_path}/secret-generate")
+    generated = after["generated-secret"]
+    assert before_generate["generated-secret"] != generated
+    assert re.match("^[0-9a-f]{64}$", after["generated-secret"])
+    after = _get_app_secret(mock_vault, f"{base_vault_path}/secret-copy")
+    assert after["copied-generated-secret"] == generated
 
     # Check whether bcrypt passwords are generated properly.
     argocd = _get_app_secret(mock_vault, f"{base_vault_path}/argocd")
@@ -523,6 +537,7 @@ def test_sync_exclude(
     config_storage = factory.create_config_storage()
     environment = config_storage.load_environment("idfdev")
     mock_vault.load_test_data(data, environment.vault_path_prefix, "idfdev")
+    _, base_vault_path = environment.vault_path_prefix.split("/", 1)
 
     result = run_cli(
         "secrets",
@@ -533,11 +548,150 @@ def test_sync_exclude(
         "argocd",
         "--exclude",
         "portal",
+        "--exclude",
+        "secret-generate",
         "idfdev",
         env={"VAULT_TOKEN": "sometoken"},
     )
     assert result.exit_code == 0
     data.assert_text_matches(result.output, "secrets/sync-exclude")
+
+    # Secrets should be copied even if the source app is excluded
+    generated = _get_app_secret(
+        mock_vault, f"{base_vault_path}/secret-generate"
+    )
+    copied = _get_app_secret(mock_vault, f"{base_vault_path}/secret-copy")
+    assert copied["copied-generated-secret"] == generated["generated-secret"]
+
+
+def test_sync_exclude_regenerate(
+    data: PhalanxData, factory: Factory, mock_vault: MockVaultClient
+) -> None:
+    input_path = data.path("input")
+    secrets_path = input_path / "secrets" / "idfdev.yaml"
+    config_storage = factory.create_config_storage()
+    environment = config_storage.load_environment("idfdev")
+    mock_vault.load_test_data(data, environment.vault_path_prefix, "idfdev")
+    _, base_vault_path = environment.vault_path_prefix.split("/", 1)
+    before = _get_app_secret(mock_vault, f"{base_vault_path}/secret-generate")
+
+    result = run_cli(
+        "secrets",
+        "sync",
+        "--secrets",
+        str(secrets_path),
+        "--exclude",
+        "portal",
+        "--exclude",
+        "secret-generate",
+        "--exclude",
+        "nublado",
+        "--exclude",
+        "gafaelfawr",
+        "--exclude",
+        "postgres",
+        "--regenerate",
+        "idfdev",
+        env={"VAULT_TOKEN": "sometoken"},
+    )
+    assert result.exit_code == 0
+    data.assert_text_matches(result.output, "secrets/sync-exclude-regenerate")
+
+    # Secrets should be copied even if the source app is excluded, but source
+    # app secrets should not be regenerated if they are excluded.
+    generated = _get_app_secret(
+        mock_vault, f"{base_vault_path}/secret-generate"
+    )
+    assert before["generated-secret"] == generated["generated-secret"]
+    copied = _get_app_secret(mock_vault, f"{base_vault_path}/secret-copy")
+    assert copied["copied-generated-secret"] == generated["generated-secret"]
+
+
+def test_sync_include(
+    data: PhalanxData, factory: Factory, mock_vault: MockVaultClient
+) -> None:
+    input_path = data.path("input")
+    secrets_path = input_path / "secrets" / "idfdev.yaml"
+    config_storage = factory.create_config_storage()
+    environment = config_storage.load_environment("idfdev")
+    mock_vault.load_test_data(data, environment.vault_path_prefix, "idfdev")
+
+    result = run_cli(
+        "secrets",
+        "sync",
+        "--secrets",
+        str(secrets_path),
+        "--include",
+        "argocd",
+        "--include",
+        "portal",
+        "idfdev",
+        env={"VAULT_TOKEN": "sometoken"},
+    )
+    assert result.exit_code == 0
+    data.assert_text_matches(result.output, "secrets/sync-include")
+
+
+def test_sync_include_regenerate(
+    data: PhalanxData, factory: Factory, mock_vault: MockVaultClient
+) -> None:
+    input_path = data.path("input")
+    secrets_path = input_path / "secrets" / "idfdev.yaml"
+    config_storage = factory.create_config_storage()
+    environment = config_storage.load_environment("idfdev")
+    mock_vault.load_test_data(data, environment.vault_path_prefix, "idfdev")
+    _, base_vault_path = environment.vault_path_prefix.split("/", 1)
+    before = _get_app_secret(mock_vault, f"{base_vault_path}/secret-generate")
+
+    result = run_cli(
+        "secrets",
+        "sync",
+        "--secrets",
+        str(secrets_path),
+        "--include",
+        "argocd",
+        "--include",
+        "secret-copy",
+        "--regenerate",
+        "idfdev",
+        env={"VAULT_TOKEN": "sometoken"},
+    )
+    assert result.exit_code == 0
+    data.assert_text_matches(result.output, "secrets/sync-include-regenerate")
+
+    # Secrets should be copied even if the source app is excluded, but source
+    # app secrets should not be regenerated if they are excluded.
+    generated = _get_app_secret(
+        mock_vault, f"{base_vault_path}/secret-generate"
+    )
+    assert before["generated-secret"] == generated["generated-secret"]
+    copied = _get_app_secret(mock_vault, f"{base_vault_path}/secret-copy")
+    assert copied["copied-generated-secret"] == generated["generated-secret"]
+
+
+def test_sync_exclusive_options(
+    data: PhalanxData, factory: Factory, mock_vault: MockVaultClient
+) -> None:
+    input_path = data.path("input")
+    secrets_path = input_path / "secrets" / "idfdev.yaml"
+    config_storage = factory.create_config_storage()
+    environment = config_storage.load_environment("idfdev")
+    mock_vault.load_test_data(data, environment.vault_path_prefix, "idfdev")
+
+    result = run_cli(
+        "secrets",
+        "sync",
+        "--secrets",
+        str(secrets_path),
+        "--exclude",
+        "argocd",
+        "--include",
+        "portal",
+        "idfdev",
+        env={"VAULT_TOKEN": "sometoken"},
+    )
+    assert result.exit_code == 2
+    data.assert_text_matches(result.output, "secrets/sync-exclusive-options")
 
 
 def test_sync_modify_delete(
@@ -573,6 +727,41 @@ def test_sync_modify_delete(
     )
     assert result.exit_code == 0
     data.assert_text_matches(result.output, "secrets/sync-modify-delete")
+    after = _get_app_secret(mock_vault, f"{base_vault_path}/gafaelfawr")
+    assert before["database-password"] != after["database-password"]
+    assert after.get("session-secret")
+    assert after.get("signing-key")
+    assert after.get("slack-webhook")
+    assert "cilogon" not in after
+
+
+def test_sync_modify_delete_include(
+    data: PhalanxData, factory: Factory, mock_vault: MockVaultClient
+) -> None:
+    """Test a sync that modifies and deletes a secret key at the same time."""
+    input_path = data.path("input")
+    secrets_path = input_path / "secrets" / "idfdev.yaml"
+    config_storage = factory.create_config_storage()
+    environment = config_storage.load_environment("idfdev")
+    mock_vault.load_test_data(data, environment.vault_path_prefix, "idfdev")
+    _, base_vault_path = environment.vault_path_prefix.split("/", 1)
+    before = _get_app_secret(mock_vault, f"{base_vault_path}/gafaelfawr")
+
+    result = run_cli(
+        "secrets",
+        "sync",
+        "--secrets",
+        str(secrets_path),
+        "--include",
+        "gafaelfawr",
+        "--delete",
+        "idfdev",
+        env={"VAULT_TOKEN": "sometoken"},
+    )
+    assert result.exit_code == 0
+    data.assert_text_matches(
+        result.output, "secrets/sync-modify-delete-include"
+    )
     after = _get_app_secret(mock_vault, f"{base_vault_path}/gafaelfawr")
     assert before["database-password"] != after["database-password"]
     assert after.get("session-secret")

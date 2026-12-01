@@ -436,7 +436,10 @@ class Environment(EnvironmentBaseConfig):
         return sorted(self.applications.values(), key=lambda a: a.name)
 
     def all_secrets(
-        self, exclude: set[str] | None = None, include: set[str] | None = None
+        self,
+        *,
+        exclude: set[str] | None = None,
+        include: set[str] | None = None,
     ) -> list[Secret]:
         """Return all secrets regardless of application.
 

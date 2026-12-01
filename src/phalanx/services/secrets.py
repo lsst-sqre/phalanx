@@ -144,22 +144,45 @@ class SecretsService:
 
         # Retrieve all the current secrets from Vault and resolve all of the
         # secrets.
-        secrets = environment.all_secrets(exclude, include)
+        modify: set[str] = set()
+        if include or exclude:
+            for app in environment.applications.keys():
+                if exclude and app in exclude:
+                    continue
+                if include and app not in include:
+                    continue
+                modify.add(app)
+        else:
+            modify = set(environment.applications.keys())
+
+        secrets = environment.all_secrets()
         try:
-            vault_secrets = vault_client.get_environment_secrets(
-                exclude, include
-            )
+            vault_secrets = vault_client.get_environment_secrets()
         except VaultNotFoundError:
             vault_secrets = {}
         try:
             resolved = self._resolve_secrets(
                 secrets=secrets,
-                environment=environment,
                 vault_secrets=vault_secrets,
                 static_secrets=static_secrets,
+                modify=modify,
             )
         except UnresolvedSecretsError as e:
             return "Unresolved secrets:\n• " + "\n• ".join(e.secrets) + "\n"
+
+        if include or exclude:
+            resolved.applications = {
+                app: secret
+                for app, secret in resolved.applications.items()
+                if app in modify
+            }
+            vault_secrets = {
+                app: secret
+                for app, secret in vault_secrets.items()
+                if app in modify
+            }
+
+            pull_secret = None
 
         # Compare the resolved secrets to the Vault data.
         report = self._audit_secrets(
@@ -257,10 +280,11 @@ class SecretsService:
 
     def sync(
         self,
+        *,
         env_name: str,
+        include: set[str],
         exclude: set[str],
         static_secrets: StaticSecrets | None = None,
-        *,
         regenerate: bool = False,
         delete: bool = False,
     ) -> None:
@@ -278,6 +302,8 @@ class SecretsService:
         ----------
         env_name
             Name of the environment.
+        include
+            Applications to include in the sync.
         exclude
             Applications to exclude from the sync.
         static_secrets
@@ -291,31 +317,68 @@ class SecretsService:
         if not static_secrets:
             static_secrets = self._get_onepassword_secrets(environment)
         vault_client = self._get_vault_client(environment, static_secrets)
-        secrets = environment.all_secrets(exclude)
+
+        # Even with include/exclude filters we need to know all of the secrets
+        # in case we want an app that has secrets copied from an unwanted app.
+        # But we also need to know which apps we want so we don't regenerate
+        # secrets in unwanted apps.
+        secrets = environment.all_secrets()
+        modify: set[str] = set()
+        if include or exclude:
+            for app in environment.applications.keys():
+                if exclude and app in exclude:
+                    continue
+                if include and app not in include:
+                    continue
+                modify.add(app)
+        else:
+            modify = set(environment.applications.keys())
+
         try:
-            vault_secrets = vault_client.get_environment_secrets(exclude)
+            vault_secrets = vault_client.get_environment_secrets()
         except VaultNotFoundError:
             vault_secrets = {}
 
         # Resolve all of the secrets, regenerating if desired.
         resolved = self._resolve_secrets(
             secrets=secrets,
-            environment=environment,
             vault_secrets=vault_secrets,
             static_secrets=static_secrets,
+            modify=modify,
             regenerate=regenerate,
         )
 
         # Replace any Vault secrets that are incorrect. If there are no static
         # secrets, tell _clean_vault_secrets that we have a pull secret to
         # ensure that it doesn't delete any pull secret stored directly in
-        # Vault.
+        # Vault. If we're including or excluding applications, scope changes to
+        # only those application.
+        if include or exclude:
+            resolved.applications = {
+                app: secret
+                for app, secret in resolved.applications.items()
+                if app in modify
+            }
+            vault_secrets = {
+                app: secret
+                for app, secret in vault_secrets.items()
+                if app in modify
+            }
+
+        # If we're not including or excluding applications, sync application
+        # secrets and the pull secret if necessary.
         self._sync_application_secrets(vault_client, vault_secrets, resolved)
-        has_pull_secret = bool(not static_secrets)
-        if resolved.pull_secret and resolved.pull_secret.registries:
-            has_pull_secret = True
-            pull_secret = resolved.pull_secret
-            self._sync_pull_secret(vault_client, vault_secrets, pull_secret)
+
+        if not (include or exclude):
+            has_pull_secret = bool(not static_secrets)
+            if resolved.pull_secret and resolved.pull_secret.registries:
+                has_pull_secret = True
+                pull_secret = resolved.pull_secret
+                self._sync_pull_secret(
+                    vault_client, vault_secrets, pull_secret
+                )
+        else:
+            has_pull_secret = False
 
         # Optionally delete any unrecognized Vault secrets.
         if delete:
@@ -413,8 +476,8 @@ class SecretsService:
             if application not in resolved.applications:
                 if application == "pull-secret" and has_pull_secret:
                     continue
-                print("Deleted Vault secret for", application)
                 vault_client.delete_application_secret(application)
+                print("Deleted Vault secret for", application)
                 continue
             expected = resolved.applications[application]
             to_delete = set(values.keys()) - set(expected.keys())
@@ -548,9 +611,9 @@ class SecretsService:
         self,
         *,
         secrets: list[Secret],
-        environment: Environment,
         vault_secrets: dict[str, dict[str, SecretStr]],
         static_secrets: StaticSecrets | None = None,
+        modify: set[str],
         regenerate: bool = False,
     ) -> ResolvedSecrets:
         """Resolve the secrets for a Phalanx environment.
@@ -570,6 +633,11 @@ class SecretsService:
             the secret definitions.
         static_secrets
             User-provided static secrets.
+        modify
+            The set of app names that will be modified. We shouldn't regenerate
+            secrets for apps that are not in this set, because they might be
+            copied by secrets that ARE in this set, and if we update the copied
+            secrets but not the source secrets, they will be wrong.
         regenerate
             Whether to regenerate any generated secrets.
 
@@ -598,13 +666,16 @@ class SecretsService:
                 static_value = None
                 if config.key in static_values:
                     static_value = static_values[config.key].value
+
+                # Never regenerate a secret for an app that we have filtered out
+                regenerate_secret = regenerate and app_name in modify
                 secret = self._resolve_secret(
                     config=config,
                     resolved=resolved,
                     current_value=vault_values.get(config.key),
                     static_value=static_value,
                     oidc_clients=static_secrets.oidc_clients,
-                    regenerate=regenerate,
+                    regenerate=regenerate_secret,
                 )
                 if secret:
                     resolved[config.application][config.key] = secret

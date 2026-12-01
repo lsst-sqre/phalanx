@@ -878,11 +878,24 @@ def secrets_static_template(environment: str, *, config: Path | None) -> None:
     help="Delete any unexpected secrets in Vault.",
 )
 @click.option(
+    "--include",
+    "-i",
+    default=[],
+    multiple=True,
+    help=(
+        "Only sync the Vault entries for the given applications. Only one of"
+        " --include or --exclude can be specified."
+    ),
+)
+@click.option(
     "--exclude",
     "-e",
     default=[],
     multiple=True,
-    help="Ignore Vault entries for the given applications.",
+    help=(
+        "Ignore Vault entries for the given applications. Only one of"
+        " --include or --exclude can be specified."
+    ),
 )
 @click.option(
     "--regenerate",
@@ -902,6 +915,7 @@ def secrets_sync(
     *,
     config: Path | None,
     delete: bool,
+    include: list[str],
     exclude: list[str],
     regenerate: bool,
     secrets: Path | None,
@@ -921,15 +935,18 @@ def secrets_sync(
     1Password Connect token for that environment if the Vault write token is
     stored in the 1Password vault.
     """
+    if include and exclude:
+        raise UsageError("Only one of --include or --exclude can be provided.")
     if not config:
         config = _find_config()
     static_secrets = StaticSecrets.from_path(secrets) if secrets else None
     factory = Factory(config)
     secrets_service = factory.create_secrets_service()
     secrets_service.sync(
-        environment,
-        set(exclude),
-        static_secrets,
+        env_name=environment,
+        include=set(include),
+        exclude=set(exclude),
+        static_secrets=static_secrets,
         regenerate=regenerate,
         delete=delete,
     )

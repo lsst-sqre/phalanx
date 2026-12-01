@@ -235,7 +235,10 @@ class VaultClient:
         )
 
     def get_environment_secrets(
-        self, exclude: set[str] | None = None, include: set[str] | None = None
+        self,
+        *,
+        exclude: set[str] | None = None,
+        include: set[str] | None = None,
     ) -> dict[str, dict[str, SecretStr]]:
         """Get the secrets for an environment currently stored in Vault.
 
