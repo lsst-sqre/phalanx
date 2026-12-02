@@ -15,6 +15,7 @@ redis:
 config:
   databaseUrl: postgresql://gafaelfawr@rsp-db-rw.postgres-db:5432/gafaelfawr
   slackAlerts: true
+  updateSchema: true
 
   sentry:
     enabled: true

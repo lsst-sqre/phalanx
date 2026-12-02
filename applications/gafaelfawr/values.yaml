@@ -202,6 +202,20 @@ config:
     # the `rubin` scope.
     dataRightsMapping: {}
 
+  githubTokenExchange:
+    # -- Whether to support GitHub Actions token exchange
+    enabled: false
+
+    # -- Audience claim that GitHub Actions ID tokens must carry
+    # @default -- Base URL w/o trailing slash
+    audience: null
+
+    # -- Lifetime of cache for the GitHub Actions signing key
+    jwksCacheLifetime: "1h"
+
+    # -- Maximum lifetime for tokens created by the exchange
+    maxLifetime: "6h"
+
   metrics:
     # -- Whether to enable sending metrics
     enabled: false
