@@ -33,8 +33,6 @@ scripts:
   env:
     DAF_BUTLER_CACHE_EXPIRATION_MODE: disabled
 - name: LSSTCam/runTransferAlarm.py
-  image:
-    pullPolicy: IfNotPresent
   mounts:
   - sdf-scratch
 butlerSecret:
