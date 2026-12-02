@@ -1,0 +1,4 @@
+apiVersion: v2
+name: vmslogger
+version: 1.0.0
+description: VMS loggers that record VMS telemetry and push the files to the LFA

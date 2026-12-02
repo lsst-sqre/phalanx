@@ -198,3 +198,6 @@ dependencies:
   version: 1.0.0
   condition: wfoods.enabled
   repository: file://../../charts/csc
+- name: vmslogger
+  version: 1.0.0
+  condition: vmslogger.enabled

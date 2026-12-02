@@ -1,0 +1,49 @@
+image:
+  # -- The Docker registry name of the container image to run vmslogger in
+  repository: ""
+  # -- Image tag. If empty, uses `global.controlSystem.imageTag`
+  tag: ""
+  # -- (int) The cycle revision to add to the image tag
+  revision:
+  # -- The policy to apply when pulling an image for deployment
+  pullPolicy: Always
+
+# -- Command used to start the logger. The device name and config file
+# arguments are appended automatically.
+command: []
+
+# -- Name of the key in the namespace secret holding the LFA S3 credentials
+lfaCredentialsKey: lfa-credentials.ini
+
+# -- Logger section of the vmslogger configuration file
+logger:
+  workdir: /lsst/data
+  h5py: true
+  template: "${name}/%Y/%m/%d/VMS-${name}-%Y-%m-%dT%H:%M:%S.hdf"
+  rotate: "1D"
+
+# -- S3 section of the vmslogger configuration file
+s3:
+  bucket_name: ""
+  prefix: VMS
+  profile: ""
+  delete: true
+
+# -- Persistent volume used as a buffer before files are pushed to the LFA
+storage:
+  storageClass: rook-ceph-block
+  accessMode: ReadWriteOnce
+  claimSize: 20Gi
+
+# -- List of VMS devices to run a logger for. Each entry needs a `name`
+# (used in resource names) and a `device` (M1M3, M2 or Rotator).
+loggers: []
+
+# -- Resources (CPU, memory) for each logger container
+resources: {}
+# -- Node selector for the logger pods
+nodeSelector: {}
+# -- Tolerations for the logger pods
+tolerations: []
+# -- Affinity rules for the logger pods
+affinity: {}
