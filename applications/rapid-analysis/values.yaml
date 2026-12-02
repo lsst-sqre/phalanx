@@ -35,8 +35,6 @@ gafaelfawrToken:
   # ConsDB. Requires Gafaelfawr in the environment. Expose it to the pods by
   # adding an `envSecrets` entry for it.
   enabled: false
-# -- The Vault prefix path
-vaultPrefixPath: ""
 # The key for the pull secrets including any sub-paths.
 pullSecretsPath: ""
 # -- This key allows specification of a script to override the entrypoint.

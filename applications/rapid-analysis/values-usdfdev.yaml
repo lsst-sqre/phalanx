@@ -37,7 +37,6 @@ scripts:
     pullPolicy: IfNotPresent
   mounts:
   - sdf-scratch
-vaultPrefixPath: secret/rubin/usdf-rsp-dev
 butlerSecret:
   key: butler-secret
   containerPath: /secrets
