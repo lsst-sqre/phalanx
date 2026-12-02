@@ -17,7 +17,7 @@ x-efd-auth: &efd-auth
 atqueue:
   classifier: scriptqueue2
   image:
-    revision: 0
+    revision: 2
     repository: ts-dockerhub.lsst.org/scriptqueue
   env:
     DAF_BUTLER_REPOSITORY_INDEX: /project/data-repos.yaml
@@ -141,7 +141,7 @@ gis:
 mtqueue:
   classifier: scriptqueue1
   image:
-    revision: 0
+    revision: 2
     repository: ts-dockerhub.lsst.org/scriptqueue
   env:
     DAF_BUTLER_REPOSITORY_INDEX: /project/data-repos.yaml
@@ -245,7 +245,7 @@ mtscheduler:
 ocsqueue:
   classifier: scriptqueue3
   image:
-    revision: 0
+    revision: 2
     repository: ts-dockerhub.lsst.org/scriptqueue
   env:
     DAF_BUTLER_REPOSITORY_INDEX: /project/data-repos.yaml
