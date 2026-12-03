@@ -2,9 +2,9 @@ suite: Github Refresh App Integration Enabled
 set:
   config:
     githubRefreshApp:
-      acceptedGithubOrgs:
-        - "org1"
-        - "org2"
+      acceptedGithubRepos:
+        - "org1/some-repo"
+        - "org2/some-other-repo"
     sentryEnvironment: "minikube"
   global:
     host: "example.com"
@@ -38,9 +38,9 @@ tests:
           value: |
             autostart: []
             githubRefreshApp:
-              acceptedGithubOrgs:
-              - org1
-              - org2
+              acceptedGithubRepos:
+              - org1/some-repo
+              - org2/some-other-repo
             logLevel: INFO
             logProfile: production
             metrics:
