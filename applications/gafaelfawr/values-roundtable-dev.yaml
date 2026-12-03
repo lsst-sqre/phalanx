@@ -15,7 +15,14 @@ config:
   oidcServer:
     enabled: true
 
+  # Allow GitHub Actions workflows to exchange ID tokens for Gafaelfawr
+  # tokens.
+  githubTokenExchange:
+    enabled: true
+
   knownScopes:
+    "admin:github-oidc-provision": >-
+      Can provision GitHub Actions token exchange projects from templates
     "exec:docverse": >-
       Can access Docverse's as a user in an organization
     "exec:internal-tools": >-
@@ -32,6 +39,10 @@ config:
       Can read and write to the Turborepo remote cache
 
   groupMapping:
+    "admin:github-oidc-provision":
+      - github:
+          organization: "lsst-sqre"
+          team: "square"
     "admin:oidc":
       - github:
           organization: "lsst-sqre"
