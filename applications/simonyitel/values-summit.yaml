@@ -686,7 +686,7 @@ vmslogger:
   image:
     repository: ts-dockerhub.lsst.org/vms_logger
     revision: 2
-  enabled: false
+  enabled: true
   command:
   - vmslogger
   s3:
