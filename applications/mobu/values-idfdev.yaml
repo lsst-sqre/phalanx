@@ -3,9 +3,10 @@ config:
     enabled: true
   sentryTracesSampleConfig: errors
   githubRefreshApp:
-    acceptedGithubOrgs:
-      - lsst-sqre
-      - lsst
+    acceptedGithubRepos:
+      - lsst-sqre/dfuchs-test-mobu
+      - lsst-sqre/phalanx-test
+      - lsst/tutorial-notebooks
   githubCiApp:
     acceptedGithubRepos:
       - lsst-sqre/phalanx-test
