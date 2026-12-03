@@ -47,7 +47,6 @@ config:
         enabled: true
       tap:
         enabled: true
-        schemaVersion: "tickets/DM-54475"
       obsforgetap:
         enabled: true
   useSubdomains:
