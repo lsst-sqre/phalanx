@@ -7,7 +7,7 @@ config:
   hips:
     datasets: {}
   tap:
-    schemaVersion: "w.2026.36"
+    schemaVersion: "w.2026.49"
     schemaSourceTemplate: "https://github.com/lsst/sdm_schemas/archive/refs/tags/{version}.tar.gz"
     servers:
       tap:
@@ -24,7 +24,6 @@ config:
         databasePasswordKey: "ssotap-schema-admin-password"
       consdbtap:
         enabled: true
-        schemaVersion: "w.2026.46"
         databaseUrl: "postgresql://tap_schema_admin_consdbtap@rsp-db-rw.postgres-db:5432/consdbtap"
         databasePasswordKey: "consdbtap-schema-admin-password"
   influxdbDatabases:

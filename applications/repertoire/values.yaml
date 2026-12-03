@@ -604,7 +604,7 @@ config:
   tap:
     # -- Default schema version for all TAP services (can be overridden
     # per-app)
-    schemaVersion: "releases/EDP2-deploy-v3b"
+    schemaVersion: "releases/w.2026.49"
 
     # -- Template for schema artifact URLs (use {version} placeholder)
     # @default -- GCS rubin-sdm-schemas-artifacts bucket
@@ -639,7 +639,6 @@ config:
         databasePasswordKey: "obsforgetap-database-password"
       ppdbtap:
         enabled: false
-        schemaVersion: "releases/PPDB-deploy-v1"
         schemas:
           - "ppdb"
         databaseUrl: "postgresql://ppdbtap@127.0.0.1:5432/ppdbtap"
