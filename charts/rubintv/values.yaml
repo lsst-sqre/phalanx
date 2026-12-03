@@ -47,6 +47,25 @@ frontend:
   #   secretKey: key within that secret to use
   # }
 
+  ddvBuild:
+    # -- Build the DDV web app in an init container instead of in the
+    # frontend container, so the build cannot read the frontend's secrets.
+    # Needs a rubintv-v3 image. When enabled, move the `DDV_*` variables
+    # from `frontend.env` to `frontend.ddvBuild.env`.
+    enabled: false
+
+    # -- Environment variables for the DDV build (name: key, value: value),
+    # for example `DDV_DEPLOY_BRANCH`. Never put secrets here.
+    env: []
+
+    # -- Seconds allowed for the DDV build before it is abandoned and the
+    # frontend starts without DDV
+    timeout: 600
+
+    # -- Resource limits and requests for the DDV build's init container
+    # @default -- The frontend's `resources`
+    resources: {}
+
   # -- Resource limits and requests for the rubintv frontend pod
   resources: {}
 

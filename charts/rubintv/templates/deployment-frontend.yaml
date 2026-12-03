@@ -74,6 +74,11 @@ spec:
           volumeMounts:
             - name: rubintv-secrets
               mountPath: "/etc/secrets"
+            {{- if .Values.frontend.ddvBuild.enabled }}
+            - name: "ddv-build"
+              mountPath: "/app/ddv-build"
+              readOnly: true
+            {{- end }}
             {{- range $vol := .Values.frontend.pvcMountpoint }}
             - name: {{ $vol.name }}
               mountPath: {{ $vol.mountPath }}
@@ -86,7 +91,7 @@ spec:
               mountPath: {{ $vol.containerPath }}
               readOnly: {{ $vol.readOnly }}
             {{- end }}
-      {{- if .Values.frontend.pvcMountpoint }}
+      {{- if or .Values.frontend.pvcMountpoint .Values.frontend.ddvBuild.enabled }}
       initContainers:
         {{- range $vol := .Values.frontend.pvcMountpoint }}
         - name: "fix-pvc-ownership-{{ $vol.name }}"
@@ -109,6 +114,45 @@ spec:
               cpu: 200m
               memory: 128Mi
         {{- end }}
+        {{- if .Values.frontend.ddvBuild.enabled }}
+        # Clones and builds the DDV web app into a volume the frontend then
+        # serves it from. The build runs code fetched from GitHub and npm,
+        # so it is kept apart from the frontend container: this container
+        # mounts no secrets and is given no secret environment variables.
+        # It runs again for every new pod, so a restart of the deployment
+        # still picks up new DDV commits. A failed build is not fatal: the
+        # frontend starts without /ddv.
+        - name: "build-ddv"
+          image: "{{ .Values.frontend.image.repository }}:{{ .Values.frontend.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.frontend.image.pullPolicy | quote }}
+          command:
+            - "bash"
+            - "-c"
+            - |
+              cd /app/ddv-build || exit 0
+              if timeout -k 30 {{ .Values.frontend.ddvBuild.timeout | int }} bash /app/scripts/build-ddv.sh; then
+                echo "DDV build complete"
+              else
+                echo "DDV BUILD FAILED (exit $?) - the frontend will start without /ddv" >&2
+              fi
+          {{- with .Values.frontend.ddvBuild.env }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with (.Values.frontend.ddvBuild.resources | default .Values.frontend.resources) }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: false
+          volumeMounts:
+            - name: "ddv-build"
+              mountPath: "/app/ddv-build"
+        {{- end }}
       {{- end }}
       securityContext:
         runAsNonRoot: true
@@ -118,6 +162,10 @@ spec:
         - name: rubintv-secrets
           secret:
             secretName: rubintv-secrets
+        {{- if .Values.frontend.ddvBuild.enabled }}
+        - name: "ddv-build"
+          emptyDir: {}
+        {{- end }}
         {{- range $vol := .Values.frontend.pvcMountpoint }}
         - name: {{ $vol.name | quote }}
           {{ with $vol.persistentVolumeClaim }}
