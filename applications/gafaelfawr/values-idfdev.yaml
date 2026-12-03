@@ -48,6 +48,7 @@ config:
       tap:
         ppdb:
           concurrent: 12
+          bytesBilled: 1099511627776
           bytesProcessed: 1099511627776
 
   groupMapping:
