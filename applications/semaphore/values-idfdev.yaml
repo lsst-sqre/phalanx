@@ -1,6 +1,3 @@
-image:
-  tag: "tickets-DM-57201"
-  pullPolicy: "Always"
 config:
   enableGithubApp: true
   githubAppId: "127943"
