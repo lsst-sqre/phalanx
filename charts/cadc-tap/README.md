@@ -33,7 +33,7 @@ IVOA TAP service
 | config.bigquery.upload.dataset | string | `"tap_uploads"` | BigQuery dataset that uploaded tables are loaded into |
 | config.bigquery.upload.project | string | None, table uploads are rejected | GCP project holding the dataset for uploaded tables. |
 | config.database | string | `"dp2"` | Data Database name |
-| config.datalinkPayloadUrl | string | `"https://github.com/lsst/sdm_schemas/releases/download/w.2026.01/datalink-snippets.zip"` | Datalink payload URL |
+| config.datalinkPayloadUrl | string | `"https://github.com/lsst/sdm_schemas/releases/download/w.2026.49/datalink-snippets.zip"` | Datalink payload URL |
 | config.gcsBucket | string | `"async-results.lsst.codes"` | Name of GCS bucket in which to store results |
 | config.gcsBucketType | string | `"GCS"` | GCS bucket type (GCS or S3) |
 | config.gcsBucketUrl | string | `"https://storage.googleapis.com"` | Base URL for results stored in GCS bucket |
