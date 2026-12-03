@@ -72,6 +72,7 @@ config:
       tap:
         ppdb:
           concurrent: 12
+          bytesBilled: 1099511627776
           bytesProcessed: 1099511627776
         qserv:
           concurrent: 12
