@@ -50,6 +50,10 @@ config:
       Can read and write to the Turborepo remote cache
 
   groupMapping:
+    "admin:github-oidc-provision":
+      - github:
+          organization: "lsst-sqre"
+          team: "square"
     "admin:oidc":
       - github:
           organization: "lsst-sqre"
