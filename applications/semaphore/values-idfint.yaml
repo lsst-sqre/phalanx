@@ -1,6 +1,8 @@
 config:
   enableGithubApp: true
   githubAppId: "131457"
+  githubRepos:
+    - "lsst-sqre/rsp_broadcast"
   slackAlerts: true
 cloudsql:
   enabled: true
