@@ -38,6 +38,7 @@ applications:
   portal: true
   ppdb-replication: true
   qserv-kafka: true
+  rapid-analysis: true
   rubintv: true
   s3proxy: true
   sasquatch: true
