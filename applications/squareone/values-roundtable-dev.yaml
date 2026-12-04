@@ -1,3 +1,13 @@
+# Temporary: test the GitHub project admin pages under
+# /admin/github-projects and the all-users service token listing on
+# /admin/service-tokens from the squareone tickets/DM-57329 branch
+# (lsst-sqre/squareone#880, stacked on lsst-sqre/squareone#833). Both need
+# the Gafaelfawr branch deployed from tickets/DM-57253
+# (lsst-sqre/phalanx#7452).
+image:
+  tag: "tickets-DM-57329"
+  pullPolicy: "Always"
+
 config:
   enableSentry: true
   sentryTracesSampleRate: 1.0
