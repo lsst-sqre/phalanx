@@ -1,0 +1,8 @@
+image:
+  repository: ts-dockerhub.lsst.org/observatorystate
+  tag: c0045
+  pullPolicy: Always
+config:
+  site_id: tucson
+db:
+  host: postgresdb01.tu.lsst.org
