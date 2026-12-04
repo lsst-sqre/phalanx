@@ -1,8 +1,8 @@
 config:
   sentryTracesSampleConfig: errors
   githubRefreshApp:
-    acceptedGithubOrgs:
-      - lsst-sqre
+    acceptedGithubRepos:
+      - lsst-sqre/system-test
   autostart:
     - name: "firefighter"
       count: 1
