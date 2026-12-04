@@ -650,11 +650,24 @@ def secrets() -> None:
     help="Path to root of Phalanx configuration.",
 )
 @click.option(
+    "--include",
+    "-i",
+    default=[],
+    multiple=True,
+    help=(
+        "Only include Vault entries for the give applications. Only one of"
+        " --include or --exclude can be given."
+    ),
+)
+@click.option(
     "--exclude",
     "-e",
     default=[],
     multiple=True,
-    help="Ignore Vault entries for the given applications.",
+    help=(
+        "Ignore Vault entries for the given applications. Only one of"
+        " --include or --exclude can be given."
+    ),
 )
 @click.option(
     "--secrets",
@@ -667,6 +680,7 @@ def secrets_audit(
     environment: str,
     *,
     config: Path | None,
+    include: list[str],
     exclude: list[str],
     secrets: Path | None,
 ) -> None:
@@ -685,12 +699,19 @@ def secrets_audit(
     permission denied errors, so if the Vault token doesn't have write access
     or if the path doesn't exist, all secrets will be reported as missing.
     """
+    if include and exclude:
+        raise UsageError("Only one of --include or --exclude can be provided.")
     if not config:
         config = _find_config()
     static_secrets = StaticSecrets.from_path(secrets) if secrets else None
     factory = Factory(config)
     secrets_service = factory.create_secrets_service()
-    report = secrets_service.audit(environment, set(exclude), static_secrets)
+    report = secrets_service.audit(
+        env_name=environment,
+        include=set(include),
+        exclude=set(exclude),
+        static_secrets=static_secrets,
+    )
     if report:
         sys.stdout.write(report)
         sys.exit(1)
@@ -705,14 +726,26 @@ def secrets_audit(
     default=None,
     help="Path to root of Phalanx configuration.",
 )
+@click.option(
+    "-a",
+    "--application",
+    type=str,
+    default=None,
+    help="If given, list secrets from this application only.",
+)
 @_report_usage_errors
-def secrets_list(environment: str, *, config: Path | None) -> None:
+def secrets_list(
+    environment: str,
+    *,
+    config: Path | None,
+    application: str | None,
+) -> None:
     """List all secrets required for a given environment."""
     if not config:
         config = _find_config()
     factory = Factory(config)
     secrets_service = factory.create_secrets_service()
-    secrets = secrets_service.list_secrets(environment)
+    secrets = secrets_service.list_secrets(environment, application)
     for secret in secrets:
         print(secret.application, secret.key)
 
@@ -845,11 +878,24 @@ def secrets_static_template(environment: str, *, config: Path | None) -> None:
     help="Delete any unexpected secrets in Vault.",
 )
 @click.option(
+    "--include",
+    "-i",
+    default=[],
+    multiple=True,
+    help=(
+        "Only sync the Vault entries for the given applications. Only one of"
+        " --include or --exclude can be specified."
+    ),
+)
+@click.option(
     "--exclude",
     "-e",
     default=[],
     multiple=True,
-    help="Ignore Vault entries for the given applications.",
+    help=(
+        "Ignore Vault entries for the given applications. Only one of"
+        " --include or --exclude can be specified."
+    ),
 )
 @click.option(
     "--regenerate",
@@ -869,6 +915,7 @@ def secrets_sync(
     *,
     config: Path | None,
     delete: bool,
+    include: list[str],
     exclude: list[str],
     regenerate: bool,
     secrets: Path | None,
@@ -888,15 +935,18 @@ def secrets_sync(
     1Password Connect token for that environment if the Vault write token is
     stored in the 1Password vault.
     """
+    if include and exclude:
+        raise UsageError("Only one of --include or --exclude can be provided.")
     if not config:
         config = _find_config()
     static_secrets = StaticSecrets.from_path(secrets) if secrets else None
     factory = Factory(config)
     secrets_service = factory.create_secrets_service()
     secrets_service.sync(
-        environment,
-        set(exclude),
-        static_secrets,
+        env_name=environment,
+        include=set(include),
+        exclude=set(exclude),
+        static_secrets=static_secrets,
         regenerate=regenerate,
         delete=delete,
     )
