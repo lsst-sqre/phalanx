@@ -8,8 +8,20 @@ debug:
   username: koike
 butler_settings:
   envs:
+    - name: DAF_BUTLER_REPOSITORY_INDEX
+      value: /var/run/fov-quicklook/config/data-repos.yaml
+    - name: AWS_SHARED_CREDENTIALS_FILE
+      value: "/var/run/fov-quicklook/secrets/aws-credentials.ini"
     - name: PGUSER
       value: "fov_quicklook"
+    - name: PGPASSFILE
+      value: "/var/run/fov-quicklook/secrets/postgres-credentials.txt"
+    - name: S3_ENDPOINT_URL
+      value: "https://s3dfrgw.slac.stanford.edu"
+    - name: LSST_DISABLE_BUCKET_VALIDATION
+      value: "1"
+    - name: LSST_RESOURCES_S3_PROFILE_embargo
+      value: "https://sdfembs3.sdf.slac.stanford.edu"
 context_menu_templates:
   - name: 'UUID'
     template: "%(uuid)"
