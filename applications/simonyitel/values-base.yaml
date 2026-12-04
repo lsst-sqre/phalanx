@@ -53,7 +53,7 @@ mtaircompressor2-sim:
 
 mtaos:
   image:
-    repository: ts-dockerhub-proxy/mtaos
+    repository: nexus.cp.lsst.org/ts-dockerhub-proxy/mtaos
   env:
     DAF_BUTLER_REPOSITORY_INDEX: /project/data-repos.yaml
     LSST_RESOURCES_S3_PROFILE_butler: https://s3-butler.ls.lsst.org
