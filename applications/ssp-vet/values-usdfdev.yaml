@@ -6,6 +6,11 @@ data:
   storageClassName: "sdf-data-rubin"
   subPath: "repo/dp2_prep/u/mjuric/neo-vetting-2026-11-03/thor-unknowns"
 
+# The ingest worker's batches; the inbox is rubin_users, mode 2775.
+batches:
+  subPath: "repo/dp2_prep/u/mjuric/ssp-vet-data"
+  inboxSubPath: "repo/dp2_prep/u/mjuric/ssp-vet-data/inbox"
+
 persistence:
   storageClassName: "wekafs--sdf-k8s01"
 
@@ -23,3 +28,5 @@ devSource:
 env:
   # Epoch stamps for all exposures; epochs20 and the 6-exposure set stay on disk.
   SSP_VET_EPOCHS: "/data/vet_all/epochs_all"
+  SSP_VET_DATA: "/batches"
+  SSP_VET_INBOX: "/batches-inbox"

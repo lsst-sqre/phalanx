@@ -114,6 +114,17 @@ spec:
               subPath: {{ required "devSource.subPath must be set when devSource.enabled" .Values.devSource.subPath | quote }}
               readOnly: true
             {{- end }}
+            {{- with .Values.batches.subPath }}
+            - name: "data"
+              mountPath: "/batches"
+              subPath: {{ . | quote }}
+              readOnly: true
+            {{- end }}
+            {{- with .Values.batches.inboxSubPath }}
+            - name: "data-rw"
+              mountPath: "/batches-inbox"
+              subPath: {{ . | quote }}
+            {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
@@ -129,6 +140,13 @@ spec:
           persistentVolumeClaim:
             claimName: "ssp-vet-data"
             readOnly: true
+        {{- if .Values.batches.inboxSubPath }}
+        # The same claim, writable, for the inbox mount alone: `data` is read
+        # only at the volume level, which no mount of it can undo.
+        - name: "data-rw"
+          persistentVolumeClaim:
+            claimName: "ssp-vet-data"
+        {{- end }}
         - name: "state"
           persistentVolumeClaim:
             claimName: "ssp-vet-state"

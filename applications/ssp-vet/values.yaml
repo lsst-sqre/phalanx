@@ -44,6 +44,17 @@ data:
   # @default -- None, must be set
   subPath: null
 
+# Batch data from the ingest worker, on the same volume as `data`.
+batches:
+  # -- Path of the ingest worker's data root within the data volume, mounted
+  # read only at `/batches`. Not mounted if unset.
+  subPath: null
+
+  # -- Path of the upload inbox within the data volume, mounted read-write at
+  # `/batches-inbox`. It must be writable by the pod's `runAsGroup`. Not
+  # mounted if unset.
+  inboxSubPath: null
+
 # The app's own state: a SQLite database of reviewers' scores, in WAL mode.
 persistence:
   # -- Size of the state volume

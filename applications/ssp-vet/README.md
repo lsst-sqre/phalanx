@@ -11,6 +11,8 @@ Web tool for vetting Solar System THOR linkages by eye
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | affinity | object | `{}` | Affinity rules for the ssp-vet deployment pod |
+| batches.inboxSubPath | string | `nil` | Path of the upload inbox within the data volume, mounted read-write at `/batches-inbox`. It must be writable by the pod's `runAsGroup`. Not mounted if unset. |
+| batches.subPath | string | `nil` | Path of the ingest worker's data root within the data volume, mounted read only at `/batches`. Not mounted if unset. |
 | data.storageClassName | string | None, must be set | Storage class of the volume holding the input data. At USDF, `sdf-data-rubin` provisions a hostPath of the whole /sdf/data/rubin filesystem, of which the pod mounts only `data.subPath`. |
 | data.subPath | string | None, must be set | Path of the input data directory within that volume, mounted read only at `/data` (`SSP_VET_ROOT`). Its files must be readable by the pod's `runAsGroup`. |
 | devSource.enabled | bool | `false` | Whether to run from the checkout. Its `src/` is mounted read only from the data volume, put first on `PYTHONPATH`, and watched by uvicorn's polling reloader. The liveness probe is dropped in this mode, so a broken save only makes the pod unready until the next good save reloads it. |
