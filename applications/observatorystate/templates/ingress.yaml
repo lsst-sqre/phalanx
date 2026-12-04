@@ -1,0 +1,33 @@
+apiVersion: gafaelfawr.lsst.io/v1alpha1
+kind: GafaelfawrIngress
+metadata:
+  name: {{ template "observatorystate.fullname" . }}
+  labels:
+    {{- include "observatorystate.labels" . | nindent 4 }}
+config:
+  {{- if .Values.ingress.auth.enabled }}
+  loginRedirect: false
+  scopes:
+    any:
+      - "exec:internal-tools"
+      - "exec:notebook"
+  service: "observatorystate"
+  {{- else }}
+  scopes:
+    anonymous: true
+  {{- end }}
+template:
+  metadata:
+    name: {{ template "observatorystate.fullname" . }}
+  spec:
+    rules:
+      - host: {{ required "global.host must be set" .Values.global.host | quote }}
+        http:
+          paths:
+            - path: /observatorystate
+              pathType: Prefix
+              backend:
+                service:
+                  name: {{ include "observatorystate.fullname" . }}
+                  port:
+                    number: 8080
