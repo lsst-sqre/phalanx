@@ -11,6 +11,10 @@ Real-time display front end
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | frontend.affinity | object | `{}` | Affinity rules for the rubintv frontend pod |
+| frontend.ddvBuild.enabled | bool | `false` | Build the DDV web app in an init container instead of in the frontend container, so the build cannot read the frontend's secrets. Needs a rubintv-v3 image. When enabled, move the `DDV_*` variables from `frontend.env` to `frontend.ddvBuild.env`. |
+| frontend.ddvBuild.env | list | `[]` | Environment variables for the DDV build (name: key, value: value), for example `DDV_DEPLOY_BRANCH`. Never put secrets here. |
+| frontend.ddvBuild.resources | object | The frontend's `resources` | Resource limits and requests for the DDV build's init container |
+| frontend.ddvBuild.timeout | int | `600` | Seconds allowed for the DDV build before it is abandoned and the frontend starts without DDV |
 | frontend.debug | bool | `false` | If set to true, enable more verbose logging. |
 | frontend.env | list | `[]` | This section holds a list of key, value pairs for environmental variables (name: key, value: value). |
 | frontend.envSecrets | list | See `values.yaml` | This section holds specifications for secret injection. |
