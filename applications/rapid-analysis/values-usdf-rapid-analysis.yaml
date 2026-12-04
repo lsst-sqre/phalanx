@@ -113,8 +113,6 @@ scripts:
   env:
     DAF_BUTLER_CACHE_EXPIRATION_MODE: disabled
 - name: LSSTCam/runTransferAlarm.py
-  image:
-    pullPolicy: IfNotPresent
   mounts:
   - sdf-scratch
   - config-repos
@@ -175,7 +173,6 @@ lsstcamGather1bAosSet:
     limits:
       cpu: 1.0
       memory: "8G"
-vaultPrefixPath: secret/rubin/usdf-rapid-analysis
 butlerSecret:
   key: butler-secret
   containerPath: /secrets

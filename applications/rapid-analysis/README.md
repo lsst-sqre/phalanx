@@ -58,5 +58,4 @@ A Helm chart for deploying the Rapid Analysis services.
 | squid.resources | object | `{}` | This allows the specification of resources (CPU, memory) requires to run the squid container. |
 | squid.tolerations | list | `[]` | Toleration specifications for the squid pods |
 | tolerations | list | `[]` | This specifies the tolerations of the pod for any system taints. |
-| vaultPrefixPath | string | `""` | The Vault prefix path |
 | workerSet | object | `{}` | This configures a StatefulSet used for single frame workers. |
