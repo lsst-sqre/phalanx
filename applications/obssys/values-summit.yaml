@@ -246,7 +246,7 @@ ocsqueue:
   classifier: scriptqueue3
   image:
     revision: 2
-    repository: ts-dockerhub.lsst.org/scriptqueue
+    repository: nexus.cp.lsst.org/ts-dockerhub-proxy/scriptqueue
   env:
     DAF_BUTLER_REPOSITORY_INDEX: /project/data-repos.yaml
     RUN_ARG: 3 --state enabled
