@@ -1,3 +1,6 @@
+image:
+  tag: "t-DM-56973"
+  pullPolicy: "Always"
 config:
   availableDatasets:
     - "dp02"
