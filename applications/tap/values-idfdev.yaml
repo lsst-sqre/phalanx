@@ -3,6 +3,11 @@ cadc-tap:
     kafka:
       enabled: true
 
+    qserv:
+      image:
+        tag: "tickets-DM-57336"
+        pullPolicy: "Always"
+
     urlRewrite:
       enabled: true
       rules:

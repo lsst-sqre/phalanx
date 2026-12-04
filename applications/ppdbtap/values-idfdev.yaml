@@ -17,6 +17,9 @@ cadc-tap:
       project: "ppdb-dev-5c07"
       dataset: "ppdb_public"
       schema: "ppdb"
+      image:
+        tag: "tickets-DM-57336"
+        pullPolicy: "Always"
 
       upload:
         project: "science-platform-dev-7696"

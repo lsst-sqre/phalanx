@@ -1,3 +1,7 @@
+image:
+  tag: "tickets-DM-57346"
+  pullPolicy: "Always"
+
 config:
   logLevel: "DEBUG"
   metrics:
