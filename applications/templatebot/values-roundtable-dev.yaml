@@ -1,5 +1,8 @@
 image:
   pullPolicy: Always
+  # Temporary: test the latex_lsstdoc project creation fix
+  # (lsst-sqre/templatebot#169). Remove once 0.7.3 is released.
+  tag: "tickets-DM-57294-latex-lsstdoc-handle"
 
 config:
   logLevel: "DEBUG"
