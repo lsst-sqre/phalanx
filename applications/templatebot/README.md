@@ -11,7 +11,7 @@ Create new projects
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | affinity | object | `{}` | Affinity rules for the templatebot deployment pod |
-| config.httpTimeout | int | `30` | Timeout, in seconds, for outbound HTTP requests made with the shared HTTP client (Slack, GitHub, and LSST the Docs). Connecting is bounded separately by a fixed 10 second timeout in the application. |
+| config.httpTimeout | int | `30` | Timeout, in seconds, for outbound HTTP requests made with the shared HTTP client (Slack, GitHub, LSST the Docs, Repertoire, Gafaelfawr, and Docverse). Connecting is bounded separately by a fixed 10 second timeout in the application. |
 | config.logLevel | string | `"INFO"` | Logging level |
 | config.logProfile | string | `"production"` | Logging profile (`production` for JSON, `development` for human-friendly) |
 | config.pathPrefix | string | `"/templatebot"` | URL path prefix |
@@ -22,6 +22,7 @@ Create new projects
 | config.topics.slackViewSubmission | string | `"lsst.square-events.squarebot.slack.interaction.view-submission"` | Kafka topic for Slack `view_submission` interaction events |
 | global.baseUrl | string | Set by Argo CD | Base URL for the environment |
 | global.host | string | Set by Argo CD | Host name for ingress |
+| global.repertoireUrl | string | Set by Argo CD | Base URL for Repertoire discovery API |
 | global.vaultSecretsPath | string | Set by Argo CD | Base path for Vault secrets |
 | image.pullPolicy | string | `"IfNotPresent"` | Pull policy for the templatebot image |
 | image.repository | string | `"ghcr.io/lsst-sqre/templatebot"` | Image to use in the templatebot deployment |

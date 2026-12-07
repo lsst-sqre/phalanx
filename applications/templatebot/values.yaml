@@ -18,8 +18,9 @@ image:
 
 config:
   # -- Timeout, in seconds, for outbound HTTP requests made with the shared
-  # HTTP client (Slack, GitHub, and LSST the Docs). Connecting is bounded
-  # separately by a fixed 10 second timeout in the application.
+  # HTTP client (Slack, GitHub, LSST the Docs, Repertoire, Gafaelfawr, and
+  # Docverse). Connecting is bounded separately by a fixed 10 second timeout
+  # in the application.
   httpTimeout: 30
 
   # -- Logging level
@@ -78,6 +79,10 @@ global:
   # -- Host name for ingress
   # @default -- Set by Argo CD
   host: null
+
+  # -- Base URL for Repertoire discovery API
+  # @default -- Set by Argo CD
+  repertoireUrl: null
 
   # -- Base path for Vault secrets
   # @default -- Set by Argo CD
