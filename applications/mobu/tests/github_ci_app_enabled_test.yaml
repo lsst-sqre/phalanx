@@ -2,9 +2,9 @@ suite: Github CI App Integration Enabled
 set:
   config:
     githubCiApp:
-      acceptedGithubOrgs:
-        - "org1"
-        - "org2"
+      acceptedGithubRepos:
+        - "org1/some-repo"
+        - "org2/some-other-repo"
       users:
         - "bot-mobu-ci-user-1"
         - "bot-mobu-ci-user-2"
@@ -54,9 +54,9 @@ tests:
           value: |
             autostart: []
             githubCiApp:
-              acceptedGithubOrgs:
-              - org1
-              - org2
+              acceptedGithubRepos:
+              - org1/some-repo
+              - org2/some-other-repo
               scopes:
               - exec:notebook
               - read:tap
