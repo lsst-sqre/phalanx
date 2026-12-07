@@ -1,11 +1,11 @@
-# Temporary: test the GitHub project admin pages under
-# /admin/github-projects and the all-users service token listing on
-# /admin/service-tokens from the squareone tickets/DM-57329 branch
-# (lsst-sqre/squareone#880, stacked on lsst-sqre/squareone#833). Both need
-# the Gafaelfawr branch deployed from tickets/DM-57253
+# Temporary: test the all-users service token listing on
+# /admin/service-tokens and the GitHub project admin pages under
+# /admin/github-projects from the squareone tickets/DM-57284 branch
+# (lsst-sqre/squareone#833, stacked on lsst-sqre/squareone#880). The
+# listing needs the Gafaelfawr branch deployed from tickets/DM-57253
 # (lsst-sqre/phalanx#7452).
 image:
-  tag: "tickets-DM-57329"
+  tag: "tickets-DM-57284"
   pullPolicy: "Always"
 
 config:
