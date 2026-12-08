@@ -1,0 +1,5 @@
+apiVersion: v2
+name: secret-generate
+version: 1.0.0
+description: Test copying a generated secret - the app that generates.
+appVersion: 1.0.0
