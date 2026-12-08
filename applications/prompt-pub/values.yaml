@@ -44,6 +44,9 @@ publication:
     # -- Kafka Consumer User Name
     username: "prompt-publication-consumer"
 
+    # -- Python log level to use for aiokafka
+    logLevel: "INFO"
+
   embargoBatchFileDir: ""
 
 middleware:
