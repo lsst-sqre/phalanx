@@ -60,24 +60,24 @@ spec:
                   name: "mobu-gafaelfawr-token"
                   key: "token"
             {{- if .Values.config.githubCiApp }}
-            - name: "MOBU_GITHUB_CI_APP_ID"
+            - name: "MOBU_GITHUB_CI_APP__ID"
               valueFrom:
                 secretKeyRef:
                   name: "mobu"
                   key: "github-ci-app-id"
-            - name: "MOBU_GITHUB_CI_APP_PRIVATE_KEY"
+            - name: "MOBU_GITHUB_CI_APP__PRIVATE_KEY"
               valueFrom:
                 secretKeyRef:
                   name: "mobu"
                   key: "github-ci-app-private-key"
-            - name: "MOBU_GITHUB_CI_APP_WEBHOOK_SECRET"
+            - name: "MOBU_GITHUB_CI_APP__WEBHOOK_SECRET"
               valueFrom:
                 secretKeyRef:
                   name: "mobu"
                   key: "github-ci-app-webhook-secret"
             {{- end}}
             {{- if .Values.config.githubRefreshApp }}
-            - name: "MOBU_GITHUB_REFRESH_APP_WEBHOOK_SECRET"
+            - name: "MOBU_GITHUB_REFRESH_APP__WEBHOOK_SECRET"
               valueFrom:
                 secretKeyRef:
                   name: "mobu"

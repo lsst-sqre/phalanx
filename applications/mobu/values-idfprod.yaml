@@ -1,20 +1,20 @@
 config:
   metrics:
     enabled: true
-  sentryTracesSampleConfig: errors
+  sentryTracesSampleConfig: "errors"
   githubRefreshApp:
     acceptedGithubRepos:
-      - lsst-sqre/phalanx-test
-      - lsst/tutorial-notebooks
+      - "lsst-sqre/phalanx-test"
+      - "lsst/tutorial-notebooks"
   githubCiApp:
     acceptedGithubRepos:
-      - lsst-sqre/phalanx-test
-      - lsst/tutorial-notebooks
+      - "lsst-sqre/phalanx-test"
+      - "lsst/tutorial-notebooks"
     users:
-      - username: bot-mobu-ci-user-1
-      - username: bot-mobu-ci-user-2
-      - username: bot-mobu-ci-user-3
-      - username: bot-mobu-ci-user-4
+      - username: "bot-mobu-ci-user-1"
+      - username: "bot-mobu-ci-user-2"
+      - username: "bot-mobu-ci-user-3"
+      - username: "bot-mobu-ci-user-4"
     scopes:
       - "exec:notebook"
       - "exec:portal"
@@ -35,15 +35,15 @@ config:
       business:
         type: "NotebookRunnerCounting"
         options:
-          cell_execution_timeout: "1h"
-          collection_rules:
-            - type: exclude_union_of
+          cellExecutionTimeout: "1h"
+          collectionRules:
+            - type: "exclude_union_of"
               patterns:
                 - "sasquatch.ipynb"
-          repo_url: "https://github.com/lsst-sqre/phalanx-test.git"
-          repo_ref: "main"
-          execution_idle_time: 0
-          idle_time: 300
+          repoUrl: "https://github.com/lsst-sqre/phalanx-test.git"
+          repoRef: "main"
+          executionIdleTime: 0
+          idleTime: 300
         restart: true
     - name: "tutorial"
       count: 1
@@ -57,10 +57,10 @@ config:
       business:
         type: "NotebookRunnerCounting"
         options:
-          cell_execution_timeout: "1h"
-          repo_url: "https://github.com/lsst/tutorial-notebooks.git"
-          repo_ref: "main"
-          max_executions: 1
+          cellExecutionTimeout: "1h"
+          repoUrl: "https://github.com/lsst/tutorial-notebooks.git"
+          repoRef: "main"
+          maxExecutions: 1
         restart: true
     - name: "tap"
       count: 1
@@ -71,6 +71,6 @@ config:
         type: "TAPQuerySetRunner"
         options:
           dataset: "dp02"
-          query_set: "dp0.2"
+          querySet: "dp0.2"
           sync: false
         restart: true

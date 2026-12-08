@@ -37,17 +37,17 @@ tests:
           path: "spec.template.spec.containers[0].env"
           any: true
           content:
-            name: "MOBU_GITHUB_CI_APP_ID"
+            name: "MOBU_GITHUB_CI_APP__ID"
       - notContains:
           path: "spec.template.spec.containers[0].env"
           any: true
           content:
-            name: "MOBU_GITHUB_CI_APP_PRIVATE_KEY"
+            name: "MOBU_GITHUB_CI_APP_+PRIVATE_KEY"
       - notContains:
           path: "spec.template.spec.containers[0].env"
           any: true
           content:
-            name: "MOBU_GITHUB_CI_APP_WEBHOOK_SECRET"
+            name: "MOBU_GITHUB_CI_APP__WEBHOOK_SECRET"
   - it: "Should not inject GitHub refresh app secrets into the StatefulSet env"
     template: "stateful-set.yaml"
     asserts:
@@ -55,4 +55,4 @@ tests:
           path: "spec.template.spec.containers[0].env"
           any: true
           content:
-            name: "MOBU_GITHUB_REFRESH_APP_WEBHOOK_SECRET"
+            name: "MOBU_GITHUB_REFRESH_APP__WEBHOOK_SECRET"

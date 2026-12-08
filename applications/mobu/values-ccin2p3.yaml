@@ -11,9 +11,9 @@ config:
       business:
         type: "NotebookRunnerCounting"
         options:
-          repo_url: "https://github.com/lsst-sqre/system-test.git"
-          repo_branch: "prod"
-          max_executions: 1
+          repoUrl: "https://github.com/lsst-sqre/system-test.git"
+          repoBranch: "prod"
+          maxExecutions: 1
         restart: true
     - name: "weekly"
       count: 1
@@ -26,7 +26,7 @@ config:
         type: "NotebookRunnerCounting"
         options:
           image:
-            image_class: "latest-weekly"
-          repo_url: "https://github.com/lsst-sqre/system-test.git"
-          repo_branch: "prod"
+            class: "latest-weekly"
+          repoUrl: "https://github.com/lsst-sqre/system-test.git"
+          repoBranch: "prod"
         restart: true

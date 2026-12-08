@@ -1,5 +1,5 @@
 config:
-  sentryTracesSampleConfig: errors
+  sentryTracesSampleConfig: "errors"
   autostart:
     - name: "gitlfs"
       count: 1
@@ -10,6 +10,6 @@ config:
       business:
         type: "GitLFS"
         options:
-          lfs_read_url: "https://git-lfs-dev.lsst.cloud/mobu/git-lfs-test"
-          lfs_write_url: "https://git-lfs-dev-rw.lsst.cloud/mobu/git-lfs-test"
+          lfsReadUrl: "https://git-lfs-dev.lsst.cloud/mobu/git-lfs-test"
+          lfsWriteUrl: "https://git-lfs-dev-rw.lsst.cloud/mobu/git-lfs-test"
         restart: true

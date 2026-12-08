@@ -1,5 +1,5 @@
 config:
-  sentryTracesSampleConfig: errors
+  sentryTracesSampleConfig: "errors"
   autostart:
     - name: "firefighter"
       count: 1
@@ -15,8 +15,8 @@ config:
       business:
         type: "NotebookRunnerCounting"
         options:
-          repo_url: "https://github.com/lsst-sqre/system-test.git"
-          repo_ref: "prod"
+          repoUrl: "https://github.com/lsst-sqre/system-test.git"
+          repoRef: "prod"
         restart: true
     - name: "tap"
       count: 1
@@ -29,5 +29,5 @@ config:
         type: "TAPQuerySetRunner"
         options:
           dataset: "dp02"
-          query_set: "dp0.2"
+          querySet: "dp0.2"
         restart: true

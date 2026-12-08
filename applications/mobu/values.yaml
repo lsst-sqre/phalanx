@@ -29,15 +29,15 @@ config:
   # @default -- Use the default timeout for the Safir connection pool
   gafaelfawrTimeout: null
 
-  # -- Configuration for the GitHub refresh app integration.
-  # See [the Mobu documentation](https://mobu.lsst.io/operations/github_refresh_app.html#add-phalanx-configuration)
-  # @default -- disabled.
-  githubRefreshApp: null
-
   # -- Configuration for the GitHub CI app integration.
   # See [the Mobu documentation](https://mobu.lsst.io/operations/github_ci_app.html#add-phalanx-configuration)
   # @default -- disabled.
   githubCiApp: null
+
+  # -- Configuration for the GitHub refresh app integration.
+  # See [the Mobu documentation](https://mobu.lsst.io/operations/github_refresh_app.html#add-phalanx-configuration)
+  # @default -- disabled.
+  githubRefreshApp: null
 
   # -- Log level. Set to 'DEBUG' to include the output from all flocks in the
   # main mobu log.
