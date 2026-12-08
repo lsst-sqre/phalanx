@@ -57,6 +57,8 @@ spec:
                 secretKeyRef:
                   key: prompt_publication_consumer_password
                   name: prompt-pub
+            - name: PROMPTPUB_KAFKA_LOG_LEVEL
+              value: {{ .Values.publication.butlerWriterKafka.logLevel }}
             - name: PROMPTPUB_EMBARGO_BATCH_FILE_DIRECTORY
               value: {{ .Values.publication.embargoBatchFileDir }}
             - name: LSST_RESOURCES_NUM_WORKERS
