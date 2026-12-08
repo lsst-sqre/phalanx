@@ -36,6 +36,11 @@ config:
   # -- URL for the template repository
   templateRepoUrl: "https://github.com/lsst/templates"
 
+  # -- Git ref of the template repository that templatebot offers templates
+  # from. This must be a branch or tag name, not a commit SHA. Set it to a
+  # branch to try template changes in an environment before they are merged.
+  templateRepoRef: "main"
+
   topics:
     # -- Kafka topic name for the Slack `app_mention` events
     slackAppMention: "lsst.square-events.squarebot.slack.app.mention"

@@ -15,6 +15,7 @@ Create new projects
 | config.logLevel | string | `"INFO"` | Logging level |
 | config.logProfile | string | `"production"` | Logging profile (`production` for JSON, `development` for human-friendly) |
 | config.pathPrefix | string | `"/templatebot"` | URL path prefix |
+| config.templateRepoRef | string | `"main"` | Git ref of the template repository that templatebot offers templates from. This must be a branch or tag name, not a commit SHA. Set it to a branch to try template changes in an environment before they are merged. |
 | config.templateRepoUrl | string | `"https://github.com/lsst/templates"` | URL for the template repository |
 | config.topics.slackAppMention | string | `"lsst.square-events.squarebot.slack.app.mention"` | Kafka topic name for the Slack `app_mention` events |
 | config.topics.slackBlockActions | string | `"lsst.square-events.squarebot.slack.interaction.block-actions"` | Kafka topic for Slack `block_actions` interaction events |
