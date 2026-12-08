@@ -32,17 +32,17 @@ tests:
           path: "spec.template.spec.containers[0].env"
           any: true
           content:
-            name: "MOBU_GITHUB_CI_APP_ID"
+            name: "MOBU_GITHUB_CI_APP__ID"
       - contains:
           path: "spec.template.spec.containers[0].env"
           any: true
           content:
-            name: "MOBU_GITHUB_CI_APP_PRIVATE_KEY"
+            name: "MOBU_GITHUB_CI_APP__PRIVATE_KEY"
       - contains:
           path: "spec.template.spec.containers[0].env"
           any: true
           content:
-            name: "MOBU_GITHUB_CI_APP_WEBHOOK_SECRET"
+            name: "MOBU_GITHUB_CI_APP__WEBHOOK_SECRET"
   - it: "Should create a ConfigMap"
     template: "configmap.yaml"
     asserts:

@@ -1,8 +1,8 @@
 config:
-  sentryTracesSampleConfig: errors
+  sentryTracesSampleConfig: "errors"
   githubRefreshApp:
     acceptedGithubRepos:
-      - lsst-sqre/system-test
+      - "lsst-sqre/system-test"
   autostart:
     - name: "firefighter"
       count: 1
@@ -19,7 +19,7 @@ config:
         type: "NotebookRunnerCounting"
         options:
           image:
-            image_class: "latest-weekly"
-          repo_url: "https://github.com/lsst-sqre/system-test.git"
-          repo_ref: "prod"
+            class: "latest-weekly"
+          repoUrl: "https://github.com/lsst-sqre/system-test.git"
+          repoRef: "prod"
         restart: true

@@ -1,11 +1,11 @@
 config:
   metrics:
     enabled: true
-  sentryTracesSampleConfig: errors
+  sentryTracesSampleConfig: "errors"
   githubRefreshApp:
     acceptedGithubRepos:
-      - lsst-sqre/phalanx-test
-      - lsst/tutorial-notebooks
+      - "lsst-sqre/phalanx-test"
+      - "lsst/tutorial-notebooks"
   autostart:
     - name: "phalanx-quotidian"
       count: 1
@@ -21,17 +21,17 @@ config:
       business:
         type: "NotebookRunnerCounting"
         options:
-          cell_execution_timeout: "1000s"
-          collection_rules:
-            - type: exclude_union_of
+          cellExecutionTimeout: "1000s"
+          collectionRules:
+            - type: "exclude_union_of"
               patterns:
                 - "sasquatch.ipynb"
           image:
-            image_class: "latest-daily"
-          repo_url: "https://github.com/lsst-sqre/phalanx-test.git"
-          repo_ref: "main"
-          execution_idle_time: 0
-          idle_time: 300
+            class: "latest-daily"
+          repoUrl: "https://github.com/lsst-sqre/phalanx-test.git"
+          repoRef: "main"
+          executionIdleTime: 0
+          idleTime: 300
         restart: true
     - name: "phalanx-recommended"
       count: 1
@@ -47,15 +47,15 @@ config:
       business:
         type: "NotebookRunnerCounting"
         options:
-          cell_execution_timeout: "1000s"
-          collection_rules:
-            - type: exclude_union_of
+          cellExecutionTimeout: "1000s"
+          collectionRules:
+            - type: "exclude_union_of"
               patterns:
                 - "sasquatch.ipynb"
-          execution_idle_time: 0
-          idle_time: 300
-          repo_ref: "main"
-          repo_url: "https://github.com/lsst-sqre/phalanx-test.git"
+          executionIdleTime: 0
+          idleTime: 300
+          repoRef: "main"
+          repoUrl: "https://github.com/lsst-sqre/phalanx-test.git"
         restart: true
     - name: "tutorial"
       count: 1
@@ -69,12 +69,12 @@ config:
       business:
         type: "NotebookRunnerCounting"
         options:
-          cell_execution_timeout: "1000s"
+          cellExecutionTimeout: "1000s"
           image:
-            image_class: "latest-daily"
-          repo_url: "https://github.com/lsst/tutorial-notebooks.git"
-          repo_ref: "main"
-          max_executions: 1
+            class: "latest-daily"
+          repoUrl: "https://github.com/lsst/tutorial-notebooks.git"
+          repoRef: "main"
+          maxExecutions: 1
         restart: true
     #- name: "tutorial-adhoc"
     #  # Designed to let us take an arbitrary tag and see whether tutorials
@@ -90,13 +90,13 @@ config:
     #  business:
     #    type: "NotebookRunnerCounting"
     #    options:
-    #      cell_execution_timeout: "1h"
+    #      cellExecutionTimeout: "1h"
     #      image:
-    #        image_class: "by-tag"
+    #        class: "by-tag"
     #        tag: "exp_r30_0_10_rc1_rsp2975_nojsd"
-    #      repo_url: "https://github.com/lsst/tutorial-notebooks.git"
-    #      repo_ref: "main"
-    #      max_executions: 1
+    #      repoUrl: "https://github.com/lsst/tutorial-notebooks.git"
+    #      repoRef: "main"
+    #      maxExecutions: 1
     #    restart: true
     - name: "tap"
       count: 1
@@ -107,7 +107,7 @@ config:
         type: "TAPQuerySetRunner"
         options:
           dataset: "dp02"
-          query_set: "dp0.2"
+          querySet: "dp0.2"
           sync: false
         restart: true
     - name: "sia"
@@ -119,5 +119,5 @@ config:
         type: "SIAQuerySetRunner"
         options:
           dataset: "dp02"
-          query_set: "dp02"
+          querySet: "dp02"
         restart: true

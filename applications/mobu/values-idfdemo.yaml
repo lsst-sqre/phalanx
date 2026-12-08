@@ -1,9 +1,6 @@
 config:
-  logLevel: DEBUG
-  logProfile: development
+  logLevel: "DEBUG"
+  logProfile: "development"
   autostart: []
-
-image:
-  tag: tickets-DM-52819
 nodeSelector:
-  node_pool: arm-core-pool
+  node_pool: "arm-core-pool"
