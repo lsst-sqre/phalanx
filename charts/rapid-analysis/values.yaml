@@ -17,7 +17,7 @@ location: ""
 # _nodeSelector_ (A node selector object specification)
 # _tolerations_ (A list of tolerations)
 # _affinity_ (An affinity object specification)
-scripts: {}
+scripts: []
 # -- This section holds a set of key, value pairs for environmental variables (ENV_VAR: value).
 # NOTE: RUN_ARG is taken care of by the chart using _script_.
 env:
@@ -137,6 +137,10 @@ sentry:
 squid:
   # -- This specifies whether to use squid or not.
   enabled: false
+  # -- When squid is not enabled, the hostname of another application's
+  # squid to expose in this namespace as `squid-service`, which the pods use
+  # to upload to the remote bucket.
+  host: ""
   # -- This specifies wether the squid service needs to reach embargo or not.
   embargo: false
   # -- The port to expose the squid service on.

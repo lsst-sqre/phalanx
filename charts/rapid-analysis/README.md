@@ -48,7 +48,7 @@ Shared chart for the Rapid Analysis applications, which run scripts from the Rap
 | redis.storage.request | string | `"1Gi"` | The size of the storage request. |
 | redis.tolerations | list | `[]` | Toleration specifications for the redis pods |
 | resources | object | `{}` | This allows the specification of resources (CPU, memory) requires to run the container. |
-| scripts | object | `{}` | List of script objects to run for the broadcaster. This section MUST have the following attribute specified for each entry. _name_ (The full path for the script) The following attributes are optional _resources_ (A resource object specification) _nodeSelector_ (A node selector object specification) _tolerations_ (A list of tolerations) _affinity_ (An affinity object specification) |
+| scripts | list | `[]` | List of script objects to run for the broadcaster. This section MUST have the following attribute specified for each entry. _name_ (The full path for the script) The following attributes are optional _resources_ (A resource object specification) _nodeSelector_ (A node selector object specification) _tolerations_ (A list of tolerations) _affinity_ (An affinity object specification) |
 | securityContext | object | `{}` | This section allows for specification of security context information. If the section is used, at least one of the following attributes must be specified. _uid_ (User id to run application as), _gid_ (Group id of the user that runs the application), _fid_ (File system context user id), |
 | sentry.enabled | bool | `true` | This specifies whether to use sentry or not. |
 | squid.affinity | object | `{}` | Affinity rules for the squid pods |
@@ -56,6 +56,7 @@ Shared chart for the Rapid Analysis applications, which run scripts from the Rap
 | squid.enabled | bool | `false` | This specifies whether to use squid or not. |
 | squid.env | object | `{}` | This section holds a set of key, value pairs for environmental variables (ENV_VAR: value). |
 | squid.envSecrets | list | `[]` | This section holds specifications for secret injection. |
+| squid.host | string | `""` | When squid is not enabled, the hostname of another application's squid to expose in this namespace as `squid-service`, which the pods use to upload to the remote bucket. |
 | squid.image.pullPolicy | string | `"IfNotPresent"` | The policy to apply when pulling an image for deployment. |
 | squid.image.repository | string | `"ubuntu/squid"` | The Docker registry name for the squid container image. |
 | squid.image.tag | string | `"edge"` | The tag of the squid container image to use. |

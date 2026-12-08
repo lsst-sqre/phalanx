@@ -15,4 +15,15 @@ spec:
     targetPort: 3128
     protocol: TCP
     name: squid-proxy
+{{- else if .Values.squid.host }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: squid-service
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "rapid-analysis.squid.labels" . | nindent 4 }}
+spec:
+  type: ExternalName
+  externalName: {{ .Values.squid.host | quote }}
 {{- end }}
