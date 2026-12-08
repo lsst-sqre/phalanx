@@ -1,0 +1,8 @@
+apiVersion: v2
+name: rapid-analysis
+version: 1.0.0
+description: >-
+  Shared chart for the Rapid Analysis applications, which run scripts from the
+  Rapid Analysis image as Deployments and StatefulSets.
+sources:
+  - https://github.com/lsst-so/rubintv_production
