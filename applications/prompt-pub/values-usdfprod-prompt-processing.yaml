@@ -2,7 +2,7 @@ replicaCount: 1
 
 image:
   repository: "ghcr.io/lsst-dm/prompt_publication_service"
-  tag: "3.0.0"
+  tag: "tickets-dm-57396-fixup"
 
 publication:
   stateDB: "postgresql://prompt_pub@usdf-butler-prompt-publication-db-tx.sdf.slac.stanford.edu/promptpub"
