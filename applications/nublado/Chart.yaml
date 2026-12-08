@@ -5,7 +5,7 @@ description: "JupyterHub for the Rubin Science Platform"
 sources:
   - "https://github.com/lsst-sqre/nublado"
 home: "https://nublado.lsst.io/"
-appVersion: 17.0.0
+appVersion: 17.0.1
 
 dependencies:
   - name: jupyterhub
