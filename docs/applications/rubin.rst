@@ -27,6 +27,7 @@ Argo CD project: ``rubin``
    ppdb-replication/index
    production-tools/index
    rapid-analysis/index
+   rapid-analysis-extras/index
    river-next/index
    rubintv/index
    rubintv-dev/index

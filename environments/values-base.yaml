@@ -33,6 +33,7 @@ applications:
   obssys: true
   portal: true
   rapid-analysis: true
+  rapid-analysis-extras: true
   rubintv: true
   rubin-too-producer: true
   sasquatch: true

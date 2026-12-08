@@ -86,30 +86,6 @@ rapid-analysis:
         cpu: 1.0
         memory: 12G
   ###
-  ### Misc pods
-  ###
-  - name: summit/misc/runAllSky.py
-    mounts:
-    - allsky-data
-    - project-shared
-    resources:
-      requests:
-        cpu: 2.0
-        memory: 6G
-      limits:
-        cpu: 2.0
-        memory: 8G
-  - name: summit/misc/runTmaTelemetry.py
-    mounts:
-    - project-shared
-    resources:
-      requests:
-        cpu: 1.0
-        memory: 6G
-      limits:
-        cpu: 1.0
-        memory: 8G
-  ###
   ### LSSTCam pods
   ###
   - name: LSSTCam/runButlerWatcher.py
@@ -165,21 +141,6 @@ rapid-analysis:
     mounts:
     - lsstcam-data
     - project-shared
-  - name: LSSTCam/runMetadataServerRaPerformance.py
-    mounts:
-    - lsstcam-data
-    - project-shared
-  - name: LSSTCam/runCleanup.py
-    mounts:
-    - lsstcam-data
-    - project-shared
-    resources:
-      requests:
-        cpu: 0.5
-        memory: 8G
-      limits:
-        cpu: 1.0
-        memory: 25G
   - name: LSSTCam/runPlotter.py
     replicas: 2
     mounts:
@@ -216,18 +177,6 @@ rapid-analysis:
       limits:
         cpu: 1.0
         memory: 12G
-  - name: LSSTCam/runPerformanceMonitor.py
-    mounts:
-    - lsstcam-data
-    - project-shared
-    replicas: 5
-    resources:
-      requests:
-        cpu: 1.0
-        memory: 6G
-      limits:
-        cpu: 1.0
-        memory: 8G
   - name: LSSTCam/runClusterManager.py
     mounts:
     - lsstcam-data
@@ -421,11 +370,6 @@ rapid-analysis:
     readOnly: true
     server: nfs-lsstcam.cp.lsst.org
     serverPath: /lsstcam/lsstdata/base/maintel
-  - name: allsky-data
-    containerPath: /data/allsky
-    readOnly: true
-    server: nfs-auxtel.cp.lsst.org
-    serverPath: /auxtel/allsky
   - name: project-shared
     containerPath: /project
     readOnly: false

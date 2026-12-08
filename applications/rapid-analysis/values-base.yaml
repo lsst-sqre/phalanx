@@ -154,17 +154,6 @@ rapid-analysis:
       limits:
         cpu: 1.0
         memory: 12G
-  - name: LSSTCam/runCleanup.py
-    mounts:
-    - lsstcam-data
-    - project-shared
-    resources:
-      requests:
-        cpu: 0.5
-        memory: 3G
-      limits:
-        cpu: 1.0
-        memory: 6G
   - name: LSSTCam/runClusterManager.py
     mounts:
     - lsstcam-data

@@ -264,6 +264,12 @@ applications:
   # -- Enable the prompt-redis application
   prompt-redis: false
 
+  # -- Enable the rapid-analysis application
+  rapid-analysis: false
+
+  # -- Enable the rapid-analysis-extras application
+  rapid-analysis-extras: false
+
   # -- Enable the rubintv application
   rubintv: false
 
