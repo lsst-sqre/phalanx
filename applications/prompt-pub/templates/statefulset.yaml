@@ -68,6 +68,8 @@ spec:
                 secretKeyRef:
                   key: lsst_db_auth_credentials
                   name: prompt-pub
+            - name: PGUSER
+              value: {{ .Values.middleware.defaultPostgresUser | quote }}
             - name: {{ printf "LSST_RESOURCES_S3_PROFILE_%s" .Values.middleware.lsstResources.awsProfile }}
               value: {{ .Values.middleware.lsstResources.s3EndpointEmbargo }}
             - name: AWS_SHARED_CREDENTIALS_FILE

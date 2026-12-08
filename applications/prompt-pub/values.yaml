@@ -62,6 +62,9 @@ middleware:
     # -- AWS profile name to use for the embargo S3 endpoint
     awsProfile: "embargo"
 
+  # -- Postgres username to use for connections to Butler databases when the Butler config does not specify one.
+  defaultPostgresUser: "prompt_pub"
+
 alloyDbProxy:
 
   image:
