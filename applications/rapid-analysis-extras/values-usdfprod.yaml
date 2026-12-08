@@ -22,12 +22,16 @@ rapid-analysis:
     AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
     AWS_RESPONSE_CHECKSUM_VALIDATION: WHEN_REQUIRED
     HOME: /home/saluser
+  envSecrets:
   podAnnotations:
     edu.stanford.slac.sdf.project/usdf-embargo: "true"
   securityContext:
     uid: 17951
     gid: 4085
   scripts:
+  ###
+  ### LSSTCam monitoring
+  ###
   - name: LSSTCam/runButlerCanary.py
     mounts:
     - sdf-scratch
@@ -41,14 +45,6 @@ rapid-analysis:
     containerPath: /secrets
     dbUser: rapid_analysis
   pvcMountpointClaim:
-  - name: sdf-group-rubin
-    containerPath: /sdf/group/rubin
-    claimSize: 1Gi
-    accessMode: ReadWriteMany
-  - name: sdf-data-rubin
-    containerPath: /sdf/data/rubin
-    claimSize: 1Gi
-    accessMode: ReadWriteMany
   - name: sdf-scratch
     containerPath: /sdf/scratch
     claimSize: 1Gi
@@ -60,6 +56,3 @@ rapid-analysis:
     limits:
       cpu: 1.0
       memory: 2.5G
-  redis:
-    enabled: false
-    port: 6379
