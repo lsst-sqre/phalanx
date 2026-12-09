@@ -22,7 +22,7 @@ strimzi-kafka:
         enabled: true
     externalListener:
       tls:
-        enabled:
+        enabled: true
       renewal:
         enabled: true
       bootstrap:
