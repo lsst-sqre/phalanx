@@ -23,8 +23,8 @@ strimzi-kafka:
     externalListener:
       tls:
         enabled: true
-      renewal:
-        enabled: true
+        renewal:
+          enabled: true
       bootstrap:
         loadBalancerIP: "140.252.146.59"
         host: sasquatch-tts-kafka-bootstrap.lsst.codes
