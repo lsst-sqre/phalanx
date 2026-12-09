@@ -19,7 +19,7 @@ lfaCredentialsKey: lfa-credentials.ini
 logger:
   workdir: /lsst/data
   h5py: true
-  template: "${name}/%Y/%m/%d/VMS-${name}-%Y-%m-%dT%H:%M:%S.hdf"
+  template: "${name}/%Y/%m/%d/VMS-${name}-%Y-%m-%dT%H:%M.hdf"
   rotate: "1D"
 
 # -- S3 section of the vmslogger configuration file
