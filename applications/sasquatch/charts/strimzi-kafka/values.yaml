@@ -92,7 +92,7 @@ kafka:
           # -- cmctl image
           repository: "quay.io/jetstack/cmctl"
           # -- cmctl image tag
-          tag: "v2.1.1"
+          tag: "v2.6.2"
 
     bootstrap:
       # Load balancer IP configuration

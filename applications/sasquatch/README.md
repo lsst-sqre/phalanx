@@ -829,7 +829,7 @@ Rubin Observatory's telemetry service
 | strimzi-kafka.kafka.externalListener.tls.enabled | bool | `false` | Whether TLS encryption is enabled |
 | strimzi-kafka.kafka.externalListener.tls.renewal.enabled | bool | `false` | Whether to enable cronjob to fix the schedule for TLS bimonthly certificate renewal. |
 | strimzi-kafka.kafka.externalListener.tls.renewal.image.repository | string | `"quay.io/jetstack/cmctl"` | cmctl image |
-| strimzi-kafka.kafka.externalListener.tls.renewal.image.tag | string | `"v2.1.1"` | cmctl image tag |
+| strimzi-kafka.kafka.externalListener.tls.renewal.image.tag | string | `"v2.6.2"` | cmctl image tag |
 | strimzi-kafka.kafka.externalListener.tls.renewal.renewBefore | string | `"480h"` | If the cronjob fails to run when scheduled, renew anyway 20 days before expiration |
 | strimzi-kafka.kafka.externalListener.tls.renewal.schedule | string | `"0 8 2 */2 *"` | Cron schedule for the renewal. It runs the 2nd of every other month at 8:00 AM Chile time. |
 | strimzi-kafka.kafka.externalListener.tls.renewal.timeZone | string | `"America/Santiago"` | Time zone for `schedule` |
