@@ -6,6 +6,9 @@ metadata:
 
 spec:
   secretName: {{ .Values.cluster.name }}-external-tls
+  {{- if .Values.kafka.externalListener.tls.renewal.enabled }}
+    renewBefore: {{ .Values.kafka.externalListener.tls.renewal.renewBefore | quote }}
+  {{- end }}
   {{- with .Values.cluster.privateKey }}
   privateKey:
     encoding: {{ .encoding | quote }}

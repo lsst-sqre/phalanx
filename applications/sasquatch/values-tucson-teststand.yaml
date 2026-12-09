@@ -22,6 +22,8 @@ strimzi-kafka:
         enabled: true
     externalListener:
       tls:
+        enabled:
+      renewal:
         enabled: true
       bootstrap:
         loadBalancerIP: "140.252.146.59"
