@@ -69,6 +69,10 @@ Common environment variables
       name: "gafaelfawr"
       key: "github-client-secret"
 {{- end }}
+{{- if and .Values.config.githubTokenExchange.enabled (not .Values.config.githubTokenExchange.audience) }}
+- name: "GAFAELFAWR_GITHUB_TOKEN_EXCHANGE__AUDIENCE"
+  value: {{ .Values.global.baseUrl | quote }}
+{{- end }}
 {{- if .Values.config.ldap.userDn }}
 - name: "GAFAELFAWR_LDAP__PASSWORD"
   valueFrom:
