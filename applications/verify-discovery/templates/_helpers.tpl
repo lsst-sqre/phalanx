@@ -70,8 +70,20 @@ The settings the worker, the signer and each check share: which checks run
 - name: "SARC_RETENTION_DAYS"
   value: {{ .Values.config.retentionDays | quote }}
 {{- if .Values.devSource.enabled }}
+{{- if .Values.devSource.checkerSubPath }}
+- name: "PYTHONPATH"
+  value: "/opt/sarc-service/src:/opt/rubin-sarc-check/src"
+# The checker states its version from git; its clone belongs to someone else.
+- name: "GIT_CONFIG_COUNT"
+  value: "1"
+- name: "GIT_CONFIG_KEY_0"
+  value: "safe.directory"
+- name: "GIT_CONFIG_VALUE_0"
+  value: "/opt/rubin-sarc-check"
+{{- else }}
 - name: "PYTHONPATH"
   value: "/opt/sarc-service/src"
+{{- end }}
 {{- end }}
 {{- end }}
 
@@ -84,6 +96,12 @@ The source checkout, mounted over the image's code in development
   mountPath: "/opt/sarc-service"
   subPath: {{ required "devSource.subPath must be set when devSource.enabled" .Values.devSource.subPath | quote }}
   readOnly: true
+{{- with .Values.devSource.checkerSubPath }}
+- name: "dev-source"
+  mountPath: "/opt/rubin-sarc-check"
+  subPath: {{ . | quote }}
+  readOnly: true
+{{- end }}
 {{- end }}
 {{- end }}
 

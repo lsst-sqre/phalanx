@@ -26,6 +26,7 @@ Checks linkages against Rubin's SARC guidance and signs those that pass
 | config.signerDailyLinkages | int | `50000` | Linkages the signer signs in any 24 hours, for all users together |
 | config.useVaultSecret | bool | `false` | Whether to create that Secret from Vault with a VaultSecret. If false, it must be created by hand with the same keys. |
 | config.weeklyLinkages | int | `20000` | Signed linkages per user in any 7 days |
+| devSource.checkerSubPath | string | `""` | Path within that volume of a clone of lsst-ssp/sarc-guidance, to run the checker from it too (its root, holding `src/` and `.git`); empty for the image's checker. Signatures then name its version as git describes it. |
 | devSource.enabled | bool | `false` | Whether to run from the checkout, in every container and check. The web process reloads when a file changes; restart the pod for the worker and signer (checks start fresh each time). |
 | devSource.storageClassName | string | None, must be set when enabled | Storage class of the volume holding the checkout. At USDF, `sdf-data-rubin` provisions a hostPath of the whole /sdf/data/rubin filesystem, of which the pods mount only `devSource.subPath`. |
 | devSource.subPath | string | None, must be set when enabled | Path of the checkout (its root, holding `src/`) within that volume. Its files must be readable by the pods' `runAsGroup`. |

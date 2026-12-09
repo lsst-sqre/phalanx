@@ -164,6 +164,11 @@ devSource:
   # @default -- None, must be set when enabled
   subPath: null
 
+  # -- Path within that volume of a clone of lsst-ssp/sarc-guidance, to run
+  # the checker from it too (its root, holding `src/` and `.git`); empty for
+  # the image's checker. Signatures then name its version as git describes it.
+  checkerSubPath: ""
+
 # -- User and group the pods run as (the signer container runs as uid 10002).
 # `fsGroup` is not set: the development volume is a hostPath of existing files
 # that must never be chowned.

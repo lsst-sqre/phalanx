@@ -1,7 +1,7 @@
 image:
   # The image supplies Python and the dependencies; the code comes from the
   # checkout (devSource). A development image: CI run by hand, the short SHA.
-  tag: "39c9229"
+  tag: "8453f69"
   pullSecrets: ["verify-discovery-pull"]
 
 config:
@@ -31,6 +31,8 @@ devSource:
   enabled: true
   storageClassName: "sdf-data-rubin"
   subPath: "user/mjuric/projects/github.com/juriclab/sarc-guidance-service"
+  # The checker from a clone kept for this (check out there what should run).
+  checkerSubPath: "user/mjuric/projects/github.com/lsst-ssp/sarc-guidance-dev"
 
 podSecurityContext:
   runAsNonRoot: true
