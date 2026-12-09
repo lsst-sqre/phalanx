@@ -26,7 +26,7 @@ tests:
             [[site]]
             name = "bts"
             cluster = "manke"
-            namespace = "rapid-analysis"
+            namespaces = ["rapid-analysis","rapid-analysis-extras"]
             lokiAddr = "https://loki-query.ls.lsst.org"
             consdbUrl = "http://consdb-pq.consdb.svc.cluster.local:8080/consdb/query"
 

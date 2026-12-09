@@ -6,7 +6,9 @@ config:
   site:
     name: "bts"
     cluster: "manke"
-    namespace: "rapid-analysis"
+    namespaces:
+      - "rapid-analysis"
+      - "rapid-analysis-extras"
     lokiAddr: "https://loki-query.ls.lsst.org"
     consdbUrl: "http://consdb-pq.consdb.svc.cluster.local:8080/consdb/query"
 
@@ -15,6 +17,7 @@ gafaelfawrToken:
 
 image:
   # Pinned per site, so each one moves to a new release on its own.
-  # Testing the DM-56855 branch build: revert to a release tag, and drop
+  # Testing the DM-57399 branch build: revert to a release tag, and drop
   # Always, before merging. A branch tag is overwritten on every push.
-  tag: "v0.3.0"
+  tag: "tickets-DM-57399"
+  pullPolicy: "Always"
