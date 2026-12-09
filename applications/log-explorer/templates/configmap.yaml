@@ -17,7 +17,7 @@ data:
     [[site]]
     name = {{ .Values.config.site.name | quote }}
     cluster = {{ required "config.site.cluster is required" .Values.config.site.cluster | quote }}
-    namespace = {{ required "config.site.namespace is required" .Values.config.site.namespace | quote }}
+    namespaces = {{ required "config.site.namespaces is required" .Values.config.site.namespaces | toJson }}
     lokiAddr = {{ required "config.site.lokiAddr is required" .Values.config.site.lokiAddr | quote }}
     consdbUrl = {{ required "config.site.consdbUrl is required" .Values.config.site.consdbUrl | quote }}
     {{- with .Values.config.site.consdbTokenFile }}
