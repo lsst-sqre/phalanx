@@ -23,7 +23,7 @@ podSecurityContext:
 # Run from mjuric/ssp-vet's working checkout, reloading on change.
 devSource:
   enabled: true
-  subPath: "user/mjuric/projects/github.com/mjuric/ssp-vet/src"
+  subPath: "user/mjuric/projects/github.com/mjuric/ssp-vet"
 
 env:
   # Epoch stamps for all exposures; epochs20 and the 6-exposure set stay on disk.

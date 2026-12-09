@@ -56,7 +56,7 @@ spec:
           env:
             {{- if .Values.devSource.enabled }}
             - name: "PYTHONPATH"
-              value: "/opt/ssp-vet-src"
+              value: "/opt/ssp-vet/src:/opt/ssp-vet/orbit/src"
             - name: "PYTHONDONTWRITEBYTECODE"
               value: "1"
             {{- end }}
@@ -110,7 +110,7 @@ spec:
               mountPath: "/tmp"
             {{- if .Values.devSource.enabled }}
             - name: "data"
-              mountPath: "/opt/ssp-vet-src"
+              mountPath: "/opt/ssp-vet"
               subPath: {{ required "devSource.subPath must be set when devSource.enabled" .Values.devSource.subPath | quote }}
               readOnly: true
             {{- end }}
