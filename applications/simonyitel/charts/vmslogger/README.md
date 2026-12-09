@@ -13,7 +13,7 @@ VMS loggers that record VMS telemetry and push the files to the LFA
 | image.revision | int | `nil` | The cycle revision to add to the image tag |
 | image.tag | string | `""` | Image tag. If empty, uses `global.controlSystem.imageTag` |
 | lfaCredentialsKey | string | `"lfa-credentials.ini"` | Name of the key in the namespace secret holding the LFA S3 credentials |
-| logger | object | `{"h5py":true,"rotate":"1D","template":"${name}/%Y/%m/%d/VMS-${name}-%Y-%m-%dT%H:%M:%S.hdf","workdir":"/lsst/data"}` | Logger section of the vmslogger configuration file |
+| logger | object | `{"h5py":true,"rotate":"1D","template":"${name}/%Y/%m/%d/VMS-${name}-%Y-%m-%dT%H:%M.hdf","workdir":"/lsst/data"}` | Logger section of the vmslogger configuration file |
 | loggers | list | `[]` | List of VMS devices to run a logger for. Each entry needs a `name` (used in resource names) and a `device` (M1M3, M2 or Rotator). |
 | nodeSelector | object | `{}` | Node selector for the logger pods |
 | resources | object | `{}` | Resources (CPU, memory) for each logger container |

@@ -53,7 +53,7 @@ Deployment for the Simonyi Survey Telescope CSCs
 | vmslogger.image.revision | int | `nil` | The cycle revision to add to the image tag |
 | vmslogger.image.tag | string | `""` | Image tag. If empty, uses `global.controlSystem.imageTag` |
 | vmslogger.lfaCredentialsKey | string | `"lfa-credentials.ini"` | Name of the key in the namespace secret holding the LFA S3 credentials |
-| vmslogger.logger | object | `{"h5py":true,"rotate":"1D","template":"${name}/%Y/%m/%d/VMS-${name}-%Y-%m-%dT%H:%M:%S.hdf","workdir":"/lsst/data"}` | Logger section of the vmslogger configuration file |
+| vmslogger.logger | object | `{"h5py":true,"rotate":"1D","template":"${name}/%Y/%m/%d/VMS-${name}-%Y-%m-%dT%H:%M.hdf","workdir":"/lsst/data"}` | Logger section of the vmslogger configuration file |
 | vmslogger.loggers | list | `[]` | List of VMS devices to run a logger for. Each entry needs a `name` (used in resource names) and a `device` (M1M3, M2 or Rotator). |
 | vmslogger.nodeSelector | object | `{}` | Node selector for the logger pods |
 | vmslogger.resources | object | `{}` | Resources (CPU, memory) for each logger container |
