@@ -358,6 +358,9 @@ applications:
   # environments.
   vault-secrets-operator: true
 
+  # -- Enable the verify-discovery application
+  verify-discovery: false
+
   # -- Enable the vo-cutouts application
   vo-cutouts: false
 

@@ -1,0 +1,28 @@
+image:
+  # The image supplies Python and the dependencies; the code comes from the
+  # checkout (devSource). Set to the first image pushed to ghcr.
+  tag: "0.1.0"
+  pullSecrets: ["verify-discovery-pull"]
+
+config:
+  # Of the GitHub OAuth app whose callback is
+  # https://<this environment's host>/verify-discovery/auth/callback.
+  githubClientId: "set-me"
+  # The published key list, with the service's signing key as a current entry.
+  keyList: '{"keys": []}'
+
+persistence:
+  storageClassName: "wekafs--sdf-k8s01"
+  sharedStorageClassName: "wekafs--sdf-k8s01"
+
+# Run from the working checkout of juriclab/sarc-guidance-service.
+devSource:
+  enabled: true
+  storageClassName: "sdf-data-rubin"
+  subPath: "user/mjuric/projects/github.com/juriclab/sarc-guidance-service"
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  # rubin_users, which can read the checkout.
+  runAsGroup: 4085
