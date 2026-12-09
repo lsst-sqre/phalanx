@@ -245,7 +245,7 @@ love-manager:
     enabled: true
     image:
       repository: ts-dockerhub.lsst.org/love-view-backup
-      revision: 0
+      revision: 3
       pullPolicy: Always
     schedule: 0 12 * * *
     resources:
