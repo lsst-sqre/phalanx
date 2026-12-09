@@ -5,6 +5,9 @@ kind: PersistentVolumeClaim
 metadata:
   name: vmslogger-{{ .name }}-data
   namespace: {{ $.Values.global.controlSystem.appNamespace }}
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+    helm.sh/resource-policy: keep
 spec:
   accessModes:
     - {{ $.Values.storage.accessMode | quote }}
