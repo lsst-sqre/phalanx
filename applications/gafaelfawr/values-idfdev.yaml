@@ -51,6 +51,11 @@ config:
   oidcServer:
     enabled: true
 
+  # Allow GitHub Actions workflows to exchange ID tokens for Gafaelfawr
+  # tokens.
+  githubTokenExchange:
+    enabled: true
+
   # User quota settings for services.
   quota:
     default:
