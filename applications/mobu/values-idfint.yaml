@@ -76,6 +76,26 @@ config:
           repoRef: "main"
           maxExecutions: 1
         restart: true
+    - name: "tutorial-dp2-rc"
+      count: 1
+      users:
+        - username: "bot-mobu-tutorial-dp2-rc"
+      scopes:
+        - "exec:notebook"
+        - "exec:portal"
+        - "read:image"
+        - "read:tap"
+      business:
+        type: "NotebookRunnerCounting"
+        options:
+          cellExecutionTimeout: "1000s"
+          image:
+            class: "by-tag"
+            tag: "r30_0_13_rc5_rsp3185"
+          repoUrl: "https://github.com/lsst/tutorial-notebooks.git"
+          repoRef: "main"
+          maxExecutions: 1
+        restart: true
     #- name: "tutorial-adhoc"
     #  # Designed to let us take an arbitrary tag and see whether tutorials
     #  # pass on it. Just change the tag under options.image.tag.
