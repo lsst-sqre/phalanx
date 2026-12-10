@@ -1,0 +1,206 @@
+# Default values for verify-discovery.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+image:
+  # -- Image of the service (web, worker, signer and each check)
+  repository: "ghcr.io/juriclab/sarc-guidance-service"
+
+  # -- Pull policy for the image
+  pullPolicy: "IfNotPresent"
+
+  # -- Tag of the image to use
+  # @default -- The appVersion of the chart
+  tag: null
+
+  # -- Names of image pull secrets in the app's namespace, for a private
+  # registry. The image is private, so pulling it requires one.
+  pullSecrets: []
+
+ingress:
+  # -- URL path prefix the app is served under. The ingress passes it through
+  # and the app serves every route under it (`SARC_BASE_PATH`).
+  pathPrefix: "/verify-discovery"
+
+  # -- Additional annotations for the ingress rule
+  annotations: {}
+
+config:
+  # -- Client id of the GitHub OAuth app users log in with. Its callback is
+  # `{global.baseUrl}{ingress.pathPrefix}/auth/callback`.
+  # @default -- None, must be set
+  githubClientId: null
+
+  # -- Name of the Secret holding the app's secrets (see `secrets.yaml`).
+  secretName: "verify-discovery"
+
+  # -- Whether to create that Secret from Vault with a VaultSecret. If false,
+  # it must be created by hand with the same keys.
+  useVaultSecret: false
+
+  # -- Signed linkages per user in any 7 days
+  weeklyLinkages: 20000
+
+  # -- Uploads per user in any 24 hours
+  dailyUploads: 20
+
+  # -- Largest upload, in MB
+  maxUploadMb: 50
+
+  # -- Days a job's files are kept (the archive is kept for good)
+  retentionDays: 30
+
+  # -- Linkages the signer signs in any 24 hours, for all users together
+  signerDailyLinkages: 50000
+
+  # -- Checks run at once. Keep 1 until the checker's cache is safe for more.
+  maxRunning: 1
+
+  # -- Minutes after which a check is stopped and its job ends in error
+  checkTimeoutMinutes: 120
+
+  # -- Whether checks run Rubin's database check (`--rubin-verify`). The
+  # signer's claims follow this and `knownObjects`.
+  databaseCheck: true
+
+  # -- Whether checks run the known-object check
+  knownObjects: true
+
+  # -- The published ades-sign key list (JSON) signed files are verified
+  # against; the signer's key must be a current key of it.
+  # @default -- None, must be set
+  keyList: null
+
+check:
+  # -- Resources of each check's pod. Requests equal limits, so a check gets
+  # its CPUs; the checker runs one process per CPU of its limit.
+  # @default -- See `values.yaml`
+  resources:
+    requests:
+      cpu: "32"
+      memory: "64Gi"
+    limits:
+      cpu: "32"
+      memory: "64Gi"
+
+  # -- Seconds after which an ended check's Job is deleted (the worker
+  # deletes it sooner, when it has read its result)
+  ttlSecondsAfterFinished: 300
+
+# -- Resources of the web container
+# @default -- See `values.yaml`
+webResources:
+  requests:
+    cpu: "100m"
+    memory: "256Mi"
+  limits:
+    cpu: "1"
+    memory: "1Gi"
+
+# -- Resources of the worker container, which only dispatches checks
+# @default -- See `values.yaml`
+workerResources:
+  requests:
+    cpu: "100m"
+    memory: "256Mi"
+  limits:
+    cpu: "1"
+    memory: "1Gi"
+
+# -- Resources of the signer container
+# @default -- See `values.yaml`
+signerResources:
+  requests:
+    cpu: "100m"
+    memory: "256Mi"
+  limits:
+    cpu: "1"
+    memory: "1Gi"
+
+persistence:
+  # -- Storage class of the claims only the main pod mounts (`data`,
+  # `archive`, `signer-log`)
+  # @default -- The cluster default
+  storageClassName: null
+
+  # -- Storage class of the claims the main pod and each check mount (`work`,
+  # `cache`), which must be ReadWriteMany
+  # @default -- The cluster default
+  sharedStorageClassName: null
+
+  # -- Size of `data`: the database, and each job's upload and downloadable
+  # files for the retention period
+  dataSize: "20Gi"
+
+  # -- Size of `archive`: every signed job, kept for good
+  archiveSize: "50Gi"
+
+  # -- Size of `signer-log`: the signer's log of what it signed
+  signerLogSize: "1Gi"
+
+  # -- Size of `work`: the working directories of running checks
+  workSize: "50Gi"
+
+  # -- Size of `cache`: layup's ephemeris data, the MPC catalogue and the
+  # known-object snapshots
+  cacheSize: "20Gi"
+
+# Development mode: run the service's code from a source checkout instead of
+# the code in the image, which then supplies only Python and the dependencies.
+devSource:
+  # -- Whether to run from the checkout, in every container and check. The web
+  # process reloads when a file changes; restart the pod for the worker and
+  # signer (checks start fresh each time).
+  enabled: false
+
+  # -- Storage class of the volume holding the checkout. At USDF,
+  # `sdf-data-rubin` provisions a hostPath of the whole /sdf/data/rubin
+  # filesystem, of which the pods mount only `devSource.subPath`.
+  # @default -- None, must be set when enabled
+  storageClassName: null
+
+  # -- Path of the checkout (its root, holding `src/`) within that volume. Its
+  # files must be readable by the pods' `runAsGroup`.
+  # @default -- None, must be set when enabled
+  subPath: null
+
+  # -- Path within that volume of a clone of lsst-ssp/sarc-guidance, to run
+  # the checker from it too (its root, holding `src/` and `.git`); empty for
+  # the image's checker. Signatures then name its version as git describes it.
+  checkerSubPath: ""
+
+# -- User and group the pods run as (the signer container runs as uid 10002).
+# `fsGroup` is not set: the development volume is a hostPath of existing files
+# that must never be chowned.
+# @default -- See `values.yaml`
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  runAsGroup: 10001
+
+# -- Affinity rules for the main pod
+affinity: {}
+
+# -- Node selection rules for the main pod
+nodeSelector: {}
+
+# -- Annotations for the main pod
+podAnnotations: {}
+
+# -- Tolerations for the main pod
+tolerations: []
+
+# The following will be set by parameters injected by Argo CD and should not
+# be set in the individual environment values files.
+global:
+  # -- Base URL for the environment
+  # @default -- Set by Argo CD
+  baseUrl: null
+
+  # -- Host name for ingress
+  # @default -- Set by Argo CD
+  host: null
+
+  # -- Base path for Vault secrets
+  # @default -- Set by Argo CD
+  vaultSecretsPath: null

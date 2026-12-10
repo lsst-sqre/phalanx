@@ -1,0 +1,257 @@
+{{- $psc := .Values.podSecurityContext | default dict -}}
+{{- range $key := list "fsGroup" "fsGroupChangePolicy" -}}
+{{- if hasKey $psc $key -}}
+{{- fail (printf "podSecurityContext must not set %s: the development volume is a hostPath of existing files that must never be chowned" $key) -}}
+{{- end -}}
+{{- end -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "verify-discovery"
+  labels:
+    {{- include "verify-discovery.labels" . | nindent 4 }}
+spec:
+  # One replica, replaced rather than rolled: SQLite on a ReadWriteOnce volume
+  # takes a single writer, and the worker owns the queue.
+  replicas: 1
+  strategy:
+    type: "Recreate"
+  selector:
+    matchLabels:
+      {{- include "verify-discovery.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+        {{- with .Values.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      labels:
+        {{- include "verify-discovery.selectorLabels" . | nindent 8 }}
+    spec:
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      # Only the worker gets Kubernetes credentials (the kube-api volume).
+      serviceAccountName: "verify-discovery-worker"
+      automountServiceAccountToken: false
+      {{- include "verify-discovery.pullSecrets" . | nindent 6 }}
+      containers:
+        # The pages and the API. Secrets: GitHub's OAuth client secret and the
+        # session key.
+        - name: "web"
+          image: {{ include "verify-discovery.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- if .Values.devSource.enabled }}
+          command:
+            - "python"
+            - "-m"
+            - "uvicorn"
+            - "sarc_service.app:app"
+            - "--host=0.0.0.0"
+            - "--port=8000"
+            - "--proxy-headers"
+            - "--forwarded-allow-ips=*"
+            - "--reload"
+            - "--reload-dir=/opt/sarc-service/src"
+          {{- else }}
+          command: ["sarc-service", "web"]
+          {{- end }}
+          env:
+            {{- include "verify-discovery.commonEnv" . | nindent 12 }}
+            - name: "SARC_BASE_PATH"
+              value: {{ .Values.ingress.pathPrefix | quote }}
+            - name: "SARC_PUBLIC_URL"
+              value: "{{ required "global.baseUrl must be set" .Values.global.baseUrl }}{{ .Values.ingress.pathPrefix }}"
+            - name: "GITHUB_CLIENT_ID"
+              value: {{ required "config.githubClientId must be set" .Values.config.githubClientId | quote }}
+            - name: "GITHUB_CLIENT_SECRET_FILE"
+              value: "/run/secrets/web/github-client-secret"
+            - name: "SARC_SESSION_SECRET_FILE"
+              value: "/run/secrets/web/session-secret"
+            {{- if .Values.devSource.enabled }}
+            - name: "WATCHFILES_FORCE_POLLING"
+              value: "true"
+            {{- end }}
+          ports:
+            - name: "http"
+              containerPort: 8000
+              protocol: "TCP"
+          readinessProbe:
+            httpGet:
+              path: "{{ .Values.ingress.pathPrefix }}/healthz"
+              port: "http"
+          {{- if not .Values.devSource.enabled }}
+          livenessProbe:
+            httpGet:
+              path: "{{ .Values.ingress.pathPrefix }}/healthz"
+              port: "http"
+            periodSeconds: 30
+            timeoutSeconds: 10
+            failureThreshold: 4
+          {{- end }}
+          resources:
+            {{- toYaml .Values.webResources | nindent 12 }}
+          securityContext:
+            {{- include "verify-discovery.containerSecurity" . | nindent 12 }}
+          volumeMounts:
+            - name: "data"
+              mountPath: "/data"
+            - name: "web-secrets"
+              mountPath: "/run/secrets/web"
+              readOnly: true
+            # The key list alone, to verify signed files.
+            - name: "config"
+              mountPath: "/etc/sarc-service/keys.json"
+              subPath: "keys.json"
+              readOnly: true
+            - name: "tmp-web"
+              mountPath: "/tmp"
+            {{- include "verify-discovery.devSourceMount" . | nindent 12 }}
+
+        # The queue: a Job per check, then signing (through the signer),
+        # archiving and publishing. Its service account may only manage Jobs.
+        - name: "worker"
+          image: {{ include "verify-discovery.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["sarc-service", "worker"]
+          env:
+            {{- include "verify-discovery.commonEnv" . | nindent 12 }}
+            - name: "SARC_RUNNER"
+              value: "kubernetes"
+            - name: "SARC_JOB_TEMPLATE"
+              value: "/etc/sarc-service/job.json"
+            - name: "SARC_MAX_RUNNING"
+              value: {{ .Values.config.maxRunning | quote }}
+            - name: "SARC_CHECK_TIMEOUT_MINUTES"
+              value: {{ .Values.config.checkTimeoutMinutes | quote }}
+          resources:
+            {{- toYaml .Values.workerResources | nindent 12 }}
+          securityContext:
+            {{- include "verify-discovery.containerSecurity" . | nindent 12 }}
+          volumeMounts:
+            - name: "data"
+              mountPath: "/data"
+            - name: "archive"
+              mountPath: "/archive"
+            - name: "work"
+              mountPath: "/work"
+            - name: "signer-socket"
+              mountPath: "/run/sarc-sign"
+            - name: "config"
+              mountPath: "/etc/sarc-service"
+              readOnly: true
+            - name: "kube-api"
+              mountPath: "/var/run/secrets/kubernetes.io/serviceaccount"
+              readOnly: true
+            - name: "tmp-worker"
+              mountPath: "/tmp"
+            {{- include "verify-discovery.devSourceMount" . | nindent 12 }}
+
+        # The only holder of the signing key, reached through a socket shared
+        # with the worker alone.
+        - name: "signer"
+          image: {{ include "verify-discovery.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["sarc-service", "signer"]
+          env:
+            {{- include "verify-discovery.commonEnv" . | nindent 12 }}
+            - name: "SARC_SIGNER_DAILY_LINKAGES"
+              value: {{ .Values.config.signerDailyLinkages | quote }}
+            - name: "SARC_SIGNING_KEY"
+              value: "/run/secrets/signer/signing-key"
+            - name: "ADES_SIGN_PASSPHRASE_FILE"
+              value: "/run/secrets/signer/signing-passphrase"
+          resources:
+            {{- toYaml .Values.signerResources | nindent 12 }}
+          securityContext:
+            {{- include "verify-discovery.containerSecurity" . | nindent 12 }}
+            runAsUser: 10002
+          volumeMounts:
+            - name: "signer-socket"
+              mountPath: "/run/sarc-sign"
+            - name: "signer-log"
+              mountPath: "/signer"
+            - name: "config"
+              mountPath: "/etc/sarc-service/keys.json"
+              subPath: "keys.json"
+              readOnly: true
+            - name: "signer-secrets"
+              mountPath: "/run/secrets/signer"
+              readOnly: true
+            - name: "tmp-signer"
+              mountPath: "/tmp"
+            {{- include "verify-discovery.devSourceMount" . | nindent 12 }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        {{- toYaml $psc | nindent 8 }}
+      volumes:
+        - name: "data"
+          persistentVolumeClaim:
+            claimName: "verify-discovery-data"
+        - name: "archive"
+          persistentVolumeClaim:
+            claimName: "verify-discovery-archive"
+        - name: "signer-log"
+          persistentVolumeClaim:
+            claimName: "verify-discovery-signer-log"
+        - name: "work"
+          persistentVolumeClaim:
+            claimName: "verify-discovery-work"
+        - name: "signer-socket"
+          emptyDir:
+            medium: "Memory"
+            sizeLimit: "1Mi"
+        - name: "tmp-web"
+          emptyDir: {}
+        - name: "tmp-worker"
+          emptyDir: {}
+        - name: "tmp-signer"
+          emptyDir: {}
+        - name: "config"
+          configMap:
+            name: "verify-discovery"
+        - name: "web-secrets"
+          secret:
+            secretName: {{ .Values.config.secretName | quote }}
+            defaultMode: 0444
+            items:
+              - key: "github-client-secret"
+                path: "github-client-secret"
+              - key: "session-secret"
+                path: "session-secret"
+        - name: "signer-secrets"
+          secret:
+            secretName: {{ .Values.config.secretName | quote }}
+            defaultMode: 0444
+            items:
+              - key: "signing-key"
+                path: "signing-key"
+              - key: "signing-passphrase"
+                path: "signing-passphrase"
+        # The worker's Kubernetes credentials, mounted in its container only.
+        - name: "kube-api"
+          projected:
+            sources:
+              - serviceAccountToken:
+                  path: "token"
+                  expirationSeconds: 3600
+              - configMap:
+                  name: "kube-root-ca.crt"
+                  items:
+                    - key: "ca.crt"
+                      path: "ca.crt"
+              - downwardAPI:
+                  items:
+                    - path: "namespace"
+                      fieldRef:
+                        fieldPath: "metadata.namespace"
+        {{- include "verify-discovery.devSourceVolume" . | nindent 8 }}

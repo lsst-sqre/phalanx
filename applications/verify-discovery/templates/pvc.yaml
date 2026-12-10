@@ -1,0 +1,58 @@
+{{- /*
+data, archive and signer-log: the main pod's alone (ReadWriteOnce). work and
+cache: the worker's and every check's (ReadWriteMany). The archive and the
+signer's log are the only record of what was signed, so neither Argo CD's
+pruning nor a Helm uninstall may take them.
+*/ -}}
+{{- $claims := list
+  (dict "name" "data" "size" .Values.persistence.dataSize "mode" "ReadWriteOnce" "class" .Values.persistence.storageClassName "keep" false)
+  (dict "name" "archive" "size" .Values.persistence.archiveSize "mode" "ReadWriteOnce" "class" .Values.persistence.storageClassName "keep" true)
+  (dict "name" "signer-log" "size" .Values.persistence.signerLogSize "mode" "ReadWriteOnce" "class" .Values.persistence.storageClassName "keep" true)
+  (dict "name" "work" "size" .Values.persistence.workSize "mode" "ReadWriteMany" "class" .Values.persistence.sharedStorageClassName "keep" false)
+  (dict "name" "cache" "size" .Values.persistence.cacheSize "mode" "ReadWriteMany" "class" .Values.persistence.sharedStorageClassName "keep" false)
+-}}
+{{- range $claims }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: "verify-discovery-{{ .name }}"
+  labels:
+    {{- include "verify-discovery.labels" $ | nindent 4 }}
+  {{- if .keep }}
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false
+    helm.sh/resource-policy: keep
+  {{- end }}
+spec:
+  accessModes:
+    - {{ .mode | quote }}
+  resources:
+    requests:
+      storage: {{ .size | quote }}
+  {{- with .class }}
+  storageClassName: {{ . | quote }}
+  {{- end }}
+{{- end }}
+{{- if .Values.devSource.enabled }}
+---
+# The development checkout's volume: at USDF a hostPath of a whole SDF
+# filesystem, of which the pods mount only devSource.subPath, read only. Its PV's
+# reclaim policy should be set to Retain before this claim is ever deleted.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: "verify-discovery-dev-source"
+  labels:
+    {{- include "verify-discovery.labels" . | nindent 4 }}
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false
+    helm.sh/resource-policy: keep
+spec:
+  accessModes:
+    - "ReadWriteMany"
+  resources:
+    requests:
+      storage: "1Gi"
+  storageClassName: {{ required "devSource.storageClassName must be set when devSource.enabled" .Values.devSource.storageClassName | quote }}
+{{- end }}

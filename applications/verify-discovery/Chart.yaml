@@ -1,0 +1,8 @@
+apiVersion: v2
+appVersion: 0.1.0
+description: Checks linkages against Rubin's SARC guidance and signs those that pass
+name: verify-discovery
+sources:
+- https://github.com/juriclab/sarc-guidance-service
+type: application
+version: 1.0.0
