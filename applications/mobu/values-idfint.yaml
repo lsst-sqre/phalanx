@@ -76,10 +76,10 @@ config:
           repoRef: "main"
           maxExecutions: 1
         restart: true
-    - name: "tutorial-dp2-rc"
+    - name: "tutorial-dp2-rc8"
       count: 1
       users:
-        - username: "bot-mobu-tutorial-dp2-rc"
+        - username: "bot-mobu-tutorial-dp2-rc8"
       scopes:
         - "exec:notebook"
         - "exec:portal"
@@ -91,7 +91,7 @@ config:
           cellExecutionTimeout: "1000s"
           image:
             class: "by-tag"
-            tag: "r30_0_13_rc5_rsp3185"
+            tag: "r30_0_13_rc8_rsp3187"
           repoUrl: "https://github.com/lsst/tutorial-notebooks.git"
           repoRef: "main"
           maxExecutions: 1
