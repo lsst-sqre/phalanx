@@ -188,14 +188,14 @@ jobs:
       # - on pushes to tickets/ branches if docs/ directory content changed
       #
       # Fork and dependabot pull requests are excluded by the branch-name
-      # checks since they cannot read the DOCVERSE_TOKEN secret.
+      # checks; forks don't get the GitHub OIDC token the upload authenticates
+      # with.
       - name: Upload to Docverse
-        uses: lsst-sqre/docverse-upload@v1
+        uses: lsst-sqre/docverse-upload@v2
         with:
           org: rubin
           project: phalanx
           dir: docs/_build/html
-          token: ${{ secrets.DOCVERSE_TOKEN }}
           github-token: ${{ github.token }}
           comment-on-pr: "true"
         if: >-
