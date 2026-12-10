@@ -1,7 +1,7 @@
 image:
   # The image supplies Python and the dependencies; the code comes from the
   # checkout (devSource). A development image: CI run by hand, the short SHA.
-  tag: "8453f69"
+  tag: "a9f181c"
   pullSecrets: ["verify-discovery-pull"]
 
 config:

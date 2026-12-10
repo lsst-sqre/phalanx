@@ -101,6 +101,11 @@ spec:
             - name: "web-secrets"
               mountPath: "/run/secrets/web"
               readOnly: true
+            # The key list alone, to verify signed files.
+            - name: "config"
+              mountPath: "/etc/sarc-service/keys.json"
+              subPath: "keys.json"
+              readOnly: true
             - name: "tmp-web"
               mountPath: "/tmp"
             {{- include "verify-discovery.devSourceMount" . | nindent 12 }}
