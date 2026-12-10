@@ -8,7 +8,7 @@ environment:
   DAF_BUTLER_REPOSITORY_INDEX: "/sdf/group/rubin/shared/data-repos.yaml"
   AWS_PROFILE: "rubin-plot-navigator"
   PGPASSFILE: "/opt/lsst/butler/secrets/postgres-credentials.txt"
-  PGUSER: "rubin"
+  PGUSER: "plot_navigator"
   AWS_SHARED_CREDENTIALS_FILE: "/opt/lsst/butler/secrets/aws-credentials.ini"
   LSST_RESOURCES_S3_PROFILE_embargo: "https://sdfembs3.sdf.slac.stanford.edu"
   LSST_DISABLE_BUCKET_VALIDATION: "1"
