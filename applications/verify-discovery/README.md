@@ -13,6 +13,7 @@ Checks linkages against Rubin's SARC guidance and signs those that pass
 | affinity | object | `{}` | Affinity rules for the main pod |
 | check.resources | object | See `values.yaml` | Resources of each check's pod. Requests equal limits, so a check gets its CPUs; the checker runs one process per CPU of its limit. |
 | check.ttlSecondsAfterFinished | int | `300` | Seconds after which an ended check's Job is deleted (the worker deletes it sooner, when it has read its result) |
+| config.admins | string | `""` | GitHub numeric ids (comma-separated) of the users who may see the admin page, an overview of everyone's activity; ids, not logins, which can be renamed and taken (`gh api users/LOGIN --jq .id`) |
 | config.checkTimeoutMinutes | int | `120` | Minutes after which a check is stopped and its job ends in error |
 | config.dailyUploads | int | `100` | Uploads per user in any 24 hours |
 | config.databaseCheck | bool | `true` | Whether checks run Rubin's database check (`--rubin-verify`). The signer's claims follow this and `knownObjects`. |

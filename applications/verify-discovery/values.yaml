@@ -44,6 +44,11 @@ config:
   # -- Uploads per user in any 24 hours
   dailyUploads: 100
 
+  # -- GitHub numeric ids (comma-separated) of the users who may see the
+  # admin page, an overview of everyone's activity; ids, not logins, which
+  # can be renamed and taken (`gh api users/LOGIN --jq .id`)
+  admins: ""
+
   # -- Largest upload, in MB
   maxUploadMb: 50
 
