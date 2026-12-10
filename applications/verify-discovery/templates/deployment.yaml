@@ -74,6 +74,14 @@ spec:
             # The reviewers of review requests (the admins review too).
             - name: "SARC_REVIEWERS"
               value: {{ .Values.config.reviewers | quote }}
+            # Where time-critical requests are emailed (queued here, sent by
+            # the worker).
+            - name: "SARC_REVIEW_EMAIL"
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.config.secretName | quote }}
+                  key: "review-email"
+                  optional: true
             - name: "GITHUB_CLIENT_SECRET_FILE"
               value: "/run/secrets/web/github-client-secret"
             - name: "SARC_SESSION_SECRET_FILE"
