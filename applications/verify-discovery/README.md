@@ -14,7 +14,7 @@ Checks linkages against Rubin's SARC guidance and signs those that pass
 | check.resources | object | See `values.yaml` | Resources of each check's pod. Requests equal limits, so a check gets its CPUs; the checker runs one process per CPU of its limit. |
 | check.ttlSecondsAfterFinished | int | `300` | Seconds after which an ended check's Job is deleted (the worker deletes it sooner, when it has read its result) |
 | config.checkTimeoutMinutes | int | `120` | Minutes after which a check is stopped and its job ends in error |
-| config.dailyUploads | int | `20` | Uploads per user in any 24 hours |
+| config.dailyUploads | int | `100` | Uploads per user in any 24 hours |
 | config.databaseCheck | bool | `true` | Whether checks run Rubin's database check (`--rubin-verify`). The signer's claims follow this and `knownObjects`. |
 | config.githubClientId | string | None, must be set | Client id of the GitHub OAuth app users log in with. Its callback is `{global.baseUrl}{ingress.pathPrefix}/auth/callback`. |
 | config.keyList | string | None, must be set | The published ades-sign key list (JSON) signed files are verified against; the signer's key must be a current key of it. |
