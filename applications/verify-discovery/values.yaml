@@ -42,7 +42,7 @@ config:
   weeklyLinkages: 20000
 
   # -- Uploads per user in any 24 hours
-  dailyUploads: 20
+  dailyUploads: 100
 
   # -- Largest upload, in MB
   maxUploadMb: 50
