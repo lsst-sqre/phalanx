@@ -31,6 +31,10 @@ publication:
     # -- Path to Prompt Prep repo config
     promptPrep: ""
 
+  # -- Name of the Postgres schema holding the Butler registry for the Google
+  # Cloud data-int prompt repo
+  googleIntRepoSchema: "prompt"
+
   butlerWriterKafka:
     # -- Address to Butler Writer Kafka
     address: "prompt-kafka-kafka-bootstrap.prompt-kafka:9092"

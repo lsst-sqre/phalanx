@@ -121,6 +121,11 @@ config:
   # @default -- No configuration file for prompt will be generated.
   promptPostgresUri: ""
 
+  # -- Name of the Postgres schema holding the current Butler database for
+  # Prompt Data Products.
+  # @default -- Must be set if `promptPostgresUri` is set.
+  promptPostgresSchema: ""
+
   # -- Postgres username used to connect to the Butler DB
   # @default -- Use values specified in per-repository Butler config files.
   pguser: ""

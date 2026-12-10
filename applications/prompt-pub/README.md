@@ -34,6 +34,7 @@ Manages the lifecycle of Butler Prompt Data Products as they move from the embar
 | publication.butlerWriterKafka.topic | string | `"butler-writer-ingestion-events"` | Butler Writer Kafka Topic.  Equal to kafka.outputTopic from the butler-writer-service app |
 | publication.butlerWriterKafka.username | string | `"prompt-publication-consumer"` | Kafka Consumer User Name |
 | publication.embargoBatchFileDir | string | `""` |  |
+| publication.googleIntRepoSchema | string | `"prompt"` | Name of the Postgres schema holding the Butler registry for the Google Cloud data-int prompt repo |
 | publication.repos.embargo | string | `""` | Path to Embargo Butler config |
 | publication.repos.main | string | `""` | Path to Main Butler config |
 | publication.repos.promptPrep | string | `""` | Path to Prompt Prep repo config |
