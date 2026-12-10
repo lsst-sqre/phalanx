@@ -10,6 +10,7 @@ publication:
     embargo: "s3://embargo@rubin-summit-users/butler_future.yaml"
     main: "/sdf/data/rubin/repo/main/butler_future.yaml"
     promptPrep: "/sdf/data/rubin/repo/prompt_prep/butler_future.yaml"
+  googleIntRepoSchema: "prompt_dm_57396"
   embargoBatchFileDir: "s3://embargo@rubin-summit-users/publication/prompt_processing/"
 
 middleware:
