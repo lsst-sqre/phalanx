@@ -135,17 +135,44 @@ spec:
             - name: "SARC_CHECK_TIMEOUT_MINUTES"
               value: {{ .Values.config.checkTimeoutMinutes | quote }}
             # Email about review requests, sent by the worker; none
-            # without a mail server. The links in them need the URL.
+            # without a mail server. The links in them need the URL. The
+            # server, account and addresses are in the Secret, all optional.
             - name: "SARC_PUBLIC_URL"
               value: "{{ .Values.global.baseUrl }}{{ .Values.ingress.pathPrefix }}"
-            - name: "SARC_REVIEW_EMAIL"
-              value: {{ .Values.config.reviewEmail | quote }}
-            - name: "SARC_SMTP_HOST"
-              value: {{ .Values.config.smtpHost | quote }}
             - name: "SARC_SMTP_PORT"
               value: {{ .Values.config.smtpPort | quote }}
+            - name: "SARC_SMTP_STARTTLS"
+              value: {{ ternary "1" "0" .Values.config.smtpStarttls | quote }}
+            - name: "SARC_REVIEW_EMAIL"
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.config.secretName | quote }}
+                  key: "review-email"
+                  optional: true
+            - name: "SARC_SMTP_HOST"
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.config.secretName | quote }}
+                  key: "smtp-host"
+                  optional: true
+            - name: "SARC_SMTP_USER"
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.config.secretName | quote }}
+                  key: "smtp-user"
+                  optional: true
+            - name: "SARC_SMTP_PASSWORD"
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.config.secretName | quote }}
+                  key: "smtp-password"
+                  optional: true
             - name: "SARC_MAIL_FROM"
-              value: {{ .Values.config.mailFrom | quote }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.config.secretName | quote }}
+                  key: "mail-from"
+                  optional: true
           resources:
             {{- toYaml .Values.workerResources | nindent 12 }}
           securityContext:

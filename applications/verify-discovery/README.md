@@ -20,16 +20,14 @@ Checks linkages against Rubin's SARC guidance and signs those that pass
 | config.githubClientId | string | None, must be set | Client id of the GitHub OAuth app users log in with. Its callback is `{global.baseUrl}{ingress.pathPrefix}/auth/callback`. |
 | config.keyList | string | None, must be set | The published ades-sign key list (JSON) signed files are verified against; the signer's key must be a current key of it. |
 | config.knownObjects | bool | `true` | Whether checks run the known-object check |
-| config.mailFrom | string | `""` | The emails' sender |
 | config.maxRunning | int | `1` | Checks run at once. Keep 1 until the checker's cache is safe for more. |
 | config.maxUploadMb | int | `50` | Largest upload, in MB |
 | config.retentionDays | int | `30` | Days a job's files are kept (the archive is kept for good) |
-| config.reviewEmail | string | `""` | Address the reviewers are emailed at about review requests; blank for none |
 | config.reviewers | string | `""` | GitHub numeric ids (comma-separated) of the SARC reviewers, who see and decide review requests (the admins review too) |
 | config.secretName | string | `"verify-discovery"` | Name of the Secret holding the app's secrets (see `secrets.yaml`). |
 | config.signerDailyLinkages | int | `50000` | Linkages the signer signs in any 24 hours, for all users together |
-| config.smtpHost | string | `""` | Mail server the worker sends email through; blank sends none |
-| config.smtpPort | int | `25` | Its port |
+| config.smtpPort | int | `25` | Port of the mail server the worker sends email through (the server, account and addresses are in the Secret; without a server, none is sent) |
+| config.smtpStarttls | bool | `false` | Whether to require STARTTLS (with the server's certificate checked) |
 | config.useVaultSecret | bool | `false` | Whether to create that Secret from Vault with a VaultSecret. If false, it must be created by hand with the same keys. |
 | config.weeklyLinkages | int | `20000` | Signed linkages per user in any 7 days |
 | devSource.checkerSubPath | string | `""` | Path within that volume of a clone of lsst-ssp/sarc-guidance, to run the checker from it too (its root, holding `src/` and `.git`); empty for the image's checker. Signatures then name its version as git describes it. |

@@ -10,6 +10,8 @@ config:
   githubClientId: "Ov23libqj4qf7KmjNfpG"
   # The admin page's users: mjuric.
   admins: "620059"
+  smtpPort: 587
+  smtpStarttls: true
   # The published key list, with the service's signing key as a current entry.
   keyList: |
     {

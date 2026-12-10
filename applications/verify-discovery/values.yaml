@@ -53,18 +53,12 @@ config:
   # and decide review requests (the admins review too)
   reviewers: ""
 
-  # -- Address the reviewers are emailed at about review requests; blank
-  # for none
-  reviewEmail: ""
-
-  # -- Mail server the worker sends email through; blank sends none
-  smtpHost: ""
-
-  # -- Its port
+  # -- Port of the mail server the worker sends email through (the server,
+  # account and addresses are in the Secret; without a server, none is sent)
   smtpPort: 25
 
-  # -- The emails' sender
-  mailFrom: ""
+  # -- Whether to require STARTTLS (with the server's certificate checked)
+  smtpStarttls: false
 
   # -- Largest upload, in MB
   maxUploadMb: 50
