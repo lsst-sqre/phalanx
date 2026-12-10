@@ -8,6 +8,11 @@ cadc-tap:
       rules:
         - "ivoa.ObsCore:access_url"
 
+    qserv:
+      tableMappings:
+        - "ivoa.ObsCore:ivoa.ObsCore_dp2_rc1"
+        - "dp2.CoaddPatches:dp2.CoaddPatches_dp2_rc1"
+
   cloudsql:
     enabled: true
     instanceConnectionName: "science-platform-dev-7696:us-central1:science-platform-dev-e9e11de2"
