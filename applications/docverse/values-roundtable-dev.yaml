@@ -29,11 +29,3 @@ cloudsql:
   enabled: true
   instanceConnectionName: "roundtable-dev-abe2:us-central1:roundtable-dev-572a252e"
   serviceAccount: "docverse-sa@roundtable-dev-abe2.iam.gserviceaccount.com"
-
-image:
-  # Branch image for lsst-sqre/docverse#908 (DM-57432: stale-build guard and
-  # build_processing lock scoped by alternate name), for the parallel-upload
-  # QA with rsp.lsst.io; drop once the server release carrying it is in
-  # Chart.yaml.
-  tag: "tickets-DM-57432-stale-guard-alternate-name"
-  pullPolicy: "Always"
