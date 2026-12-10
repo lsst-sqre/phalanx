@@ -66,6 +66,11 @@ spec:
               value: "{{ required "global.baseUrl must be set" .Values.global.baseUrl }}{{ .Values.ingress.pathPrefix }}"
             - name: "GITHUB_CLIENT_ID"
               value: {{ required "config.githubClientId must be set" .Values.config.githubClientId | quote }}
+            # The admin page's users, and the signer's limit it shows.
+            - name: "SARC_ADMINS"
+              value: {{ .Values.config.admins | quote }}
+            - name: "SARC_SIGNER_DAILY_LINKAGES"
+              value: {{ .Values.config.signerDailyLinkages | quote }}
             - name: "GITHUB_CLIENT_SECRET_FILE"
               value: "/run/secrets/web/github-client-secret"
             - name: "SARC_SESSION_SECRET_FILE"
