@@ -49,6 +49,23 @@ config:
   # can be renamed and taken (`gh api users/LOGIN --jq .id`)
   admins: ""
 
+  # -- GitHub numeric ids (comma-separated) of the SARC reviewers, who see
+  # and decide review requests (the admins review too)
+  reviewers: ""
+
+  # -- Address the reviewers are emailed at about review requests; blank
+  # for none
+  reviewEmail: ""
+
+  # -- Mail server the worker sends email through; blank sends none
+  smtpHost: ""
+
+  # -- Its port
+  smtpPort: 25
+
+  # -- The emails' sender
+  mailFrom: ""
+
   # -- Largest upload, in MB
   maxUploadMb: 50
 

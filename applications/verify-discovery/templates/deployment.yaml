@@ -71,6 +71,9 @@ spec:
               value: {{ .Values.config.admins | quote }}
             - name: "SARC_SIGNER_DAILY_LINKAGES"
               value: {{ .Values.config.signerDailyLinkages | quote }}
+            # The reviewers of review requests (the admins review too).
+            - name: "SARC_REVIEWERS"
+              value: {{ .Values.config.reviewers | quote }}
             - name: "GITHUB_CLIENT_SECRET_FILE"
               value: "/run/secrets/web/github-client-secret"
             - name: "SARC_SESSION_SECRET_FILE"
@@ -131,6 +134,18 @@ spec:
               value: {{ .Values.config.maxRunning | quote }}
             - name: "SARC_CHECK_TIMEOUT_MINUTES"
               value: {{ .Values.config.checkTimeoutMinutes | quote }}
+            # Email about review requests, sent by the worker; none
+            # without a mail server. The links in them need the URL.
+            - name: "SARC_PUBLIC_URL"
+              value: "{{ .Values.global.baseUrl }}{{ .Values.ingress.pathPrefix }}"
+            - name: "SARC_REVIEW_EMAIL"
+              value: {{ .Values.config.reviewEmail | quote }}
+            - name: "SARC_SMTP_HOST"
+              value: {{ .Values.config.smtpHost | quote }}
+            - name: "SARC_SMTP_PORT"
+              value: {{ .Values.config.smtpPort | quote }}
+            - name: "SARC_MAIL_FROM"
+              value: {{ .Values.config.mailFrom | quote }}
           resources:
             {{- toYaml .Values.workerResources | nindent 12 }}
           securityContext:
