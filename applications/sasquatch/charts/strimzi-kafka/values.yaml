@@ -75,6 +75,25 @@ kafka:
       # for the broker
       certIssuerName: "letsencrypt-dns"
 
+      renewal:
+        # -- Whether to enable cronjob to fix the schedule for TLS bimonthly certificate renewal.
+        enabled: false
+
+        # -- Cron schedule for the renewal. It runs the 2nd of every other month at 8:00 AM Chile time.
+        schedule: "0 8 2 */2 *"
+
+        # -- If the cronjob fails to run when scheduled, renew anyway 20 days before expiration
+        renewBefore: "480h"
+
+        # -- Time zone for `schedule`
+        timeZone: "America/Santiago"
+
+        image:
+          # -- cmctl image
+          repository: "quay.io/jetstack/cmctl"
+          # -- cmctl image tag
+          tag: "v2.6.2"
+
     bootstrap:
       # Load balancer IP configuration
       #
