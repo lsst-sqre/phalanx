@@ -1,0 +1,94 @@
+{{- /*
+The Job each check runs as. The worker reads it from the ConfigMap and sets
+only its name, the job id (an annotation and the check's arguments) and the
+"work" mount's subPath and mountPath: everything else is here.
+*/ -}}
+{{- define "verify-discovery.checkJob" -}}
+apiVersion: "batch/v1"
+kind: "Job"
+metadata:
+  labels:
+    {{- include "verify-discovery.labels" . | nindent 4 }}
+    app.kubernetes.io/name: "verify-discovery-check"
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: {{ add (mul .Values.config.checkTimeoutMinutes 60) 600 }}
+  ttlSecondsAfterFinished: {{ .Values.check.ttlSecondsAfterFinished }}
+  template:
+    metadata:
+      labels:
+        {{- include "verify-discovery.labels" . | nindent 8 }}
+        app.kubernetes.io/name: "verify-discovery-check"
+    spec:
+      restartPolicy: "Never"
+      automountServiceAccountToken: false
+      {{- include "verify-discovery.pullSecrets" . | nindent 6 }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      containers:
+        - name: "check"
+          image: {{ include "verify-discovery.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["sarc-service"]
+          env:
+            {{- include "verify-discovery.commonEnv" . | nindent 12 }}
+            - name: "SARC_WORK"
+              value: "/work"
+            - name: "SARC_CACHE"
+              value: "/cache"
+            - name: "SARC_CHECKER_JOBS"
+              value: {{ .Values.check.resources.limits.cpu | quote }}
+            - name: "SSP_CH_PASSWORD_FILE"
+              value: "/run/secrets/check/database-password"
+            - name: "XDG_CACHE_HOME"
+              value: "/tmp/cache"
+            - name: "MPLCONFIGDIR"
+              value: "/tmp/matplotlib"
+          resources:
+            {{- toYaml .Values.check.resources | nindent 12 }}
+          securityContext:
+            {{- include "verify-discovery.containerSecurity" . | nindent 12 }}
+          volumeMounts:
+            - name: "work"
+              mountPath: "/work"
+            - name: "cache"
+              mountPath: "/cache"
+            - name: "check-secrets"
+              mountPath: "/run/secrets/check"
+              readOnly: true
+            - name: "check-secrets"
+              mountPath: "/home/app/.config/rubin-sarc-check/config.toml"
+              subPath: "checker-config"
+              readOnly: true
+            - name: "tmp"
+              mountPath: "/tmp"
+            {{- include "verify-discovery.devSourceMount" . | nindent 12 }}
+      volumes:
+        - name: "work"
+          persistentVolumeClaim:
+            claimName: "verify-discovery-work"
+        - name: "cache"
+          persistentVolumeClaim:
+            claimName: "verify-discovery-cache"
+        - name: "tmp"
+          emptyDir: {}
+        - name: "check-secrets"
+          secret:
+            secretName: {{ .Values.config.secretName | quote }}
+            defaultMode: 0444
+            items:
+              - key: "database-password"
+                path: "database-password"
+              - key: "checker-config"
+                path: "checker-config"
+        {{- include "verify-discovery.devSourceVolume" . | nindent 8 }}
+{{- end -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: "verify-discovery"
+  labels:
+    {{- include "verify-discovery.labels" . | nindent 4 }}
+data:
+  keys.json: {{ required "config.keyList must be set" .Values.config.keyList | quote }}
+  job.json: {{ include "verify-discovery.checkJob" . | fromYaml | toJson | quote }}

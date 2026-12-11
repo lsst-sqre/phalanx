@@ -57,4 +57,5 @@ applications:
   strimzi: true
   tap: true
   times-square: true
+  verify-discovery: true
   weatherbroadcaster: true

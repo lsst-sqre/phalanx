@@ -102,6 +102,7 @@
 | applications.uws | bool | `false` | Enable the uws application. This includes the dmocps control system application. |
 | applications.vault | bool | `false` | Enable the vault application. This is the actual vault storage and there should only be one production and one development instance globally. |
 | applications.vault-secrets-operator | bool | `true` | Enable the vault-secrets-operator application. This is required for all environments. |
+| applications.verify-discovery | bool | `false` | Enable the verify-discovery application |
 | applications.vo-cutouts | bool | `false` | Enable the vo-cutouts application |
 | applications.weatherbroadcaster | bool | `false` | Enable the weatherbroadcaster application |
 | applications.weathernbeats | bool | `false` | Enable the weathernbeats application |
