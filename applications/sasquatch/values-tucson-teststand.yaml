@@ -179,11 +179,38 @@ telegraf:
       enabled: true
       database: "efd"
       topicRegexps:
-        - "lsst.sal.ATCamera"
         - "lsst.sal.ATHeaderService"
         - "lsst.sal.ATOODS"
         - "lsst.sal.ATSpectrograph"
-      debug: true
+        - "lsst.sal.ATCamera.command"
+        - "lsst.sal.ATCamera.logevent"
+        - "lsst.sal.ATCamera.ackcmd"
+    latiss-telemetry:
+      enabled: true
+      database: "lsst.ATCamera"
+      timestamp_format: "unix_ms"
+      timestamp_field: "timestamp"
+      tags:
+        - "Agent"
+        - "Aspic"
+        - "Buffer"
+        - "Location"
+        - "Raft"
+        - "Reb"
+        - "Sensor"
+        - "Source"
+        - "VersionType"
+      topicDiscovery:
+        enabled: true
+        includePrefixes:
+          - "lsst.sal.ATCamera."
+        excludePrefixes:
+          - "lsst.sal.ATCamera.command"
+          - "lsst.sal.ATCamera.logevent"
+          - "lsst.sal.ATCamera.ackcmd"
+      measurementRenameRegex:
+        - pattern: '^lsst\.sal\.ATCamera\.(.+)$'
+          replacement: 'lsst.ATCamera.${1}'
     m1m3:
       enabled: true
       database: "efd"
