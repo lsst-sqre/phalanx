@@ -1,12 +1,13 @@
 cadc-tap:
   config:
+    gcsBucket: "rubin-tap-results-dev-us"
+    gcsSignedResults: true
+    googleCredentialsEnabled: false
+    gcsUploadBucket: "rubin-tap-uploads-dev-us"
+    gcsUploadWorkloadIdentity: true
+
     kafka:
       enabled: true
-
-    urlRewrite:
-      enabled: true
-      rules:
-        - "ivoa.ObsCore:access_url"
 
   cloudsql:
     enabled: true
