@@ -1,7 +1,7 @@
 rapid-analysis:
   image:
     repository: ghcr.io/lsst-so/rubintv_production
-    tag: tickets-DM-56183
+    tag: tickets-DM-57449
     pullPolicy: Always
   location: BTS
   env:
