@@ -1,6 +1,5 @@
 # ssp-vet
 
-
 Web tool for vetting Solar System THOR linkages by eye
 
 ## Source Code
