@@ -11,7 +11,6 @@ test42:
       cpu: 15m
       memory: 95Mi
 
-
 integration-testing:
   enabled: true
   envEfd: tucson_teststand_efd

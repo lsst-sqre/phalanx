@@ -411,3 +411,24 @@ mtvms-m2-sim:
     requests:
       cpu: 25m
       memory: 60Mi
+
+vmslogger:
+  image:
+    repository: ts-dockerhub.lsst.org/vms_logger
+  enabled: false
+  s3:
+    bucket_name: rubinobs-lfa-tu
+  loggers:
+  - name: m1m3
+    device: M1M3
+  - name: m2
+    device: M2
+  - name: rotator
+    device: Rotator
+  resources:
+    limits:
+      cpu: 500m
+      memory: 1Gi
+    requests:
+      cpu: 100m
+      memory: 300Mi

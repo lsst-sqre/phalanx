@@ -42,7 +42,7 @@ namespaceLabels:
     lsst.io/discover: "true"
 
 controlSystem:
-  imageTag: "c0044"
+  imageTag: "c0045"
   siteTag: "tucson"
   s3EndpointUrl: "https://s3.tu.lsst.org"
 
