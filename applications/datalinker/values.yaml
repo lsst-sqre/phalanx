@@ -92,6 +92,47 @@ tolerations:
     value: "arm64"
     effect: "NoSchedule"
 
+redis:
+  # -- Affinity rules for the Redis pod
+  affinity: {}
+
+  config:
+    # -- Name of secret containing Redis password
+    secretName: "datalinker"
+
+    # -- Key inside secret from which to get the Redis password (do not
+    # change)
+    secretKey: "redis-password"
+
+  # -- Node selection rules for the persistent Redis pod
+  nodeSelector: {}
+
+  persistence:
+    # -- Whether to persist Redis storage. This is only used for rate limiting
+    # so it can be ephemeral and lose all data on restart
+    enabled: false
+
+  # -- Pod annotations for the persistent Redis pod
+  podAnnotations: {}
+
+  # -- Resource limits and requests for the Redis pod
+  # @default -- See `values.yaml`
+  resources:
+    limits:
+      cpu: "0.5"
+      memory: "30Mi"
+    requests:
+      cpu: "0.1"
+      memory: "8Mi"
+
+  # -- Tolerations for the qserv-kafka Redis pod
+  # @default -- Tolerate GKE arm64 taint
+  tolerations:
+    - key: "kubernetes.io/arch"
+      operator: "Equal"
+      value: "arm64"
+      effect: "NoSchedule"
+
 # The following will be set by parameters injected by Argo CD and should not
 # be set in the individual environment values files.
 global:
