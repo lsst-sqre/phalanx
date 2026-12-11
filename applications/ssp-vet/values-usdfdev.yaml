@@ -25,17 +25,25 @@ devSource:
   enabled: true
   subPath: "user/mjuric/projects/github.com/mjuric/ssp-vet"
 
+# The MPC pre-check is a synchronous request that can run for minutes.
+ingress:
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "600"
+
 env:
   # Epoch stamps for all exposures; epochs20 and the 6-exposure set stay on disk.
   SSP_VET_EPOCHS: "/data/vet_all/epochs_all"
   SSP_VET_DATA: "/batches"
   SSP_VET_INBOX: "/batches-inbox"
+  # The ssp-api container next to the app (submitApi): Prepare for the MPC.
+  SSP_VET_SUBMIT_API: "http://127.0.0.1:8790"
 
 # The submission API, as mjuric (it shares ssp-home with his `ssp` command line).
 submitApi:
   enabled: true
   image:
-    tag: "f64bf2a"
+    tag: "1e53fd4"
   homeSubPath: "user/mjuric/projects/github.com/mjuric/ssp-home"
   securityContext:
     runAsUser: 18728
