@@ -91,6 +91,13 @@ spec:
                 secretKeyRef:
                   name: "templatebot"
                   key: "TEMPLATEBOT_SLACK_ALERT_WEBHOOK"
+            # From GafaelfawrServiceToken. Used for the Gafaelfawr GitHub
+            # project API and the Docverse API.
+            - name: "TEMPLATEBOT_GAFAELFAWR_TOKEN"
+              valueFrom:
+                secretKeyRef:
+                  name: "templatebot-gafaelfawr-token"
+                  key: "token"
           volumeMounts:
             - name: "kafka"
               mountPath: "/etc/kafkacluster/ca.crt"

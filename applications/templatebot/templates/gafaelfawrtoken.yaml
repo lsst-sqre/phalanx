@@ -1,0 +1,13 @@
+apiVersion: gafaelfawr.lsst.io/v1alpha1
+kind: GafaelfawrServiceToken
+metadata:
+  name: "templatebot-gafaelfawr-token"
+  labels:
+    {{- include "templatebot.labels" . | nindent 4 }}
+spec:
+  service: "bot-templatebot"
+  scopes:
+    # Provision Gafaelfawr GitHub projects for new documentation repositories
+    - "admin:github-oidc-provision"
+    # Register documentation projects with Docverse
+    - "exec:docverse"
