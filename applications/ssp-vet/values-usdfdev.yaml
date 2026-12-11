@@ -30,3 +30,14 @@ env:
   SSP_VET_EPOCHS: "/data/vet_all/epochs_all"
   SSP_VET_DATA: "/batches"
   SSP_VET_INBOX: "/batches-inbox"
+
+# The submission API, as mjuric (it shares ssp-home with his `ssp` command line).
+submitApi:
+  enabled: true
+  image:
+    tag: "2ba51a6"
+  homeSubPath: "user/mjuric/projects/github.com/mjuric/ssp-home"
+  securityContext:
+    runAsUser: 18728
+    # rubin_users
+    runAsGroup: 4085

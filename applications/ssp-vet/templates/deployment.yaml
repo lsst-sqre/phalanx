@@ -125,6 +125,81 @@ spec:
               mountPath: "/batches-inbox"
               subPath: {{ . | quote }}
             {{- end }}
+        {{- with .Values.submitApi }}
+        {{- if .enabled }}
+        {{- $sc := required "submitApi.securityContext must be set when submitApi.enabled" .securityContext }}
+        # The submission API: loopback only (the app calls 127.0.0.1:8790 and
+        # the API trusts X-SSP-User because nothing else can reach it).
+        - name: "ssp-api"
+          image: "{{ .image.repository }}:{{ required "submitApi.image.tag must be set when submitApi.enabled" .image.tag }}"
+          imagePullPolicy: {{ .image.pullPolicy }}
+          command:
+            - "ssp-api"
+            - "--host"
+            - "127.0.0.1"
+            - "--port"
+            - "8790"
+          env:
+            - name: "SSP_HOME"
+              value: "/ssp-home"
+            - name: "HOME"
+              value: "/tmp"
+            - name: "POLARS_MAX_THREADS"
+              value: {{ .polarsMaxThreads | quote }}
+            {{- range $key := list "SSP_CH_USER" "SSP_CH_PASSWORD" "PGPASSWORD" }}
+            - name: {{ $key | quote }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $.Values.submitApi.secretName | quote }}
+                  key: {{ $key | quote }}
+                  optional: true
+            {{- end }}
+          # Exec probes: an httpGet probe would go to the pod IP, where the
+          # API doesn't listen. The startup self-check and imports take a while.
+          startupProbe:
+            exec:
+              command:
+                - "python"
+                - "-c"
+                - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8790/v1/health', timeout=5)"
+            periodSeconds: 5
+            timeoutSeconds: 10
+            failureThreshold: 60
+          readinessProbe:
+            exec:
+              command:
+                - "python"
+                - "-c"
+                - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8790/v1/health', timeout=5)"
+            periodSeconds: 30
+            timeoutSeconds: 10
+          livenessProbe:
+            exec:
+              command:
+                - "python"
+                - "-c"
+                - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8790/v1/health', timeout=5)"
+            periodSeconds: 60
+            timeoutSeconds: 10
+            failureThreshold: 4
+          resources:
+            {{- toYaml .resources | nindent 12 }}
+          securityContext:
+            {{- toYaml $sc | nindent 12 }}
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - "all"
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - name: "data-rw"
+              mountPath: "/ssp-home"
+              subPath: {{ required "submitApi.homeSubPath must be set when submitApi.enabled" .homeSubPath | quote }}
+            - name: "ssp-api-tmp"
+              mountPath: "/tmp"
+        {{- end }}
+        {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
@@ -140,9 +215,10 @@ spec:
           persistentVolumeClaim:
             claimName: "ssp-vet-data"
             readOnly: true
-        {{- if .Values.batches.inboxSubPath }}
-        # The same claim, writable, for the inbox mount alone: `data` is read
-        # only at the volume level, which no mount of it can undo.
+        {{- if or .Values.batches.inboxSubPath .Values.submitApi.enabled }}
+        # The same claim, writable, for the inbox and the submission API's home
+        # alone: `data` is read only at the volume level, which no mount of it
+        # can undo.
         - name: "data-rw"
           persistentVolumeClaim:
             claimName: "ssp-vet-data"
@@ -152,3 +228,7 @@ spec:
             claimName: "ssp-vet-state"
         - name: "tmp"
           emptyDir: {}
+        {{- if .Values.submitApi.enabled }}
+        - name: "ssp-api-tmp"
+          emptyDir: {}
+        {{- end }}

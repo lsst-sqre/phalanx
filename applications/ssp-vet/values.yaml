@@ -105,6 +105,52 @@ podSecurityContext:
   runAsUser: 1000
   runAsGroup: 1000
 
+# The submission API (`ssp-api`, from mjuric/ssp-submit): a second container
+# in the pod, listening on the loopback only (no Service port, no ingress), for
+# the app to call at `http://127.0.0.1:8790`.
+submitApi:
+  # -- Whether to run the `ssp-api` container
+  enabled: false
+
+  image:
+    # -- Image of the `ssp-api` container
+    repository: "ghcr.io/mjuric/ssp-submit"
+
+    # -- Tag of the `ssp-api` image. Deploy by short SHA, never `latest`.
+    # @default -- None, must be set when enabled
+    tag: null
+
+    # -- Pull policy for the `ssp-api` image (it shares `image.pullSecrets`)
+    pullPolicy: "IfNotPresent"
+
+  # -- Path of the API's state directory (`SSP_HOME`) within the data volume,
+  # mounted read-write at `/ssp-home` in the `ssp-api` container only
+  # @default -- None, must be set when enabled
+  homeSubPath: null
+
+  # -- Name of the Secret with `SSP_CH_USER`, `SSP_CH_PASSWORD` and
+  # `PGPASSWORD`, each optional (the API warns at startup if one is missing)
+  secretName: "ssp-vet-submit"
+
+  # -- Security context of the `ssp-api` container alone. It runs as the
+  # owner of `homeSubPath`, so files it makes there have the same owner as
+  # the ones the `ssp` command line makes.
+  # @default -- None, must be set when enabled
+  securityContext: {}
+
+  # -- Polars threads (`POLARS_MAX_THREADS`): the container sees every core
+  # of the node
+  polarsMaxThreads: 8
+
+  # -- Resource limits and requests for the `ssp-api` container
+  # @default -- See `values.yaml`
+  resources:
+    requests:
+      cpu: "1"
+      memory: "8Gi"
+    limits:
+      memory: "16Gi"
+
 # -- Affinity rules for the ssp-vet deployment pod
 affinity: {}
 
