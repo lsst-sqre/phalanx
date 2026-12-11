@@ -22,6 +22,7 @@ Argo CD project: ``rubin``
    narrativelog/index
    nightlydigest/index
    nightreport/index
+   observatorystate/index
    obsloctap/index
    plot-navigator/index
    ppdb-replication/index

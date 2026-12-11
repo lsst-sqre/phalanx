@@ -149,6 +149,9 @@ applications:
   # -- Enable the obsforge application
   obsforge: false
 
+  # -- Enable the observatorystate application
+  observatorystate: false
+
   # -- Enable the obsforgetap application
   obsforgetap: false
 
