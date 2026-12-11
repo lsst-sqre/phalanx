@@ -17,8 +17,8 @@ config:
     enabled: true
 
   oidc:
-    clientId: vcluster--usdf-rsp-int
-    audience: "vcluster--usdf-rsp-int"
+    clientId: usdf-rsp-int-gafaelfawr
+    audience: "usdf-rsp-int-gafaelfawr"
     loginUrl: "https://dex.slac.stanford.edu/auth"
     tokenUrl: "https://dex.slac.stanford.edu/token"
     issuer: "https://dex.slac.stanford.edu"

@@ -24,8 +24,8 @@ config:
     enabled: true
 
   oidc:
-    clientId: "rubin-usdf-rsp-dev"
-    audience: "rubin-usdf-rsp-dev"
+    clientId: "usdf-rsp-dev-gafaelfawr"
+    audience: "usdf-rsp-dev-gafaelfawr"
     loginUrl: "https://dex.slac.stanford.edu/auth"
     tokenUrl: "https://dex.slac.stanford.edu/token"
     issuer: "https://dex.slac.stanford.edu"

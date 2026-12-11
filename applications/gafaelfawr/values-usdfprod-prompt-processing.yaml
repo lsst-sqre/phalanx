@@ -17,8 +17,8 @@ config:
     enabled: true
 
   oidc:
-    clientId: vcluster--usdf-prompt-processing
-    audience: "vcluster--usdf-prompt-processing"
+    clientId: usdf-prompt-processing-gafaelfawr
+    audience: "usdf-prompt-processing-gafaelfawr"
     loginUrl: "https://dex.slac.stanford.edu/auth"
     tokenUrl: "https://dex.slac.stanford.edu/token"
     issuer: "https://dex.slac.stanford.edu"
