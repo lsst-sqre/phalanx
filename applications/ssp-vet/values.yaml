@@ -92,10 +92,10 @@ env: {}
 resources:
   requests:
     cpu: "1"
-    memory: "2Gi"
+    memory: "4Gi"
   limits:
     cpu: "2"
-    memory: "4Gi"
+    memory: "8Gi"
 
 # -- Security context for the pod. `runAsGroup` must be able to read the input
 # data. `fsGroup` is not allowed: the data volume is a hostPath of existing
