@@ -22,6 +22,7 @@ Manages the lifecycle of Butler Prompt Data Products as they move from the embar
 | image.pullPolicy | string | `"IfNotPresent"` | Pull policy for the prompt-pub image |
 | image.repository | string | `"ghcr.io/lsst-dm/prompt_publication_service"` | Image to use in the prompt-pub deployment |
 | image.tag | string | The appVersion of the chart | Tag of image to use |
+| middleware.defaultPostgresUser | string | `"prompt_pub"` | Postgres username to use for connections to Butler databases when the Butler config does not specify one. |
 | middleware.lsstResources.awsProfile | string | `"embargo"` | AWS profile name to use for the embargo S3 endpoint |
 | middleware.lsstResources.numWorkers | int | `4` | Sets the number of concurrent Butler file transfers per process.  Setting it explicitly here because this value is nondeterministic if you don’t assign something, but the exact value isn’t that critical. |
 | middleware.lsstResources.s3EndpointEmbargo | string | `"https://sdfembs3.sdf.slac.stanford.edu"` | S3 endpoint URL for Embargo |
@@ -29,9 +30,11 @@ Manages the lifecycle of Butler Prompt Data Products as they move from the embar
 | podAnnotations | object | `{"prometheus.io/port":"8000","prometheus.io/scrape":"true"}` | Annotations for the prompt-pub statefulset pod |
 | publication.butlerWriterKafka.address | string | `"prompt-kafka-kafka-bootstrap.prompt-kafka:9092"` | Address to Butler Writer Kafka |
 | publication.butlerWriterKafka.groupId | string | `"prompt-publication"` | Kafka Consumer Group ID |
+| publication.butlerWriterKafka.logLevel | string | `"INFO"` | Python log level to use for aiokafka |
 | publication.butlerWriterKafka.topic | string | `"butler-writer-ingestion-events"` | Butler Writer Kafka Topic.  Equal to kafka.outputTopic from the butler-writer-service app |
 | publication.butlerWriterKafka.username | string | `"prompt-publication-consumer"` | Kafka Consumer User Name |
 | publication.embargoBatchFileDir | string | `""` |  |
+| publication.googleIntRepoSchema | string | `"prompt"` | Name of the Postgres schema holding the Butler registry for the Google Cloud data-int prompt repo |
 | publication.repos.embargo | string | `""` | Path to Embargo Butler config |
 | publication.repos.main | string | `""` | Path to Main Butler config |
 | publication.repos.promptPrep | string | `""` | Path to Prompt Prep repo config |

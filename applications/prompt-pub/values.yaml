@@ -31,6 +31,10 @@ publication:
     # -- Path to Prompt Prep repo config
     promptPrep: ""
 
+  # -- Name of the Postgres schema holding the Butler registry for the Google
+  # Cloud data-int prompt repo
+  googleIntRepoSchema: "prompt"
+
   butlerWriterKafka:
     # -- Address to Butler Writer Kafka
     address: "prompt-kafka-kafka-bootstrap.prompt-kafka:9092"
@@ -43,6 +47,9 @@ publication:
 
     # -- Kafka Consumer User Name
     username: "prompt-publication-consumer"
+
+    # -- Python log level to use for aiokafka
+    logLevel: "INFO"
 
   embargoBatchFileDir: ""
 
@@ -58,6 +65,9 @@ middleware:
 
     # -- AWS profile name to use for the embargo S3 endpoint
     awsProfile: "embargo"
+
+  # -- Postgres username to use for connections to Butler databases when the Butler config does not specify one.
+  defaultPostgresUser: "prompt_pub"
 
 alloyDbProxy:
 
