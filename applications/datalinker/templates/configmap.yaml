@@ -8,6 +8,7 @@ data:
   DATALINKER_LINKS_LIFETIME: {{ .Values.config.linksLifetime | quote }}
   DATALINKER_LOG_LEVEL: {{ .Values.config.logLevel | quote }}
   DATALINKER_PATH_PREFIX: {{ .Values.config.pathPrefix | quote }}
+  DATALINKER_REDIS_URL: "redis://datalinker-redis.{{ .Release.Namespace }}"
   {{- if .Values.config.tapMetadataUrl }}
   DATALINKER_TAP_METADATA_DIR: "/tmp/tap-metadata"
   DATALINKER_TAP_METADATA_URL: {{ .Values.config.tapMetadataUrl | quote }}

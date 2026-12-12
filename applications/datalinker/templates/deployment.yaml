@@ -19,6 +19,8 @@ spec:
         {{- end }}
       labels:
         {{- include "datalinker.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: "frontend"
+        datalinker-redis-client: "true"
     spec:
       {{- with .Values.affinity }}
       affinity:
@@ -28,6 +30,11 @@ spec:
       containers:
         - name: {{ .Chart.Name }}
           env:
+            - name: "DATALINKER_REDIS_PASSWORD"
+              valueFrom:
+                secretKeyRef:
+                  name: "datalinker"
+                  key: "redis-password"
             {{- if .Values.config.slackAlerts }}
             - name: "DATALINKER_SLACK_WEBHOOK"
               valueFrom:

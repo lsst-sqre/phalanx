@@ -4,7 +4,12 @@ version: 1.0.0
 description: IVOA DataLink image matadata and location service
 sources:
   - "https://github.com/lsst-sqre/datalinker"
-appVersion: 4.5.0
+appVersion: 4.6.0
+
+dependencies:
+  - name: "redis"
+    version: 1.2.3
+    repository: "https://lsst-sqre.github.io/charts/"
 
 annotations:
   phalanx.lsst.io/docs: |

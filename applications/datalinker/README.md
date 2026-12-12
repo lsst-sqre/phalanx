@@ -33,6 +33,14 @@ IVOA DataLink image matadata and location service
 | ingress.annotations | object | `{}` | Additional annotations for the ingresses |
 | nodeSelector | object | `{}` | Node selection rules for the datalinker deployment pod |
 | podAnnotations | object | `{}` | Annotations for the datalinker deployment pod |
+| redis.affinity | object | `{}` | Affinity rules for the Redis pod |
+| redis.config.secretKey | string | `"redis-password"` | Key inside secret from which to get the Redis password (do not change) |
+| redis.config.secretName | string | `"datalinker"` | Name of secret containing Redis password |
+| redis.nodeSelector | object | `{}` | Node selection rules for the persistent Redis pod |
+| redis.persistence.enabled | bool | `false` | Whether to persist Redis storage. This is only used for rate limiting so it can be ephemeral and lose all data on restart |
+| redis.podAnnotations | object | `{}` | Pod annotations for the persistent Redis pod |
+| redis.resources | object | See `values.yaml` | Resource limits and requests for the Redis pod |
+| redis.tolerations | list | Tolerate GKE arm64 taint | Tolerations for the qserv-kafka Redis pod |
 | replicaCount | int | `1` | Number of web deployment pods to start |
 | resources | object | See `values.yaml` | Resource limits and requests for the datalinker deployment pod |
 | tolerations | list | Tolerate GKE arm64 taint | Tolerations for the datalinker deployment pod |
