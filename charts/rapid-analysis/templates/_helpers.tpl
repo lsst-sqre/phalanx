@@ -82,7 +82,7 @@ Selector labels
 */}}
 {{- define "rapid-analysis.selectorLabels" -}}
 app.kubernetes.io/name: {{ include "rapid-analysis.deploymentName" . }}
-app.kubernetes.io/instance: {{ include "rapid-analysis.name" . }}
+app.kubernetes.io/instance: {{ .Release.Name }}
 {{- $values := regexSplit "/" .Values.script.name -1 }}
 {{- if eq 1 (len $values) }}
 all: misc

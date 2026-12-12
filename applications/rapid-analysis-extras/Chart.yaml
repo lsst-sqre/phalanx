@@ -1,0 +1,12 @@
+apiVersion: v2
+name: rapid-analysis-extras
+version: 1.0.0
+description: >-
+  Optional Rapid Analysis services, deployed separately from the core
+  processing in rapid-analysis.
+sources:
+  - https://github.com/lsst-so/rubintv_production
+dependencies:
+  - name: rapid-analysis
+    version: 1.0.0
+    repository: "file://../../charts/rapid-analysis"

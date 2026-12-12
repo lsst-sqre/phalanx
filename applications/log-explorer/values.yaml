@@ -104,10 +104,11 @@ config:
   # 13-digit dataId exists at both with different obs_end values, an
   # instance that could be pointed at the other one would return answers
   # that looked plausible rather than obviously wrong. Needs `name`,
-  # `cluster`, `namespace`, `lokiAddr` and `consdbUrl`; `consdbTokenFile`
-  # is omitted because an in-cluster ConsDB Service address never passes
-  # through Gafaelfawr and so takes no bearer token. Rendered into the
-  # `sites.toml` the application reads.
+  # `cluster`, `namespaces` (a list, whose logs are fetched as one set),
+  # `lokiAddr` and `consdbUrl`; `consdbTokenFile` is omitted because an
+  # in-cluster ConsDB Service address never passes through Gafaelfawr and so
+  # takes no bearer token. Rendered into the `sites.toml` the application
+  # reads.
   # @default -- See the per-environment values files
   site: {}
 

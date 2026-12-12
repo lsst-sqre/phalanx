@@ -11,7 +11,7 @@ set:
     site:
       name: "test"
       cluster: "test-cluster"
-      namespace: "test-namespace"
+      namespaces: ["test-namespace"]
       lokiAddr: "https://loki.example.com"
       consdbUrl: "http://consdb.example.com/consdb/query"
 tests:

@@ -72,6 +72,8 @@
 | applications.prompt-pub | bool | `false` | Enable the prompt-pub application |
 | applications.prompt-redis | bool | `false` | Enable the prompt-redis application |
 | applications.qserv-kafka | bool | `false` | Enable the qserv-kafka application |
+| applications.rapid-analysis | bool | `false` | Enable the rapid-analysis application |
+| applications.rapid-analysis-extras | bool | `false` | Enable the rapid-analysis-extras application |
 | applications.repertoire | bool | `true` | Enable the Repertoire application. This provides service discovery for many other Phalanx applications, all of which assume that it is running. |
 | applications.river-next | bool | `false` | Enable the river-next application |
 | applications.rubin-rag | bool | `false` | Enable the rubin-rag application |

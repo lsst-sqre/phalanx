@@ -4,8 +4,9 @@
 # rapid-analysis Helm values reference
 
 Helm values reference table for the {px-app}`rapid-analysis` application.
+The application's templates are in the shared `charts/rapid-analysis` chart, so these values are set under the `rapid-analysis` key.
 
-```{include} ../../../applications/rapid-analysis/README.md
+```{include} ../../../charts/rapid-analysis/README.md
 ---
 start-after: "## Values"
 ---
