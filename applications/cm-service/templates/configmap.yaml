@@ -41,15 +41,17 @@ metadata:
     {{- include "application.labels" . | nindent 4 }}
 data:
 {{- with .Values.config.htcondor }}
-  DAEMON__allocate_resources: "1"
-  SLURM__DURATION: {{ .sbatchDuration }}
   HTCONDOR__schedd_host: {{ .scheddHost }}
   HTCONDOR__collector_host: {{ .collectorHost }}
   HTCONDOR__condor_home: /opt/htcondor
-  HTCONDOR__condor_submit_bin: /opt/htcondor/bin/condor_submit
-  HTCONDOR__condor_q_bin: /opt/htcondor/bin/condor_q
   HTCONDOR__working_directory: /sdf/group/rubin/{{ $.Values.config.outputVolume.subPath }}
-  HTCONDOR__fs_remote_dir: /sdf/group/rubin/services/htcondor/shared
+  {{- if .pools }}
+  HTCONDOR__launcher_authn_method: IDTOKENS
+  HTCONDOR__launcher_authn_directory: {{ .idtokensDir }}
+  {{- else if .fsRemoteDir.storageClassName }}
+  HTCONDOR__launcher_authn_method: FS_REMOTE
+  HTCONDOR__launcher_authn_directory: {{ .fsRemoteDir.mountPath }}
+  {{- end }}
 {{- end}}
 ---
 apiVersion: v1

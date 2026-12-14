@@ -30,6 +30,7 @@ Campaign Management for Rubin Data Release Production
 | config.butler.authentication_file | string | `nil` | The path to a butler database authentication file (e.g., db-auth.yaml) |
 | config.butler.dbAuth.secretKey | string | `""` | The keyname within the secret data dictionary with the dbAuth payload |
 | config.butler.dbAuth.secretName | string | `""` | The name of a secret with Butler a dbAuth payload |
+| config.butler.mountPath | string | `nil` | If specified, path within bound PV used for butler remote area |
 | config.butler.repositories | object | `{}` | A mapping of butler repository names to their URIs that will be known to the service. |
 | config.butler.repository_index | string | `nil` | The path to a butler repository index file (e.g., data_repos.yaml) |
 | config.butler.storage | string | `"1Gi"` | Minimum storage requested in the butler remote area PVC |
@@ -43,12 +44,14 @@ Campaign Management for Rubin Data Release Production
 | config.db.secretName | string | `"cm-service"` | Name of a secret with db authn details |
 | config.db.username | string | `"cmservice"` | Name of the database user to use for the application |
 | config.features | object | `{}` | Enabled features as a mapping of feature to "1" (enabled) or "0" (disabled) |
-| config.htcondor.collectorHost | string | `nil` | Name of an htcondor collector host |
+| config.htcondor.collectorHost | string | `nil` | If specified, name of a default htcondor collector host |
+| config.htcondor.fsRemoteDir.mountPath | string | `nil` | If specified, path within bound PV used for condor fs-remote |
 | config.htcondor.fsRemoteDir.storage | string | `"1Gi"` | Minimum storage requested in the condor fs-remote PVC |
 | config.htcondor.fsRemoteDir.storageClassName | string | `nil` | If specified, name of storage class requested for condor fs-remote PVC |
 | config.htcondor.fsRemoteDir.subPath | string | `nil` | If specified, sub-path within bound PV to be mounted as condor fs-remote |
-| config.htcondor.sbatchDuration | string | `"0-1:0:0"` | Max Duration of an HTCondor Glidein, in SBATCH terms ("days-hours:minutes:seconds") |
-| config.htcondor.scheddHost | string | `nil` | If specified, name of an htcondor schedd host |
+| config.htcondor.idtokensDir | string | `"/etc/htcondor/tokens.d"` | The path within the service pod used for htcondor idtoken storage |
+| config.htcondor.pools | list | `[]` | HTCondor pools known to the application, as a list of secret names appended to `htcondor-idtoken-` |
+| config.htcondor.scheddHost | string | `nil` | If specified, name of a default htcondor schedd host |
 | config.logLevel | string | `"INFO"` | Logging level (`DEBUG`, `INFO`, `WARNING`, `ERROR`, or `CRITICAL`) |
 | config.logProfile | string | `"production"` | Logging profile (`production` for JSON, `development` for human-friendly) |
 | config.notifications.fernetSecretKey | string | `"notifications-fernet-key"` | Key used to decrypt Notification secrets |

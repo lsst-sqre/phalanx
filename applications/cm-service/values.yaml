@@ -87,6 +87,9 @@ config:
     # -- Minimum storage requested in the butler remote area PVC
     storage: 1Gi
 
+    # -- If specified, path within bound PV used for butler remote area
+    mountPath: null
+
     # -- If specified, sub-path within bound PV to be mounted as butler remote area
     subPath: null
 
@@ -101,14 +104,17 @@ config:
 
   htcondor:
 
-    # -- Name of an htcondor collector host
+    # -- HTCondor pools known to the application, as a list of secret names appended to `htcondor-idtoken-`
+    pools: []
+
+    # -- If specified, name of a default htcondor collector host
     collectorHost: null
 
-    # -- Max Duration of an HTCondor Glidein, in SBATCH terms ("days-hours:minutes:seconds")
-    sbatchDuration: "0-1:0:0"
-
-    # -- If specified, name of an htcondor schedd host
+    # -- If specified, name of a default htcondor schedd host
     scheddHost: null
+
+    # -- The path within the service pod used for htcondor idtoken storage
+    idtokensDir: "/etc/htcondor/tokens.d"
 
     fsRemoteDir:
       # -- If specified, name of storage class requested for condor fs-remote PVC
@@ -116,6 +122,9 @@ config:
 
       # -- Minimum storage requested in the condor fs-remote PVC
       storage: 1Gi
+
+      # -- If specified, path within bound PV used for condor fs-remote
+      mountPath: null
 
       # -- If specified, sub-path within bound PV to be mounted as condor fs-remote
       subPath: null

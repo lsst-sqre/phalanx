@@ -113,10 +113,16 @@ spec:
               mountPath: {{ .mountPath }}
               subPath: {{ .subPath }}
 {{- end }}
-{{- with .Values.config.htcondor.fsRemoteDir }}
-            - name: condor-remote-volume
-              mountPath: {{ .mountPath }}
-              subPath: {{ .subPath }}
+{{- with .Values.config.htcondor -}}
+  {{- if .pools }}
+            - name: htcondor-tokens-volume
+              mountPath: {{ required "idTokensDir is required" .idtokensDir }}
+              readOnly: true
+  {{- else if .fsRemoteDir.storageClassName }}
+            - name: htcondor-remote-fs-volume
+              mountPath: {{ required "mountPath is required" .fsRemoteDir.mountPath }}
+              subPath: {{ required "subPath is required" .fsRemoteDir.subPath }}
+  {{- end }}
 {{- end }}
       volumes:
         - name: aws-config-volume
@@ -142,9 +148,18 @@ spec:
         - name: tmp-volume
           emptyDir:
             sizeLimit: 500Mi
-        - name: condor-remote-volume
+{{- with .Values.config.htcondor -}}
+  {{- if .pools }}
+        - name: htcondor-tokens-volume
+          secret:
+            secretName: {{ $.Chart.Name }}-htcondor-tokens
+            defaultMode: 0440
+  {{- else if .fsRemoteDir.storageClassName }}
+        - name: htcondor-remote-fs-volume
           persistentVolumeClaim:
             claimName: {{ $.Chart.Name }}-htcondor
+  {{- end }}
+{{- end }}
       {{- with .Values.daemon.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}

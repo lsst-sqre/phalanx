@@ -26,6 +26,7 @@ config:
     ALLOW_TASK_UPSERT: 1
     MOCK_BUTLER: 0
     MOCK_BPS: 0
+    ENABLE_PANDA: 0
 
   outputVolume:
     storageClassName: "sdf-data-rubin"
@@ -47,6 +48,8 @@ config:
   htcondor:
     scheddHost: sdfiana012.sdf.slac.stanford.edu
     collectorHost: sdfiana012.sdf.slac.stanford.edu
+    pools:
+      - usdf
     fsRemoteDir:
       storageClassName: "sdf-group-rubin"
       subPath: "services/htcondor/shared"

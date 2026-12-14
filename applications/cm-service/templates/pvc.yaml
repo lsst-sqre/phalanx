@@ -30,6 +30,8 @@ spec:
     requests:
       storage: {{ .storage }}
   {{- end }}
+{{- with .Values.config.htcondor }}
+{{- if and (not .pools) .fsRemoteDir.storageClassName }}
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -38,11 +40,11 @@ metadata:
   labels:
     {{- include "application.labels" $ | nindent 4 }}
 spec:
-  {{- with .Values.config.htcondor.fsRemoteDir }}
-  storageClassName: {{ .storageClassName }}
+  storageClassName: {{ .fsRemoteDir.storageClassName }}
   accessModes:
     - ReadWriteMany
   resources:
     requests:
-      storage: {{ .storage }}
-  {{- end }}
+      storage: {{ .fsRemoteDir.storage }}
+{{- end }}
+{{- end }}
