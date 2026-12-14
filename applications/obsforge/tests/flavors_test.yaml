@@ -20,6 +20,28 @@ tests:
       - equal:
           path: data.OBSFORGE_BUTLER_LABEL
           value: "prompt"
+      - equal:
+          path: data.OBSFORGE_OBSCORE_DATASET_TYPE
+          value: "visit_image"
+      - equal:
+          path: data.OBSFORGE_VISIT_DATASET_TYPE
+          value: "visit_table"
+      - equal:
+          path: data.OBSFORGE_VISIT_DETECTOR_DATASET_TYPE
+          value: "visit_detector_table"
+
+  - it: Uses the configured Visit and VisitDetector dataset types
+    template: configmap.yaml
+    set:
+      config.visitDatasetType: "custom_visit_table"
+      config.visitDetectorDatasetType: "custom_visit_detector_table"
+    asserts:
+      - equal:
+          path: data.OBSFORGE_VISIT_DATASET_TYPE
+          value: "custom_visit_table"
+      - equal:
+          path: data.OBSFORGE_VISIT_DETECTOR_DATASET_TYPE
+          value: "custom_visit_detector_table"
 
   - it: Includes only API runtime configuration for API-only deployments
     template: configmap.yaml
@@ -39,6 +61,10 @@ tests:
           path: data.OBSFORGE_BUTLER_REPOSITORY
       - isNull:
           path: data.OBSFORGE_OBSCORE_CONFIG
+      - isNull:
+          path: data.OBSFORGE_VISIT_DATASET_TYPE
+      - isNull:
+          path: data.OBSFORGE_VISIT_DETECTOR_DATASET_TYPE
       - isNull:
           path: data.REPERTOIRE_BASE_URL
 
@@ -86,6 +112,10 @@ tests:
           path: data.OBSFORGE_ARQ_QUEUE_URL
       - isNull:
           path: data.OBSFORGE_BUTLER_REPOSITORY
+      - isNull:
+          path: data.OBSFORGE_VISIT_DATASET_TYPE
+      - isNull:
+          path: data.OBSFORGE_VISIT_DETECTOR_DATASET_TYPE
       - isNull:
           path: data.OBSFORGE_PATH_PREFIX
 

@@ -24,11 +24,13 @@ A metadata enrichment service for Rubin Observatory observations
 | config.logLevel | string | `"INFO"` | Logging level |
 | config.logProfile | string | `"production"` | Logging profile (`production` for JSON, `development` for human-friendly) |
 | config.obscoreConfig | string | None, must be set | Path or URL to the lsst.dax.obscore prompt.yaml config |
-| config.obscoreDatasetType | string | `"preliminary_visit_image"` | Dataset type selected from the ObsCore exporter config |
+| config.obscoreDatasetType | string | `"visit_image"` | Dataset type selected from the ObsCore exporter config |
 | config.pathPrefix | string | `"/obsforge"` | URL path prefix |
 | config.schemaRegistryUrl | string | None, must be set when stream workers are enabled | URL of the schema registry used by stream workers |
 | config.slackAlerts | bool | `false` | Whether to send Slack alerts for unexpected failures |
 | config.updateSchema | bool | `false` | Whether to run Alembic schema migrations on install/upgrade |
+| config.visitDatasetType | string | `"visit_table"` | Butler dataset type that supplies Visit metadata. The registration must include exactly one UUID of this type. |
+| config.visitDetectorDatasetType | string | `"visit_detector_table"` | Butler dataset type that supplies per-detector Visit metadata. The registration must include exactly one UUID of this type. |
 | global.host | string | Set by Argo CD | Host name for ingress |
 | global.repertoireUrl | string | Set by Argo CD | Base URL for Repertoire discovery API |
 | global.vaultSecretsPath | string | Set by Argo CD | Base path for Vault secrets |

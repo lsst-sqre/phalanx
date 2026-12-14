@@ -30,6 +30,8 @@ data:
   {{- if .Values.worker.enabled }}
   OBSFORGE_OBSCORE_CONFIG: {{ .Values.config.obscoreConfig | quote }}
   OBSFORGE_OBSCORE_DATASET_TYPE: {{ .Values.config.obscoreDatasetType | quote }}
+  OBSFORGE_VISIT_DATASET_TYPE: {{ .Values.config.visitDatasetType | quote }}
+  OBSFORGE_VISIT_DETECTOR_DATASET_TYPE: {{ .Values.config.visitDetectorDatasetType | quote }}
   {{- end }}
   {{- if .Values.api.enabled }}
   OBSFORGE_PATH_PREFIX: {{ .Values.config.pathPrefix | quote }}

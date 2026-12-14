@@ -7,5 +7,6 @@ config:
   updateSchema: true
   butlerRepository: "https://data-int.lsst.cloud/api/butler/repo/prompt/butler.yaml"
   obscoreConfig: "https://raw.githubusercontent.com/lsst-dm/dax_obscore/refs/heads/main/configs/prompt.yaml"
+  obscoreDatasetType: "preliminary_visit_image"
   logLevel: "DEBUG"
   logProfile: "development"
