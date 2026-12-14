@@ -67,7 +67,15 @@ config:
   obscoreConfig: null
 
   # -- Dataset type selected from the ObsCore exporter config
-  obscoreDatasetType: "preliminary_visit_image"
+  obscoreDatasetType: "visit_image"
+
+  # -- Butler dataset type that supplies Visit metadata. The registration
+  # must include exactly one UUID of this type.
+  visitDatasetType: "visit_table"
+
+  # -- Butler dataset type that supplies per-detector Visit metadata. The
+  # registration must include exactly one UUID of this type.
+  visitDetectorDatasetType: "visit_detector_table"
 
   # -- Logging level
   logLevel: "INFO"
