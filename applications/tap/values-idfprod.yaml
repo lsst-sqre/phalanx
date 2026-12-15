@@ -5,6 +5,11 @@ cadc-tap:
     kafka:
       enabled: true
 
+    qserv:
+      tableMappings:
+        - "ivoa.ObsCore:ivoa.ObsCore_dp2_rc1"
+        - "dp2.CoaddPatches:dp2.CoaddPatches_dp2_rc1"
+
   cloudsql:
     enabled: true
     instanceConnectionName: "science-platform-stable-6994:us-central1:science-platform-stable-0c29612b"
