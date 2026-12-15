@@ -28,7 +28,8 @@ tests:
             cluster = "manke"
             namespace = "rapid-analysis"
             lokiAddr = "https://loki-query.ls.lsst.org"
-            consdbUrl = "http://consdb-pq.consdb.svc.cluster.local:8080/consdb/query"
+            consdbUrl = "https://base-lsp.lsst.codes/consdb/query"
+            consdbTokenFile = "/etc/ra-log-explorer-token/token"
 
   - it: "pairs the summit with its own cluster and ConsDB"
     template: "configmap.yaml"
@@ -46,13 +47,27 @@ tests:
           path: "data['sites.toml']"
           pattern: 'cluster = "yagan"'
 
-  - it: "omits consdbTokenFile, because an in-cluster ConsDB needs none"
+  - it: "points consdbTokenFile at the mounted service token when enabled"
     template: "configmap.yaml"
     values:
       - "../values-base.yaml"
+    set:
+      gafaelfawrToken:
+        enabled: true
     asserts:
-      # The Service address never passes through Gafaelfawr, so there is no
-      # bearer token to send. Emitting an empty one would make the
+      - matchRegex:
+          path: "data['sites.toml']"
+          pattern: 'consdbTokenFile = "/etc/ra-log-explorer-token/token"'
+
+  - it: "omits consdbTokenFile when there is no service token"
+    template: "configmap.yaml"
+    values:
+      - "../values-base.yaml"
+    set:
+      gafaelfawrToken:
+        enabled: false
+    asserts:
+      # Emitting a path with no token mounted behind it would make the
       # application look for a file that will never exist.
       - notMatchRegex:
           path: "data['sites.toml']"

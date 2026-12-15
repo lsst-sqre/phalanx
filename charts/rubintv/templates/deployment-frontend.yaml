@@ -74,6 +74,11 @@ spec:
           volumeMounts:
             - name: rubintv-secrets
               mountPath: "/etc/secrets"
+            {{- if .Values.gafaelfawrToken.enabled }}
+            - name: gafaelfawr-token
+              mountPath: "/etc/gafaelfawr-token"
+              readOnly: true
+            {{- end }}
             {{- range $vol := .Values.frontend.pvcMountpoint }}
             - name: {{ $vol.name }}
               mountPath: {{ $vol.mountPath }}
@@ -118,6 +123,11 @@ spec:
         - name: rubintv-secrets
           secret:
             secretName: rubintv-secrets
+        {{- if .Values.gafaelfawrToken.enabled }}
+        - name: gafaelfawr-token
+          secret:
+            secretName: rubintv-gafaelfawr-token
+        {{- end }}
         {{- range $vol := .Values.frontend.pvcMountpoint }}
         - name: {{ $vol.name | quote }}
           {{ with $vol.persistentVolumeClaim }}

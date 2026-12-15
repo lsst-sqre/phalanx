@@ -1,6 +1,9 @@
 rubintv:
   siteTag: "usdf-dev"
 
+  gafaelfawrToken:
+    enabled: true
+
   imagePullSecrets:
   - name: pull-secret
 
@@ -29,13 +32,15 @@ rubintv:
     - name: RUBINTV_LOG_LEVEL
       value: "DEBUG"
     - name: RUBINTV_CONSDB_URL
-      value: "http://consdb-pq.consdb:8080/consdb/query"
+      value: "https://usdf-rsp-dev.slac.stanford.edu/consdb/query"
     - name: RUBINTV_GUIDE_INSTRUMENTS
       value: '["lsstcam","latiss"]'
     - name: RUBINTV_ZEPHYR_TOKEN_FILE
       value: /etc/secrets/zephyr-token
     - name: RUBINTV_JIRA_TOKEN_FILE
       value: /etc/secrets/jira-token
+    - name: RUBINTV_CONSDB_TOKEN_FILE
+      value: /etc/gafaelfawr-token/token
 
     pvcMountpoint:
     - name: rubintv-scratch

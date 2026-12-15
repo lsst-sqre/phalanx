@@ -159,6 +159,14 @@ workers:
   # -- Affinity rules for the rubintv worker pods
   affinity: {}
 
+gafaelfawrToken:
+  # -- Whether to create a Gafaelfawr service token for `bot-rubintv` in the
+  # `rubintv-gafaelfawr-token` secret, used to query ConsDB through its
+  # Gafaelfawr ingress. The token is mounted in the frontend pod as
+  # `/etc/gafaelfawr-token/token`; point `RUBINTV_CONSDB_TOKEN_FILE` at it.
+  # Requires Gafaelfawr in the environment.
+  enabled: false
+
 ingress:
   # -- Additional annotations to add to the ingress
   annotations: {}

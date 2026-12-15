@@ -24,6 +24,7 @@ Real-time display front end
 | frontend.resources | object | `{}` | Resource limits and requests for the rubintv frontend pod |
 | frontend.tolerations | list | `[]` | Tolerations for the rubintv frontend pod |
 | fullnameOverride | string | `""` | Override the full name for resources (includes the release name) |
+| gafaelfawrToken.enabled | bool | `false` | Whether to create a Gafaelfawr service token for `bot-rubintv` in the `rubintv-gafaelfawr-token` secret, used to query ConsDB through its Gafaelfawr ingress. The token is mounted in the frontend pod as `/etc/gafaelfawr-token/token`; point `RUBINTV_CONSDB_TOKEN_FILE` at it. Requires Gafaelfawr in the environment. |
 | global.baseUrl | string | Set by Argo CD | Base URL for the environment |
 | global.host | string | Set by Argo CD | Host name for ingress |
 | global.vaultSecretsPath | string | Set by Argo CD | Base path for Vault secrets |

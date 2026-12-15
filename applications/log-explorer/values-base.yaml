@@ -1,14 +1,13 @@
 config:
   # Base Test Stand: logs come from the manke cluster and shutter-close truth
-  # from the ConsDB running alongside them on this same cluster. Reached at
-  # its Service address, so the request never passes through Gafaelfawr and
-  # no bearer token is needed.
+  # from the ConsDB running alongside them on this same cluster, reached
+  # through its Gafaelfawr ingress with the bot-log-explorer service token.
   site:
     name: "bts"
     cluster: "manke"
     namespace: "rapid-analysis"
     lokiAddr: "https://loki-query.ls.lsst.org"
-    consdbUrl: "http://consdb-pq.consdb.svc.cluster.local:8080/consdb/query"
+    consdbUrl: "https://base-lsp.lsst.codes/consdb/query"
 
 gafaelfawrToken:
   enabled: true
