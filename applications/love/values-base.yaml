@@ -242,7 +242,7 @@ love-nginx:
   initContainers:
     frontend:
       image:
-        repository: ts-dockerhub.lsst.org/love-frontend-k8s
+        repository: rubincr.lsst.org/love-frontend-k8s
         pullPolicy: Always
     manager:
       image:
