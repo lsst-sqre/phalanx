@@ -11,10 +11,11 @@ Create new projects
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | affinity | object | `{}` | Affinity rules for the templatebot deployment pod |
-| config.httpTimeout | int | `30` | Timeout, in seconds, for outbound HTTP requests made with the shared HTTP client (Slack, GitHub, and LSST the Docs). Connecting is bounded separately by a fixed 10 second timeout in the application. |
+| config.httpTimeout | int | `30` | Timeout, in seconds, for outbound HTTP requests made with the shared HTTP client (Slack, GitHub, LSST the Docs, Repertoire, Gafaelfawr, and Docverse). Connecting is bounded separately by a fixed 10 second timeout in the application. |
 | config.logLevel | string | `"INFO"` | Logging level |
 | config.logProfile | string | `"production"` | Logging profile (`production` for JSON, `development` for human-friendly) |
 | config.pathPrefix | string | `"/templatebot"` | URL path prefix |
+| config.templateRepoRef | string | `"main"` | Git ref of the template repository that templatebot offers templates from. This must be a branch or tag name, not a commit SHA. Set it to a branch to try template changes in an environment before they are merged. |
 | config.templateRepoUrl | string | `"https://github.com/lsst/templates"` | URL for the template repository |
 | config.topics.slackAppMention | string | `"lsst.square-events.squarebot.slack.app.mention"` | Kafka topic name for the Slack `app_mention` events |
 | config.topics.slackBlockActions | string | `"lsst.square-events.squarebot.slack.interaction.block-actions"` | Kafka topic for Slack `block_actions` interaction events |
@@ -22,6 +23,7 @@ Create new projects
 | config.topics.slackViewSubmission | string | `"lsst.square-events.squarebot.slack.interaction.view-submission"` | Kafka topic for Slack `view_submission` interaction events |
 | global.baseUrl | string | Set by Argo CD | Base URL for the environment |
 | global.host | string | Set by Argo CD | Host name for ingress |
+| global.repertoireUrl | string | Set by Argo CD | Base URL for Repertoire discovery API |
 | global.vaultSecretsPath | string | Set by Argo CD | Base path for Vault secrets |
 | image.pullPolicy | string | `"IfNotPresent"` | Pull policy for the templatebot image |
 | image.repository | string | `"ghcr.io/lsst-sqre/templatebot"` | Image to use in the templatebot deployment |

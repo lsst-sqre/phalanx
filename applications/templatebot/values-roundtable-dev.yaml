@@ -1,5 +1,8 @@
 image:
   pullPolicy: Always
+  # Temporary: test Docverse project registration
+  # (lsst-sqre/templatebot#159). Remove once it is released.
+  tag: "tickets-DM-57374"
 
 config:
   logLevel: "DEBUG"
