@@ -347,7 +347,7 @@ ocsscheduler:
 
 watcher:
   image:
-    revision: 2
+    revision: 4
     repository: ts-dockerhub.lsst.org/watcher
   envSecrets:
   - name: ESCALATION_KEY
