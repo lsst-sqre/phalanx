@@ -17,7 +17,7 @@ controller:
         AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
         AWS_SHARED_CREDENTIALS_FILE: "/etc/nublado/secrets/aws-credentials.ini"
         DAF_BUTLER_REPOSITORY_INDEX: "/project/data-repos.yaml"
-        LSST_SITE: "ruka"
+        LSST_SITE: "base-dev"
         PGPASSFILE: "/etc/nublado/secrets/postgres-credentials.txt"
         PGUSER: "oods"
         RSP_SITE_TYPE: "telescope"

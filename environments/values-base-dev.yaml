@@ -1,17 +1,17 @@
-name: "ruka"
-fqdn: "ruka.lsst.codes"
-title: "Rubin Ruka dev environment (CP)"
-titleLong: "Rubin Ruka dev data facility on Cerro Pachón"
+name: "base-dev"
+fqdn: "base-dev.lsst.codes"
+title: "Rubin Base-Dev dev environment (CP)"
+titleLong: "Rubin Base-Dev dev data facility on Cerro Pachón"
 description: >-
-  The Ruka development environment for the Rubin Science Platform at the
+  The Base-Dev development environment for the Rubin Science Platform at the
   Vera C. Rubin   Observatory site on Cerro Pachón.
   It is used for observatory operations at the summit site.
 
 appOfAppsName: "science-platform"
 onepassword:
   connectUrl: "https://roundtable-dev.lsst.cloud/1password"
-  vaultTitle: "RSP ruka.lsst.codes"
-vaultPathPrefix: "secret/phalanx/ruka"
+  vaultTitle: "RSP ruka.lsst.codes"  # fix this up later
+vaultPathPrefix: "secret/phalanx/ruka" # and maybe this
 
 applications:
   mobu: true
