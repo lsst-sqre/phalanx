@@ -1,4 +1,7 @@
-replicaCount: 4
+autoscaling:
+  enabled: true
+  minReplicas: 4
+  maxReplicas: 10
 
 config:
   metrics:
