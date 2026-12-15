@@ -348,7 +348,7 @@ ocsscheduler:
 watcher:
   image:
     revision: 4
-    repository: ts-dockerhub.lsst.org/watcher
+    repository: rubincr.lsst.org/watcher
   envSecrets:
   - name: ESCALATION_KEY
     key: squadcast-escalation-key
