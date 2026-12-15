@@ -10,7 +10,7 @@ nightlydigest-nginx:
   initContainers:
     frontend:
       image:
-        repository: ts-dockerhub.lsst.org/nightlydigest-frontend
+        repository: rubincr.lsst.org/nightlydigest-frontend
         tag: c0045.002
         pullPolicy: Always
   staticStore:
@@ -84,7 +84,7 @@ nightlydigest-backend:
   uid: 73006
   gid: 4085
   image:
-    repository: ts-dockerhub.lsst.org/nightlydigest-backend
+    repository: rubincr.lsst.org/nightlydigest-backend
     tag: c0045.002
     pullPolicy: Always
   env:
