@@ -8,8 +8,9 @@ metadata:
     {{- include "consdb.labels" . | nindent 4 }}
 config:
   scopes:
-    all:
+    any:
       - "read:image"
+      - "read:tap"
   service: "consdb"
 template:
   metadata:
