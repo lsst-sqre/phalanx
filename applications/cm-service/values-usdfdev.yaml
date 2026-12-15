@@ -43,13 +43,13 @@ config:
       "dp2_prep": "/sdf/group/rubin/repo/dp2_prep"
       "embargo_future": "s3://embargo@rubin-summit-users/butler_future.yaml"
       "main_future": "/sdf/group/rubin/repo/main/butler_future.yaml"
-    repository_index: "/sdf/home/l/lsstsvc1/.lsst/data-repos.cmservice-dev.yaml"
-    authentication_file: "/sdf/home/l/lsstsvc1/.lsst/db-auth.cmservice-dev.yaml"
+    repositoryIndex: "/sdf/home/l/lsstsvc1/.lsst/data-repos.cmservice-dev.yaml"
+    authenticationFile: "/sdf/home/l/lsstsvc1/.lsst/db-auth.cmservice-dev.yaml"
   htcondor:
     scheddHost: sdfiana012.sdf.slac.stanford.edu
     collectorHost: sdfiana012.sdf.slac.stanford.edu
-    pools:
-      - usdf
+    # pools:
+    #   - usdf.lsstsvc1
     fsRemoteDir:
       storageClassName: "sdf-group-rubin"
       subPath: "services/htcondor/shared"
@@ -66,7 +66,7 @@ backend:
   prefix: "/api"
   docsPath: "/docs"
   image:
-    tag: "tickets-DM-57422-reject_failed"
+    tag: "1.0.0-rc.4"
     pullPolicy: Always
 
 ingress:

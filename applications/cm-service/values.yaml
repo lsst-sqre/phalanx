@@ -97,10 +97,10 @@ config:
     repositories: {}
 
     # -- The path to a butler repository index file (e.g., data_repos.yaml)
-    repository_index: null
+    repositoryIndex: null
 
     # -- The path to a butler database authentication file (e.g., db-auth.yaml)
-    authentication_file: null
+    authenticationFile: null
 
   htcondor:
 
