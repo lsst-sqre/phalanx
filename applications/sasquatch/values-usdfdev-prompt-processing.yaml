@@ -158,6 +158,36 @@ strimzi-kafka:
     externalListener:
       tls:
         enabled: false
+      filterIpSources:
+        enabled: true
+        loadBalancerSourceRanges:
+          - 146.148.59.114/32     # GCP Uptime USA,Iowa
+          - 23.251.144.62/32      # GCP Uptime USA,Iowa
+          - 146.148.41.163/32     # GCP Uptime USA,Iowa
+          - 35.239.194.85/32      # GCP Uptime USA,Iowa
+          - 104.197.30.241/32     # GCP Uptime USA,Iowa
+          - 35.192.92.84/32       # GCP Uptime USA,Iowa
+          - 35.238.3.7/32         # GCP Uptime USA,Iowa
+          - 35.224.249.156/32     # GCP Uptime USA,Iowa
+          - 35.238.118.210/32     # GCP Uptime USA,Iowa
+          - 35.197.117.125/32     # GCP Uptime USA,Oregon
+          - 35.203.157.42/32      # GCP Uptime USA,Oregon
+          - 35.199.157.7/32       # GCP Uptime USA,Oregon
+          - 35.233.206.171/32     # GCP Uptime USA,Oregon
+          - 35.197.32.224/32      # GCP Uptime USA,Oregon
+          - 35.233.167.246/32     # GCP Uptime USA,Oregon
+          - 35.203.129.73/32      # GCP Uptime USA,Oregon
+          - 35.185.252.44/32      # GCP Uptime USA,Oregon
+          - 35.233.165.146/32     # GCP Uptime USA,Oregon
+          - 35.186.164.184/32     # GCP Uptime USA,Virginia
+          - 35.188.230.101/32     # GCP Uptime USA,Virginia
+          - 35.199.27.30/32       # GCP Uptime USA,Virginia
+          - 35.186.176.31/32      # GCP Uptime USA,Virginia
+          - 35.236.207.68/32      # GCP Uptime USA,Virginia
+          - 35.236.221.2/32       # GCP Uptime USA,Virginia
+          - 35.221.55.249/32      # GCP Uptime USA,Virginia
+          - 35.199.12.162/32      # GCP Uptime USA,Virginia
+          - 35.186.167.85/32      # GCP Uptime USA,Virginia
       bootstrap:
         host: rubin-alert-stream-broker-bootstrap-dev.slac.stanford.edu
         annotations:
@@ -190,6 +220,7 @@ strimzi-kafka:
           annotations:
             metallb.io/address-pool: sdf-dmz
             metallb.io/loadBalancerIPs: 134.79.23.206
+
     metricsConfig:
       enabled: true
       includeTopicMetrics: true

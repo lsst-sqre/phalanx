@@ -67,6 +67,14 @@ kafka:
       enabled: false
 
   externalListener:
+
+    filterIpSources:
+      # -- Whether filter IP Sources is enabled
+      enabled: false
+
+      # -- IP ranges to filter
+      loadBalancerSourceRanges: ""
+
     tls:
       # -- Whether TLS encryption is enabled
       enabled: false
