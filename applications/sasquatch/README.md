@@ -825,6 +825,8 @@ Rubin Observatory's telemetry service
 | strimzi-kafka.kafka.externalListener.bootstrap.host | string | Do not configure TLS | Name used for TLS hostname verification |
 | strimzi-kafka.kafka.externalListener.bootstrap.loadBalancerIP | string | Do not request a load balancer IP | Request this load balancer IP. See `values.yaml` for more discussion |
 | strimzi-kafka.kafka.externalListener.brokers | list | `[]` | Brokers configuration. _host_ is used in the brokers' advertised.brokers configuration and for TLS hostname verification.  The format is a list of maps. |
+| strimzi-kafka.kafka.externalListener.filterIpSources.enabled | bool | `false` | Whether filter IP Sources is enabled |
+| strimzi-kafka.kafka.externalListener.filterIpSources.loadBalancerSourceRanges | string | `""` | IP ranges to filter |
 | strimzi-kafka.kafka.externalListener.tls.certIssuerName | string | `"letsencrypt-dns"` | Name of a ClusterIssuer capable of provisioning a TLS certificate for the broker |
 | strimzi-kafka.kafka.externalListener.tls.enabled | bool | `false` | Whether TLS encryption is enabled |
 | strimzi-kafka.kafka.externalListener.tls.renewal.enabled | bool | `false` | Whether to enable cronjob to fix the schedule for TLS bimonthly certificate renewal. |
