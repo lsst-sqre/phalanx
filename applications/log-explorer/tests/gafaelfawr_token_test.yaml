@@ -30,20 +30,27 @@ tests:
           path: "spec.service"
           value: "bot-log-explorer"
 
-  - it: "exposes the token to the pod as ACCESS_TOKEN when enabled"
+  - it: "mounts the token as a file in the pod when enabled"
     template: "deployment.yaml"
     set:
       gafaelfawrToken:
         enabled: true
     asserts:
       - contains:
-          path: "spec.template.spec.containers[0].env"
+          path: "spec.template.spec.volumes"
           content:
-            name: "ACCESS_TOKEN"
-            valueFrom:
-              secretKeyRef:
-                name: "log-explorer-gafaelfawr-token"
-                key: "token"
+            name: "gafaelfawr-token"
+            secret:
+              secretName: "log-explorer-gafaelfawr-token"
+              items:
+                - key: "token"
+                  path: "token"
+      - contains:
+          path: "spec.template.spec.containers[0].volumeMounts"
+          content:
+            name: "gafaelfawr-token"
+            mountPath: "/etc/ra-log-explorer-token"
+            readOnly: true
 
   - it: "creates no token when disabled"
     template: "gafaelfawr-token.yaml"
@@ -54,14 +61,14 @@ tests:
       - hasDocuments:
           count: 0
 
-  - it: "sets no ACCESS_TOKEN when disabled"
+  - it: "mounts no token when disabled"
     template: "deployment.yaml"
     set:
       gafaelfawrToken:
         enabled: false
     asserts:
       - notContains:
-          path: "spec.template.spec.containers[0].env"
+          path: "spec.template.spec.volumes"
           content:
-            name: "ACCESS_TOKEN"
+            name: "gafaelfawr-token"
           any: true

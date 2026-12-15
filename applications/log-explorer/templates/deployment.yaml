@@ -99,13 +99,6 @@ spec:
                   # says so in the UI, so a missing secret surfaces as a
                   # legible error on the first fetch instead of wrong results.
                   optional: true
-            {{- if .Values.gafaelfawrToken.enabled }}
-            - name: "ACCESS_TOKEN"
-              valueFrom:
-                secretKeyRef:
-                  name: "log-explorer-gafaelfawr-token"
-                  key: "token"
-            {{- end }}
           readinessProbe:
             httpGet:
               # answered under the base path, and deliberately touches no
@@ -138,6 +131,15 @@ spec:
             - name: "sites"
               mountPath: "/etc/ra-log-explorer"
               readOnly: true
+            {{- if .Values.gafaelfawrToken.enabled }}
+            # ConsDB bearer token, read by the application from the file named
+            # by `consdbTokenFile` in the site catalog. Mounted as a directory
+            # (not subPath) so a rotated token reaches the running pod; the
+            # application re-reads the file on every ConsDB lookup.
+            - name: "gafaelfawr-token"
+              mountPath: "/etc/ra-log-explorer-token"
+              readOnly: true
+            {{- end }}
       volumes:
         - name: "cache"
           persistentVolumeClaim:
@@ -147,6 +149,14 @@ spec:
         - name: "sites"
           configMap:
             name: "log-explorer-sites"
+        {{- if .Values.gafaelfawrToken.enabled }}
+        - name: "gafaelfawr-token"
+          secret:
+            secretName: "log-explorer-gafaelfawr-token"
+            items:
+              - key: "token"
+                path: "token"
+        {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}

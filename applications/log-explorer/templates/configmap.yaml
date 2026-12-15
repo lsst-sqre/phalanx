@@ -20,6 +20,8 @@ data:
     namespace = {{ required "config.site.namespace is required" .Values.config.site.namespace | quote }}
     lokiAddr = {{ required "config.site.lokiAddr is required" .Values.config.site.lokiAddr | quote }}
     consdbUrl = {{ required "config.site.consdbUrl is required" .Values.config.site.consdbUrl | quote }}
-    {{- with .Values.config.site.consdbTokenFile }}
-    consdbTokenFile = {{ . | quote }}
+    {{- if .Values.config.site.consdbTokenFile }}
+    consdbTokenFile = {{ .Values.config.site.consdbTokenFile | quote }}
+    {{- else if .Values.gafaelfawrToken.enabled }}
+    consdbTokenFile = "/etc/ra-log-explorer-token/token"
     {{- end }}

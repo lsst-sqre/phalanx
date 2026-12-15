@@ -104,17 +104,18 @@ config:
   # 13-digit dataId exists at both with different obs_end values, an
   # instance that could be pointed at the other one would return answers
   # that looked plausible rather than obviously wrong. Needs `name`,
-  # `cluster`, `namespace`, `lokiAddr` and `consdbUrl`; `consdbTokenFile`
-  # is omitted because an in-cluster ConsDB Service address never passes
-  # through Gafaelfawr and so takes no bearer token. Rendered into the
-  # `sites.toml` the application reads.
+  # `cluster`, `namespace`, `lokiAddr` and `consdbUrl` (the ConsDB Gafaelfawr
+  # ingress, `https://<host>/consdb/query`). `consdbTokenFile` is optional:
+  # when `gafaelfawrToken.enabled` is true it defaults to the mounted service
+  # token. Rendered into the `sites.toml` the application reads.
   # @default -- See the per-environment values files
   site: {}
 
 gafaelfawrToken:
   # -- Whether to create a Gafaelfawr service token for `bot-log-explorer` in
-  # the `log-explorer-gafaelfawr-token` secret and expose it to the pod as
-  # `ACCESS_TOKEN`. Requires Gafaelfawr in the environment.
+  # the `log-explorer-gafaelfawr-token` secret and mount it in the pod as the
+  # ConsDB bearer token (`/etc/ra-log-explorer-token/token`, named as
+  # `consdbTokenFile` in the site catalog).
   enabled: false
 
 # -- Persistent volume for the log cache. Fetching a night out of Loki takes

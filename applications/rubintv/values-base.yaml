@@ -1,6 +1,9 @@
 rubintv:
   siteTag: "base"
 
+  gafaelfawrToken:
+    enabled: true
+
   imagePullSecrets:
   - name: pull-secret
 
@@ -23,13 +26,15 @@ rubintv:
     - name: DDV_CLIENT_WS_ADDRESS
       value: "rubintv/ws/ddv"
     - name: RUBINTV_CONSDB_URL
-      value: "http://consdb-pq.consdb:8080/consdb/query"
+      value: "https://base-lsp.lsst.codes/consdb/query"
     - name: RUBINTV_GUIDE_INSTRUMENTS
       value: '["lsstcam","latiss"]'
     - name: RUBINTV_ZEPHYR_TOKEN_FILE
       value: /etc/secrets/zephyr-token
     - name: RUBINTV_JIRA_TOKEN_FILE
       value: /etc/secrets/jira-token
+    - name: RUBINTV_CONSDB_TOKEN_FILE
+      value: /etc/gafaelfawr-token/token
     - name: RA_REDIS_HOST
       value: "redis-service.rapid-analysis.svc.cluster.local"
     envSecrets:

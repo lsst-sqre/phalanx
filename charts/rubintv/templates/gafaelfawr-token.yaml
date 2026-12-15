@@ -1,0 +1,12 @@
+{{- if .Values.gafaelfawrToken.enabled }}
+apiVersion: gafaelfawr.lsst.io/v1alpha1
+kind: GafaelfawrServiceToken
+metadata:
+  name: "rubintv-gafaelfawr-token"
+  labels:
+    {{- include "rubintv.labels" . | nindent 4 }}
+spec:
+  service: "bot-rubintv"
+  scopes:
+    - "read:tap"
+{{- end }}
