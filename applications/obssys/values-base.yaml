@@ -64,7 +64,7 @@ atqueue:
 atscheduler:
   classifier: scheduler2
   image:
-    repository: ts-dockerhub.lsst.org/scheduler
+    repository: rubincr.lsst.org/scheduler
   env:
     INDEX: 2
     AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
@@ -154,7 +154,7 @@ mtqueue:
 mtscheduler:
   classifier: scheduler1
   image:
-    repository: ts-dockerhub.lsst.org/scheduler
+    repository: rubincr.lsst.org/scheduler
   env:
     INDEX: 1
     AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
@@ -244,7 +244,7 @@ ocsqueue:
 ocsscheduler:
   classifier: scheduler3
   image:
-    repository: ts-dockerhub.lsst.org/scheduler
+    repository: rubincr.lsst.org/scheduler
   env:
     INDEX: 3
     AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
