@@ -237,6 +237,12 @@ spec:
             certificate: tls.crt
             key: tls.key
           {{- end }}
+          {{- if .Values.kafka.externalListener.filterIpSources.enabled }}
+          loadBalancerSourceRanges:
+            {{- range .Values.kafka.externalListener.filterIpSources.loadBalancerSourceRanges }}
+            - {{ . }}
+            {{- end }}
+          {{- end }}
     {{- end }}
     authorization:
       type: simple
