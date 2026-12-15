@@ -1,3 +1,6 @@
+image:
+  tag: "tickets-DM-57337"
+
 config:
 
   # -- Logging profile (`production` for JSON, `development` for
@@ -5,7 +8,8 @@ config:
   logProfile: "production"
 
   # -- APDB config file resource
-  apdbConfig: "s3://embargo@rubin-summit-users/apdb_config/cassandra/pp_apdb_lsstcam.yaml"
+  # apdbConfig: "s3://embargo@rubin-summit-users/apdb_config/cassandra/pp_apdb_lsstcam.yaml"
+  apdbConfig: "/sdf/data/rubin/user/jeremym/ppdb-config/apdb_int.yaml"
 
   # -- CloudSQL Python Connector configuration
   cloudSql:
