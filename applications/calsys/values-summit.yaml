@@ -40,8 +40,8 @@ cbp:
 electrometer101:
   enabled: true
   image:
-    revision: 2
-    repository: ts-dockerhub.lsst.org/electrometer
+    revision: 4
+    repository: rubincr.lsst.org/electrometer
   env:
     RUN_ARG: 101
     AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
@@ -61,8 +61,8 @@ electrometer101:
 electrometer102:
   enabled: true
   image:
-    revision: 2
-    repository: ts-dockerhub.lsst.org/electrometer
+    revision: 4
+    repository: rubincr.lsst.org/electrometer
   env:
     RUN_ARG: 102
     AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
@@ -82,8 +82,8 @@ electrometer102:
 electrometer103:
   enabled: true
   image:
-    revision: 2
-    repository: ts-dockerhub.lsst.org/electrometer
+    revision: 4
+    repository: rubincr.lsst.org/electrometer
   env:
     RUN_ARG: 103
     AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
@@ -103,8 +103,8 @@ electrometer103:
 electrometer201:
   enabled: true
   image:
-    revision: 2
-    repository: ts-dockerhub.lsst.org/electrometer
+    revision: 4
+    repository: rubincr.lsst.org/electrometer
   env:
     RUN_ARG: 201
     AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
