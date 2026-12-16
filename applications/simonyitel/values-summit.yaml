@@ -320,8 +320,8 @@ mtcamhexapod-sim:
 mtdome:
   enabled: true
   image:
-    revision: 1
-    repository: ts-dockerhub.lsst.org/mtdome
+    revision: 4
+    repository: rubincr.lsst.org/mtdome
   resources:
     limits:
       cpu: 900m
@@ -334,7 +334,7 @@ mtdome-sim:
   enabled: false
   image:
     revision: 0
-    repository: ts-dockerhub.lsst.org/mtdome
+    repository: rubincr.lsst.org/mtdome
   env:
     RUN_ARG: --simulate 1
   resources:
