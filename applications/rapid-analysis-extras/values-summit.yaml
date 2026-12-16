@@ -1,0 +1,126 @@
+rapid-analysis:
+  image:
+    repository: ghcr.io/lsst-so/rubintv_production
+    tag: tickets-DM-56183
+    pullPolicy: Always
+  location: SUMMIT
+  env:
+    DAF_BUTLER_REPOSITORY_INDEX: /project/data-repos.yaml
+    DEPLOY_BRANCH: deploy-summit
+    EFDAUTH: /project/rubintv/auth/efdauth.json
+    LSST_RESOURCES_S3_PROFILE_butler: https://s3-butler.cp.lsst.org
+    AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
+    BUTLER_ROLLOUT_PAUSE: 1.0
+    RA_PULL_DIRECTORIES: ""
+    # These threading env vars are the ones set in
+    # lsst.utils.disable_implicit_threading() They are being set here as well for
+    # extra safety as there is a possibility that code could init before that's
+    # called, at least in theory. Pods which want to take advantage of more cores
+    # can override these values at runtime.
+    OPENBLAS_NUM_THREADS: 1
+    GOTO_NUM_THREADS: 1
+    OMP_NUM_THREADS: 1
+    MKL_NUM_THREADS: 1
+    MKL_DOMAIN_NUM_THREADS: 1
+    MPI_NUM_THREADS: 1
+    NUMEXPR_NUM_THREADS: 1
+    NUMEXPR_MAX_THREADS: 1
+    MAGICK_THREAD_LIMIT: 1
+    OMP_PROC_BIND: false
+    REDIS_HOST: redis-service.rapid-analysis.svc.cluster.local
+  envSecrets:
+  - name: SENTRY_DSN
+    secretName: rapid-analysis-secrets
+    secretKey: sentry.dsn
+  - name: REDIS_PASSWORD
+    secretName: rapid-analysis-secrets
+    secretKey: redis-password
+  securityContext:
+    uid: 73006
+    gid: 73006
+  scripts:
+  ###
+  ### Misc pods
+  ###
+  - name: summit/misc/runAllSky.py
+    mounts:
+    - allsky-data
+    - project-shared
+    resources:
+      requests:
+        cpu: 2.0
+        memory: 6G
+      limits:
+        cpu: 2.0
+        memory: 8G
+  - name: summit/misc/runTmaTelemetry.py
+    mounts:
+    - project-shared
+    resources:
+      requests:
+        cpu: 1.0
+        memory: 6G
+      limits:
+        cpu: 1.0
+        memory: 8G
+  ###
+  ### Rapid analysis housekeeping and performance monitoring
+  ###
+  - name: LSSTCam/runCleanup.py
+    mounts:
+    - lsstcam-data
+    - project-shared
+    resources:
+      requests:
+        cpu: 0.5
+        memory: 8G
+      limits:
+        cpu: 1.0
+        memory: 25G
+  - name: LSSTCam/runPerformanceMonitor.py
+    mounts:
+    - lsstcam-data
+    - project-shared
+    replicas: 5
+    resources:
+      requests:
+        cpu: 1.0
+        memory: 6G
+      limits:
+        cpu: 1.0
+        memory: 8G
+  - name: LSSTCam/runMetadataServerRaPerformance.py
+    mounts:
+    - lsstcam-data
+    - project-shared
+  pullSecretsPath: pull-secret
+  butlerSecret:
+    containerPath: /home/saluser/.lsst
+    dbUser: oods
+  imagePullSecrets:
+  - name: pull-secret
+  nfsMountpoint:
+  - name: lsstcam-data
+    containerPath: /repo/LSSTCam
+    readOnly: false
+    server: nfs-lsstcam.cp.lsst.org
+    serverPath: /lsstcam/repo/LSSTCam
+  - name: allsky-data
+    containerPath: /data/allsky
+    readOnly: true
+    server: nfs-auxtel.cp.lsst.org
+    serverPath: /auxtel/allsky
+  - name: project-shared
+    containerPath: /project
+    readOnly: false
+    server: nfs-project.cp.lsst.org
+    serverPath: /project
+  resources:
+    requests:
+      cpu: 0.5
+      memory: 1G
+    limits:
+      cpu: 1.0
+      memory: 2.5G
+  squid:
+    host: squid-service.rapid-analysis.svc.cluster.local

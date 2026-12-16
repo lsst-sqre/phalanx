@@ -1,0 +1,20 @@
+# Settings for the Rapid Analysis pods, documented in the shared chart
+# charts/rapid-analysis
+rapid-analysis:
+  # -- The namespace where the pods are deployed
+  namespace: rapid-analysis-extras
+
+# The following will be set by parameters injected by Argo CD and should not
+# be set in the individual environment values files.
+global:
+  # -- Host name for ingress
+  # @default -- Set by Argo CD
+  host: null
+
+  # -- Base URL for the environment
+  # @default -- Set by Argo CD
+  baseUrl: null
+
+  # -- Base path for Vault secrets
+  # @default -- Set by Argo CD
+  vaultSecretsPath: null
