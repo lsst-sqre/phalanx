@@ -249,6 +249,7 @@ strimzi-kafka:
           - 130.246.80.160/32
           - 35.222.66.120/32
           - 65.173.245.40/32
+          - 134.158.243.128/26
       bootstrap:
         host: rubin-alert-stream-bootstrap.slac.stanford.edu
         annotations:
