@@ -201,8 +201,8 @@ mtqueue:
 mtscheduler:
   classifier: scheduler1
   image:
-    revision: 2
-    repository: ts-dockerhub.lsst.org/scheduler
+    revision: 4
+    repository: rubincr.lsst.org/scheduler
   env:
     INDEX: 1
     AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
