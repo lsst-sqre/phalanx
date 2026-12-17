@@ -217,13 +217,13 @@ rapid-analysis:
     - project-shared
     replicas: 2
     env:
-      LIMITS_CPU: 8
+      LIMITS_CPU: 16
     resources:
       requests:
-        cpu: 8.2
+        cpu: 16.2
         memory: 24G
       limits:
-        cpu: 8.2
+        cpu: 16.2
         memory: 40G
   - name: LSSTCam/runGuiderAnalysis.py
     mounts:
