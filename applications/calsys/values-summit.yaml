@@ -124,8 +124,8 @@ electrometer201:
 ledprojector:
   enabled: true
   image:
-    revision: 2
-    repository: ts-dockerhub.lsst.org/ledprojector
+    revision: 4
+    repository: rubincr.lsst.org/ledprojector
   resources:
     limits:
       cpu: 120m
