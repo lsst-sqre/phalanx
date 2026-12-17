@@ -113,7 +113,7 @@ spec:
         runAsNonRoot: true
         runAsUser: 8286  # jeremym
         runAsGroup: 4085  # rubin_users
-        fsGroup: 4085 # rubin_users
+        supplementalGroupsPolicy: Strict
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
