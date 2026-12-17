@@ -54,6 +54,18 @@ rapid-analysis:
       limits:
         cpu: 1.0
         memory: 6G
+  - name: LSSTCam/runPerformanceMonitor.py
+    mounts:
+    - lsstcam-data
+    - project-shared
+    replicas: 1
+    resources:
+      requests:
+        cpu: 1.0
+        memory: 6G
+      limits:
+        cpu: 1.0
+        memory: 8G
   - name: LSSTCam/runMetadataServerRaPerformance.py
     strategy:
       type: Recreate
