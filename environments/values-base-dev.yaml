@@ -1,12 +1,12 @@
 name: "base-dev"
 fqdn: "base-dev.lsst.codes"
-title: "Rubin Base-Dev dev environment (CP)"
-titleLong: "Rubin Base-Dev dev data facility on Cerro Pachón"
+title: "Rubin Base-Dev environment (CP)"
+titleLong: "Rubin Base-Dev data facility in La Serena"
 description: >-
   The Base-Dev development environment for the Rubin Science Platform at the
-  Vera C. Rubin   Observatory site on Cerro Pachón.
-  It is used for observatory operations at the summit site.
-
+  Vera C. Rubin Observatory site in La Serena.
+  It is used as a development environment.
+targetRevision: "u/ajt-it-7380"  # Remove before merge.
 appOfAppsName: "science-platform"
 onepassword:
   connectUrl: "https://roundtable-dev.lsst.cloud/1password"
