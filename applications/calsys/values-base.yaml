@@ -15,7 +15,7 @@ cbp-sim:
 electrometer101-sim:
   enabled: true
   image:
-    repository: ts-dockerhub.lsst.org/electrometer
+    repository: rubincr.lsst.org/electrometer
   env:
     RUN_ARG: 101 --simulate 1
     AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
@@ -35,7 +35,7 @@ electrometer101-sim:
 electrometer102-sim:
   enabled: true
   image:
-    repository: ts-dockerhub.lsst.org/electrometer
+    repository: rubincr.lsst.org/electrometer
   env:
     RUN_ARG: 102 --simulate 1
     AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
@@ -55,7 +55,7 @@ electrometer102-sim:
 electrometer103-sim:
   enabled: true
   image:
-    repository: ts-dockerhub.lsst.org/electrometer
+    repository: rubincr.lsst.org/electrometer
   env:
     RUN_ARG: 103 --simulate 1
     AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
@@ -75,7 +75,7 @@ electrometer103-sim:
 electrometer201-sim:
   enabled: true
   image:
-    repository: ts-dockerhub.lsst.org/electrometer
+    repository: rubincr.lsst.org/electrometer
   env:
     RUN_ARG: 201 --simulate 1
     AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
@@ -145,7 +145,7 @@ gcheaderservice1:
 ledprojector-sim:
   enabled: true
   image:
-    repository: ts-dockerhub.lsst.org/ledprojector
+    repository: rubincr.lsst.org/ledprojector
   env:
     RUN_ARG: --simulate
   resources:
