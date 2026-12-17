@@ -18,7 +18,6 @@ applications:
   # despite that configuration not being officially supported by Phalanx.
   ingress-nginx: false
 
-  butler: true
   cm-service: true
   consdbtap: true
   consdb: true
