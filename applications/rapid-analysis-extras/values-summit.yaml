@@ -56,6 +56,8 @@ rapid-analysis:
   - name: summit/misc/runAllSkyClouds.py
     mounts:
     - project-shared
+    env:
+      LSST_RESOURCES_S3_PROFILE_lfa: https://s3.cp.lsst.org
     resources:
       requests:
         cpu: 1.0
