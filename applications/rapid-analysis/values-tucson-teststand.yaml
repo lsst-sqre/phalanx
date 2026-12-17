@@ -61,6 +61,8 @@ rapid-analysis:
     - auxtel-gen3-data
     - project-shared
   - name: summit/auxTel/runMetadataServer.py
+    strategy:
+      type: Recreate
     mounts:
     - auxtel-data
     - auxtel-gen3-data
@@ -127,6 +129,8 @@ rapid-analysis:
     - comcam-gen3-data
     - project-shared
   - name: LSSTComCam/runMetadataServer.py
+    strategy:
+      type: Recreate
     resources:
       requests:
         cpu: 1m
@@ -175,6 +179,8 @@ rapid-analysis:
         cpu: 1
         memory: 2G
   - name: LSSTComCam/runMetadataServerAos.py
+    strategy:
+      type: Recreate
     mounts:
     - comcam-data
     - comcam-gen3-data

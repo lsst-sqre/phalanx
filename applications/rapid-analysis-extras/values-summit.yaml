@@ -54,6 +54,8 @@ rapid-analysis:
         cpu: 2.0
         memory: 8G
   - name: summit/misc/runTmaTelemetry.py
+    strategy:
+      type: Recreate
     mounts:
     - project-shared
     resources:
@@ -90,6 +92,8 @@ rapid-analysis:
         cpu: 1.0
         memory: 8G
   - name: LSSTCam/runMetadataServerRaPerformance.py
+    strategy:
+      type: Recreate
     mounts:
     - lsstcam-data
     - project-shared

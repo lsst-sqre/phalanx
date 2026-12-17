@@ -11,6 +11,10 @@ metadata:
 spec:
   replicas: {{ default 1 $script.replicas }}
   revisionHistoryLimit: 0
+  {{- with $script.strategy }}
+  strategy:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
   selector:
     matchLabels:
       {{- include "rapid-analysis.selectorLabels" $ | nindent 6 }}
