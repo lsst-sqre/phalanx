@@ -54,6 +54,12 @@ rapid-analysis:
       limits:
         cpu: 1.0
         memory: 6G
+  - name: LSSTCam/runMetadataServerRaPerformance.py
+    strategy:
+      type: Recreate
+    mounts:
+    - lsstcam-data
+    - project-shared
   pullSecretsPath: pull-secret
   butlerSecret:
     containerPath: /home/saluser/.lsst
