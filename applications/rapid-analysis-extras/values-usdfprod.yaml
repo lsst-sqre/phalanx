@@ -1,7 +1,7 @@
 rapid-analysis:
   image:
     repository: ghcr.io/lsst-so/rubintv_production
-    tag: tickets-DM-50534-w49
+    tag: tickets-DM-55243
     pullPolicy: IfNotPresent
   location: USDF
   env:
