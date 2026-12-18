@@ -43,7 +43,7 @@ env:
 submitApi:
   enabled: true
   image:
-    tag: "c44e366"
+    tag: "fd98b8f"
   homeSubPath: "user/mjuric/projects/github.com/mjuric/ssp-home"
   securityContext:
     runAsUser: 18728
