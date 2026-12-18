@@ -64,6 +64,8 @@ rapid-analysis:
     - auxtel-gen3-data
     - project-shared
   - name: LATISS/runMetadataServer.py
+    strategy:
+      type: Recreate
     mounts:
     - auxtel-data
     - auxtel-gen3-data
@@ -97,6 +99,8 @@ rapid-analysis:
     - lsstcam-data
     - project-shared
   - name: LSSTCam/runMetadataServer.py
+    strategy:
+      type: Recreate
     mounts:
     - lsstcam-data
     - project-shared
@@ -134,10 +138,14 @@ rapid-analysis:
         cpu: 1.0
         memory: 10G
   - name: LSSTCam/runMetadataServerAos.py
+    strategy:
+      type: Recreate
     mounts:
     - lsstcam-data
     - project-shared
   - name: LSSTCam/runMetadataServerGuiders.py
+    strategy:
+      type: Recreate
     mounts:
     - lsstcam-data
     - project-shared

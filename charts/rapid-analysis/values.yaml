@@ -17,6 +17,7 @@ location: ""
 # _nodeSelector_ (A node selector object specification)
 # _tolerations_ (A list of tolerations)
 # _affinity_ (An affinity object specification)
+# _strategy_ (A Deployment strategy object specification)
 scripts: []
 # -- This section holds a set of key, value pairs for environmental variables (ENV_VAR: value).
 # NOTE: RUN_ARG is taken care of by the chart using _script_.
