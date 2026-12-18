@@ -2,8 +2,21 @@
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
 
-# -- Number of web deployment pods to start
+# -- Number of web deployment pods to start if autoscaling is disabled
 replicaCount: 1
+
+autoscaling:
+  # -- Enable autoscaling of the sia deployment
+  enabled: false
+
+  # -- Minimum number of sia deployment pods
+  minReplicas: 1
+
+  # -- Maximum number of sia deployment pods
+  maxReplicas: 10
+
+  # -- Target absolute CPU usage value of sia deployment pods
+  targetCPUQuantity: "750m"
 
 image:
   # -- Image to use in the sia deployment
@@ -82,10 +95,10 @@ podAnnotations: {}
 # @default -- See `values.yaml`
 resources:
   requests:
-    cpu: 2.0
+    cpu: "1"
     memory: "2Gi"
   limits:
-    cpu: 8.0
+    cpu: "2"
     memory: "32Gi"
 
 # -- Tolerations for the sia deployment pod
