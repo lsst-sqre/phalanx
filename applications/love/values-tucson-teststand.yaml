@@ -90,7 +90,6 @@ x-manager-producer:
     HEARTBEAT_QUERY_COMMANDER: false
   envSecrets:
     <<: *base-manager-server-secret-env
-    <<: *topology-spread
   <<: *topology-spread
   resources:
     requests:
