@@ -59,7 +59,7 @@ rapid-analysis:
   butlerSecret:
     key: butler-secret
     containerPath: /secrets
-    dbUser: rapid_analysis
+    dbUser: rubin
   pvcMountpointClaim:
   - name: sdf-scratch
     containerPath: /sdf/scratch
