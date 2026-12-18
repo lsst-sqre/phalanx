@@ -44,7 +44,7 @@ An API service for managing and rendering parameterized Jupyter notebooks.
 | config.renameGithubOwner.enabled | bool | `false` | Whether to deploy the on-demand `rename-github-owner` Job to rewrite the `github_owner` column on pages after a GitHub org/user rename. |
 | config.renameGithubOwner.new | string | `"lsst-so"` | Replacement `github_owner` value (passed as `--new`). |
 | config.renameGithubOwner.old | string | `"lsst-sitcom"` | Current `github_owner` value to rewrite (passed as `--old`). |
-| config.sentryTracesSampleRate | float | `0` |  |
+| config.sentryTracesSampleRate | float | `0` | Fraction of traces to send to Sentry, between 0 and 1 |
 | config.updateSchema | bool | false to disable schema upgrades | Whether to run the database migration job |
 | config.worker.enableLivenessCheck | bool | `true` | Enable liveness checks for the arq queue |
 | fullnameOverride | string | `""` | Override the full name for resources (includes the release name) |
