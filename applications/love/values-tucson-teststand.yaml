@@ -42,7 +42,7 @@ love-commander:
 
 x-manager-db-env:
   &base-manager-db-env
-  LOVE_SITE: base
+  LOVE_SITE: tucson-teststand
   DB_HOST: postgresdb01.tu.lsst.org
   DB_ENGINE: postgresql
   DB_NAME: love
