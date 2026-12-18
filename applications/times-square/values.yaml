@@ -155,7 +155,7 @@ config:
   # (GitHub API and Noteburst) in seconds
   httpClientTimeout: "30"
 
-  # Sentry tracing sample rate
+  # -- Fraction of traces to send to Sentry, between 0 and 1
   sentryTracesSampleRate: 0.0
 
   htmlKeyMigration:
