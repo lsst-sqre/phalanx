@@ -53,6 +53,11 @@ config:
   # and decide review requests (the admins review too)
   reviewers: ""
 
+  # -- Path of the ssp-vet app on this environment's host (e.g. `/ssp-vet`).
+  # If set, the review page offers reviewers an "Upload to ssp-vet" button;
+  # their browser posts to it with their own login. Blank means no button.
+  sspVetPath: ""
+
   # -- Port of the mail server the worker sends email through (the server,
   # account and addresses are in the Secret; without a server, none is sent)
   smtpPort: 25

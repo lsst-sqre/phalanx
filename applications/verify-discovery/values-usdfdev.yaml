@@ -12,6 +12,8 @@ config:
   admins: "620059"
   smtpPort: 587
   smtpStarttls: true
+  # The review page's "Upload to ssp-vet" button.
+  sspVetPath: "/ssp-vet"
   # The published key list, with the service's signing key as a current entry.
   keyList: |
     {

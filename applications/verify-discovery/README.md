@@ -28,6 +28,7 @@ Checks linkages against Rubin's SARC guidance and signs those that pass
 | config.signerDailyLinkages | int | `50000` | Linkages the signer signs in any 24 hours, for all users together |
 | config.smtpPort | int | `25` | Port of the mail server the worker sends email through (the server, account and addresses are in the Secret; without a server, none is sent) |
 | config.smtpStarttls | bool | `false` | Whether to require STARTTLS (with the server's certificate checked) |
+| config.sspVetPath | string | `""` | Path of the ssp-vet app on this environment's host (e.g. `/ssp-vet`). If set, the review page offers reviewers an "Upload to ssp-vet" button; their browser posts to it with their own login. Blank means no button. |
 | config.useVaultSecret | bool | `false` | Whether to create that Secret from Vault with a VaultSecret. If false, it must be created by hand with the same keys. |
 | config.weeklyLinkages | int | `20000` | Signed linkages per user in any 7 days |
 | devSource.checkerSubPath | string | `""` | Path within that volume of a clone of lsst-ssp/sarc-guidance, to run the checker from it too (its root, holding `src/` and `.git`); empty for the image's checker. Signatures then name its version as git describes it. |

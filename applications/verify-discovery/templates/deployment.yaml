@@ -74,6 +74,9 @@ spec:
             # The reviewers of review requests (the admins review too).
             - name: "SARC_REVIEWERS"
               value: {{ .Values.config.reviewers | quote }}
+            # The ssp-vet upload button on the review page (blank: none).
+            - name: "SARC_SSP_VET_PATH"
+              value: {{ .Values.config.sspVetPath | quote }}
             # Where time-critical requests are emailed (queued here, sent by
             # the worker).
             - name: "SARC_REVIEW_EMAIL"
