@@ -1,6 +1,6 @@
 name: "base-dev"
 fqdn: "base-dev.lsst.codes"
-title: "Rubin Base-Dev environment (CP)"
+title: "Rubin Base-Dev environment (LS)"
 titleLong: "Rubin Base-Dev data facility in La Serena"
 description: >-
   The Base-Dev development environment for the Rubin Science Platform at the
