@@ -5,7 +5,7 @@ argo-cd:
       oidc.config: |
         name: Keycloak
         issuer: https://keycloak.ls.lsst.org/realms/master
-        clientID: argocd-ruka
+        clientID: argocd-base-dev
         clientSecret: $dex.clientSecret
         requestedScopes: ["openid", "profile", "email", "groups"]
       ui.bannercontent: "base-dev"
