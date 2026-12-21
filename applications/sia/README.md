@@ -11,6 +11,10 @@ Simple Image Access (SIA) IVOA Service using Butler
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | affinity | object | `{}` | Affinity rules for the sia deployment pod |
+| autoscaling.enabled | bool | `false` | Enable autoscaling of the sia deployment |
+| autoscaling.maxReplicas | int | `10` | Maximum number of sia deployment pods |
+| autoscaling.minReplicas | int | `1` | Minimum number of sia deployment pods |
+| autoscaling.targetCPUQuantity | string | `"750m"` | Target absolute CPU usage value of sia deployment pods |
 | config.ivoidFormat | string | `"ivo://org.rubinobs/lsst-{dataset}/sia"` | Format string for the IVOID used for self-identification. This must contain a `dataset` variable that will be replaced with the label of the dataset. |
 | config.logLevel | string | `"INFO"` | Logging level |
 | config.logProfile | string | `"production"` | Logging profile (`production` for JSON, `development` for human-friendly) |
@@ -33,6 +37,6 @@ Simple Image Access (SIA) IVOA Service using Butler
 | ingress.annotations | object | `{}` | Additional annotations for the ingress rule |
 | nodeSelector | object | `{}` | Node selection rules for the sia deployment pod |
 | podAnnotations | object | `{}` | Annotations for the sia deployment pod |
-| replicaCount | int | `1` | Number of web deployment pods to start |
+| replicaCount | int | `1` | Number of web deployment pods to start if autoscaling is disabled |
 | resources | object | See `values.yaml` | Resource limits and requests for the sia deployment pod |
 | tolerations | list | Tolerate GKE amd64 and arm64 taints | Tolerations for the sia deployment pod |
