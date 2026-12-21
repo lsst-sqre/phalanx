@@ -266,8 +266,8 @@ epm-generator-ess306:
 hvac:
   enabled: true
   image:
-    revision: 0
-    repository: ts-dockerhub.lsst.org/hvac
+    revision: 5
+    repository: rubincr.lsst.org/hvac
   env:
     RUN_ARG: --state enabled
   resources:

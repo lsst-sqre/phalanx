@@ -283,7 +283,7 @@ epm-generator-ess306-sim:
 hvac-sim:
   enabled: true
   image:
-    repository: ts-dockerhub.lsst.org/hvac
+    repository: rubincr.lsst.org/hvac
   env:
     RUN_ARG: --state enabled --simulate
   resources:
