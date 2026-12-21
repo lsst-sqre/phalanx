@@ -20,4 +20,5 @@ data:
   TS_CHECK_RUN_TIMEOUT: {{ .Values.config.githubCheckRunTimeout | quote }}
   TS_DEFAULT_EXECUTION_TIMEOUT: {{ .Values.config.defaultExecutionTimeout | quote }}
   TS_HTTP_CLIENT_TIMEOUT: {{ .Values.config.httpClientTimeout | quote }}
-  TS_SENTRY_TRACES_SAMPLE_RATE: {{ .Values.config.sentryTracesSampleRate | quote }}
+  SENTRY_ENVIRONMENT: {{ .Values.global.environmentName | quote }}
+  SENTRY_TRACES_SAMPLE_RATE: {{ .Values.config.sentryTracesSampleRate | quote }}
