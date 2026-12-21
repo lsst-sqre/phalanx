@@ -1,11 +1,13 @@
 rapid-analysis:
   image:
     repository: ghcr.io/lsst-so/rubintv_production
-    tag: tickets-DM-50534-w49
+    tag: tickets-DM-55243
     pullPolicy: IfNotPresent
   location: USDF
   env:
-    DAF_BUTLER_REPOSITORIES: "embargo: s3://embargo@rubin-summit-users/butler.yaml"
+    DAF_BUTLER_REPOSITORIES: |
+      embargo: s3://embargo@rubin-summit-users/butler.yaml
+      /repo/main: /sdf/group/rubin/repo/main/butler.yaml
     http_proxy: http://sdfproxy.sdf.slac.stanford.edu:3128
     https_proxy: http://sdfproxy.sdf.slac.stanford.edu:3128
     squid_proxy: http://sdfproxy.sdf.slac.stanford.edu:3128
@@ -40,13 +42,32 @@ rapid-analysis:
   - name: LSSTCam/runTransferAlarm.py
     mounts:
     - sdf-scratch
+  ###
+  ### AOS data product sync from the summit
+  ###
+  - name: LSSTCam/runSummitSyncImporter.py
+    mounts:
+    - sdf-scratch
+    - sdf-data-rubin
+    resources:
+      requests:
+        cpu: 1.0
+        memory: 4G
+      limits:
+        cpu: 2.0
+        memory: 8G
   butlerSecret:
     key: butler-secret
     containerPath: /secrets
-    dbUser: rapid_analysis
+    dbUser: rubin
   pvcMountpointClaim:
   - name: sdf-scratch
     containerPath: /sdf/scratch
+    claimSize: 1Gi
+    accessMode: ReadWriteMany
+  - name: sdf-data-rubin
+    containerPath: /sdf/group/rubin/repo
+    subPath: repo
     claimSize: 1Gi
     accessMode: ReadWriteMany
   resources:

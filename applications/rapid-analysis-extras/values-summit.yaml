@@ -97,6 +97,22 @@ rapid-analysis:
     mounts:
     - lsstcam-data
     - project-shared
+  ###
+  ### AOS data product sync to USDF
+  ###
+  - name: LSSTCam/runSummitSyncExporter.py
+    mounts:
+    - lsstcam-data
+    - project-shared
+    env:
+      LSST_RESOURCES_NUM_WORKERS: 16
+    resources:
+      requests:
+        cpu: 1.0
+        memory: 8G
+      limits:
+        cpu: 2.0
+        memory: 25G
   pullSecretsPath: pull-secret
   butlerSecret:
     containerPath: /home/saluser/.lsst
