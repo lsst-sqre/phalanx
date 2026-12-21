@@ -55,7 +55,6 @@ config:
       subPath: "services/htcondor/shared"
       mountPath: "/sdf/group/rubin/services/htcondor/shared"
   panda:
-    url: "https://usdf-panda-server.slac.stanford.edu:8443/server/panda"
     monitorUrl: "https://usdf-panda-bigmon.slac.stanford.edu:8443/"
     virtualOrganization: "Rubin.robot"
     behindLb: "1"
