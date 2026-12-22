@@ -21,3 +21,22 @@ Selector labels
 app.kubernetes.io/name: "ssp-vet"
 app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
+
+{{/*
+Running from the live checkout: its packages come before the image's.
+*/}}
+{{- define "ssp-vet.liveEnv" -}}
+{{- if .Values.liveSource.subPath }}
+- name: "PYTHONPATH"
+  value: "/opt/ssp-live/core/src:/opt/ssp-live/cli/src:/opt/ssp-live/api/src:/opt/ssp-live/review/src:/opt/ssp-live/orbit/src:/opt/ssp-live/vet/src"
+{{- end }}
+{{- end }}
+
+{{- define "ssp-vet.liveMount" -}}
+{{- if .Values.liveSource.subPath }}
+- name: "data"
+  mountPath: "/opt/ssp-live"
+  subPath: {{ .Values.liveSource.subPath | quote }}
+  readOnly: true
+{{- end }}
+{{- end }}

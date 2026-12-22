@@ -43,7 +43,6 @@ spec:
         - name: {{ .Chart.Name }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
-          {{- if .Values.devSource.enabled }}
           command:
             - "ssp-vet"
             - "--host"
@@ -51,14 +50,11 @@ spec:
             - "--port"
             - "8080"
             - "--no-token"
-            - "--reload"
-          {{- end }}
           env:
-            {{- if .Values.devSource.enabled }}
-            - name: "PYTHONPATH"
-              value: "/opt/ssp-vet/src:/opt/ssp-vet/orbit/src"
-            - name: "PYTHONDONTWRITEBYTECODE"
-              value: "1"
+            {{- include "ssp-vet.liveEnv" . | nindent 12 }}
+            {{- if .Values.riverSecretName }}
+            - name: "SSP_VET_RIVER"
+              value: "/etc/ssp-vet-river/river.chpass"
             {{- end }}
             - name: "SSP_VET_PATH_PREFIX"
               value: {{ .Values.ingress.pathPrefix | quote }}
@@ -82,7 +78,7 @@ spec:
             httpGet:
               path: "/healthz"
               port: "http"
-          {{- if not .Values.devSource.enabled }}
+          {{- if not .Values.liveSource.subPath }}
           livenessProbe:
             httpGet:
               path: "/healthz"
@@ -108,10 +104,10 @@ spec:
               mountPath: "/var/lib/ssp-vet"
             - name: "tmp"
               mountPath: "/tmp"
-            {{- if .Values.devSource.enabled }}
-            - name: "data"
-              mountPath: "/opt/ssp-vet"
-              subPath: {{ required "devSource.subPath must be set when devSource.enabled" .Values.devSource.subPath | quote }}
+            {{- include "ssp-vet.liveMount" . | nindent 12 }}
+            {{- if .Values.riverSecretName }}
+            - name: "river"
+              mountPath: "/etc/ssp-vet-river"
               readOnly: true
             {{- end }}
             {{- with .Values.batches.subPath }}
@@ -131,8 +127,8 @@ spec:
         # The submission API: loopback only (the app calls 127.0.0.1:8790 and
         # the API trusts X-SSP-User because nothing else can reach it).
         - name: "ssp-api"
-          image: "{{ .image.repository }}:{{ required "submitApi.image.tag must be set when submitApi.enabled" .image.tag }}"
-          imagePullPolicy: {{ .image.pullPolicy }}
+          image: "{{ $.Values.image.repository }}:{{ $.Values.image.tag | default $.Chart.AppVersion }}"
+          imagePullPolicy: {{ $.Values.image.pullPolicy }}
           command:
             - "ssp-api"
             - "--host"
@@ -140,6 +136,7 @@ spec:
             - "--port"
             - "8790"
           env:
+            {{- include "ssp-vet.liveEnv" $ | nindent 12 }}
             - name: "SSP_HOME"
               value: "/ssp-home"
             - name: "HOME"
@@ -198,6 +195,7 @@ spec:
               subPath: {{ required "submitApi.homeSubPath must be set when submitApi.enabled" .homeSubPath | quote }}
             - name: "ssp-api-tmp"
               mountPath: "/tmp"
+            {{- include "ssp-vet.liveMount" $ | nindent 12 }}
         {{- end }}
         {{- end }}
       {{- with .Values.nodeSelector }}
@@ -228,6 +226,11 @@ spec:
             claimName: "ssp-vet-state"
         - name: "tmp"
           emptyDir: {}
+        {{- with .Values.riverSecretName }}
+        - name: "river"
+          secret:
+            secretName: {{ . | quote }}
+        {{- end }}
         {{- if .Values.submitApi.enabled }}
         - name: "ssp-api-tmp"
           emptyDir: {}

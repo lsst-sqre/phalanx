@@ -3,8 +3,8 @@
 # Declare variables to be passed into your templates.
 
 image:
-  # -- Image to use in the ssp-vet deployment
-  repository: "ghcr.io/mjuric/ssp-vet"
+  # -- Image both containers run
+  repository: "ghcr.io/mjuric/ssp-submit"
 
   # -- Pull policy for the ssp-vet image
   pullPolicy: "IfNotPresent"
@@ -14,7 +14,7 @@ image:
   tag: null
 
   # -- Names of image pull secrets in the app's namespace, for a private
-  # registry. `ghcr.io/mjuric/ssp-vet` is private, so pulling it requires one.
+  # registry. `ghcr.io/mjuric/ssp-submit` is private, so pulling it requires one.
   pullSecrets: []
 
 ingress:
@@ -64,23 +64,19 @@ persistence:
   # @default -- The cluster default
   storageClassName: null
 
-# Development mode: run the app from a source checkout instead of the code in
-# the image, reloading it whenever a file changes. The image then supplies only
-# Python and the dependencies.
-devSource:
-  # -- Whether to run from the checkout. It is mounted read only from the data
-  # volume, its `src/` and `orbit/src/` are put first on `PYTHONPATH`, and
-  # both are watched by uvicorn's polling reloader. The liveness probe is
-  # dropped in this mode, so a broken save only makes the pod unready until
-  # the next good save reloads it.
-  enabled: false
-
-  # -- Path of the checkout (its root, holding `src/` and `orbit/`) within the
-  # data volume (`data.storageClassName`). Update the checkout in place (git
-  # pull or fast-forward); replacing the directory itself leaves the pod on
-  # the old one until it restarts.
-  # @default -- None, must be set when enabled
+# Run both apps from a source checkout instead of the code in the image, which
+# then supplies only Python and the libraries.
+liveSource:
+  # -- Path of the checkout within the data volume (`data.storageClassName`),
+  # mounted read only in both containers. Update it in place with ssp-submit's
+  # `dev/deploy-live.py`, which also restarts the apps. If unset, the apps run
+  # the image's code.
   subPath: null
+
+# -- Name of the Secret holding River's login for the app, a file
+# `river.chpass` with one line, `host:port:database:user:password`
+# @default -- None: the app has no River data
+riverSecretName: null
 
 # -- Extra environment variables for the app. The image's defaults already
 # match the mounts this chart makes (`SSP_VET_ROOT=/data`,
@@ -111,17 +107,6 @@ podSecurityContext:
 submitApi:
   # -- Whether to run the `ssp-api` container
   enabled: false
-
-  image:
-    # -- Image of the `ssp-api` container
-    repository: "ghcr.io/mjuric/ssp-submit"
-
-    # -- Tag of the `ssp-api` image. Deploy by short SHA, never `latest`.
-    # @default -- None, must be set when enabled
-    tag: null
-
-    # -- Pull policy for the `ssp-api` image (it shares `image.pullSecrets`)
-    pullPolicy: "IfNotPresent"
 
   # -- Path of the API's state directory (`SSP_HOME`) within the data volume,
   # mounted read-write at `/ssp-home` in the `ssp-api` container only

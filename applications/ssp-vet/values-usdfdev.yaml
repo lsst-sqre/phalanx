@@ -1,5 +1,5 @@
 image:
-  tag: "a857549"
+  tag: "6d90e49"
   pullSecrets: ["ssp-vet-pull"]
 
 data:
@@ -20,10 +20,11 @@ podSecurityContext:
   # rubin_users, which can read the input data.
   runAsGroup: 4085
 
-# Run from mjuric/ssp-vet's working checkout, reloading on change.
-devSource:
-  enabled: true
-  subPath: "user/mjuric/projects/github.com/mjuric/ssp-vet"
+# mjuric/ssp-submit's live checkout, moved by its dev/deploy-live.py.
+liveSource:
+  subPath: "user/mjuric/projects/github.com/mjuric/ssp-live"
+
+riverSecretName: "ssp-vet-river"
 
 # The MPC pre-check is a synchronous request that can run for minutes.
 ingress:
@@ -42,8 +43,6 @@ env:
 # The submission API, as mjuric (it shares ssp-home with his `ssp` command line).
 submitApi:
   enabled: true
-  image:
-    tag: "796792e"
   homeSubPath: "user/mjuric/projects/github.com/mjuric/ssp-home"
   securityContext:
     runAsUser: 18728
