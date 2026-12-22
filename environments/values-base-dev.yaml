@@ -6,7 +6,6 @@ description: >-
   The Base-Dev development environment for the Rubin Science Platform at the
   Vera C. Rubin Observatory site in La Serena.
   It is used as a development environment.
-targetRevision: "u/ajt-it-7380"  # Remove before merge.
 appOfAppsName: "science-platform"
 onepassword:
   connectUrl: "https://roundtable-dev.lsst.cloud/1password"
