@@ -36,5 +36,6 @@ Argo CD project: ``rubin``
    skyviewer/index
    so-evening-tailgate/index
    svab-slack-bot/index
+   verify-discovery/index
    weatherbroadcaster/index
    weathernbeats/index

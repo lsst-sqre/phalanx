@@ -1,0 +1,34 @@
+# The worker's service account: it may only manage Jobs in this namespace (a
+# check each). Its token is mounted in the worker container alone.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: "verify-discovery-worker"
+  labels:
+    {{- include "verify-discovery.labels" . | nindent 4 }}
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: "verify-discovery-worker"
+  labels:
+    {{- include "verify-discovery.labels" . | nindent 4 }}
+rules:
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    verbs: ["get", "list", "watch", "create", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: "verify-discovery-worker"
+  labels:
+    {{- include "verify-discovery.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: "rbac.authorization.k8s.io"
+  kind: "Role"
+  name: "verify-discovery-worker"
+subjects:
+  - kind: "ServiceAccount"
+    name: "verify-discovery-worker"

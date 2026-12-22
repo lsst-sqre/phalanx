@@ -1,0 +1,26 @@
+image:
+  pullSecrets: ["verify-discovery-pull"]
+
+config:
+  # Of the GitHub OAuth app whose callback is
+  # https://<this environment's host>/verify-discovery/auth/callback.
+  githubClientId: "Ov23libqj4qf7KmjNfpG"
+  # The admin page's users: mjuric.
+  admins: "620059"
+  # The published key list, with the service's signing key as a current entry.
+  keyList: |
+    {
+      "keys": [
+        {
+          "name": "rubin-sarc-service-2026b",
+          "role": "rubin-sarc-service",
+          "alg": "ed25519",
+          "public": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAcj3RAxg5Ey4QwiWs9U3BdfHFWt0oa/CPrKslXqgFg9Q=\n-----END PUBLIC KEY-----\n",
+          "expires": "2028-12-09"
+        }
+      ]
+    }
+
+persistence:
+  storageClassName: "wekafs--sdf-k8s01"
+  sharedStorageClassName: "wekafs--sdf-k8s01"
