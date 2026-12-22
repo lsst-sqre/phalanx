@@ -9,4 +9,4 @@ config:
   obscoreConfig: "https://raw.githubusercontent.com/lsst-dm/dax_obscore/refs/heads/main/configs/prompt.yaml"
   obscoreDatasetType: "preliminary_visit_image"
   logLevel: "DEBUG"
-  logProfile: "development"
+  logProfile: "production"
