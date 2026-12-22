@@ -44,6 +44,9 @@ env:
 submitApi:
   enabled: true
   homeSubPath: "user/mjuric/projects/github.com/mjuric/ssp-home"
+  database:
+    size: "50Gi"
+    storageClassName: "wekafs--sdf-k8s01"
   securityContext:
     runAsUser: 18728
     # rubin_users

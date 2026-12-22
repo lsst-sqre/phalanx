@@ -117,6 +117,17 @@ submitApi:
   # `PGPASSWORD`, each optional (the API warns at startup if one is missing)
   secretName: "ssp-vet-submit"
 
+  database:
+    # -- Size of the volume for the API's database, mounted at
+    # `/var/lib/ssp-api` in the `ssp-api` container only. No volume if unset.
+    size: null
+
+    # -- Storage class of the database volume. It must be local to the
+    # cluster or a cluster filesystem, not NFS: SQLite needs fast, reliable
+    # locks.
+    # @default -- The cluster default
+    storageClassName: null
+
   # -- Security context of the `ssp-api` container alone. It runs as the
   # owner of `homeSubPath`, so files it makes there have the same owner as
   # the ones the `ssp` command line makes.

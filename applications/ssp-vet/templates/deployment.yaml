@@ -195,6 +195,10 @@ spec:
               subPath: {{ required "submitApi.homeSubPath must be set when submitApi.enabled" .homeSubPath | quote }}
             - name: "ssp-api-tmp"
               mountPath: "/tmp"
+            {{- if .database.size }}
+            - name: "ssp-api-db"
+              mountPath: "/var/lib/ssp-api"
+            {{- end }}
             {{- include "ssp-vet.liveMount" $ | nindent 12 }}
         {{- end }}
         {{- end }}
@@ -234,4 +238,9 @@ spec:
         {{- if .Values.submitApi.enabled }}
         - name: "ssp-api-tmp"
           emptyDir: {}
+        {{- if .Values.submitApi.database.size }}
+        - name: "ssp-api-db"
+          persistentVolumeClaim:
+            claimName: "ssp-api-db"
+        {{- end }}
         {{- end }}

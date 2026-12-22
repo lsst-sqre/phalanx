@@ -33,6 +33,8 @@ Web tool for vetting Solar System THOR linkages by eye
 | podSecurityContext | object | `{"runAsGroup":1000,"runAsNonRoot":true,"runAsUser":1000}` | Security context for the pod. `runAsGroup` must be able to read the input data. `fsGroup` is not allowed: the data volume is a hostPath of existing files that must never be chowned. |
 | resources | object | See `values.yaml` | Resource limits and requests for the ssp-vet deployment pod |
 | riverSecretName | string | None: the app has no River data | Name of the Secret holding River's login for the app, a file `river.chpass` with one line, `host:port:database:user:password` |
+| submitApi.database.size | string | `nil` | Size of the volume for the API's database, mounted at `/var/lib/ssp-api` in the `ssp-api` container only. No volume if unset. |
+| submitApi.database.storageClassName | string | The cluster default | Storage class of the database volume. It must be local to the cluster or a cluster filesystem, not NFS: SQLite needs fast, reliable locks. |
 | submitApi.enabled | bool | `false` | Whether to run the `ssp-api` container |
 | submitApi.homeSubPath | string | None, must be set when enabled | Path of the API's state directory (`SSP_HOME`) within the data volume, mounted read-write at `/ssp-home` in the `ssp-api` container only |
 | submitApi.polarsMaxThreads | int | `8` | Polars threads (`POLARS_MAX_THREADS`): the container sees every core of the node |

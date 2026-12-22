@@ -1,0 +1,23 @@
+{{- if and .Values.submitApi.enabled .Values.submitApi.database.size }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: "ssp-api-db"
+  labels:
+    {{- include "ssp-vet.labels" . | nindent 4 }}
+  annotations:
+    # This volume holds the record of what was sent to the MPC. Deleting the
+    # claim destroys it, so neither Argo CD's pruning nor a Helm uninstall is
+    # allowed to take it.
+    argocd.argoproj.io/sync-options: Prune=false
+    helm.sh/resource-policy: keep
+spec:
+  accessModes:
+    - "ReadWriteOnce"
+  resources:
+    requests:
+      storage: {{ .Values.submitApi.database.size | quote }}
+  {{- with .Values.submitApi.database.storageClassName }}
+  storageClassName: {{ . | quote }}
+  {{- end }}
+{{- end }}
