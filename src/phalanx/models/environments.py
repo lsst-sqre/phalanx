@@ -435,19 +435,32 @@ class Environment(EnvironmentBaseConfig):
         """Return all enabled applications in sorted order."""
         return sorted(self.applications.values(), key=lambda a: a.name)
 
-    def all_secrets(self, exclude: set[str] | None = None) -> list[Secret]:
+    def all_secrets(
+        self,
+        *,
+        exclude: set[str] | None = None,
+        include: set[str] | None = None,
+    ) -> list[Secret]:
         """Return all secrets regardless of application.
 
         Parameters
         ----------
         exclude
-            Applications whose secrets should be excluded.
+            Applications whose secrets should be excluded. If an application is
+            in this set, it will not be included even if it is in include.
+        include
+            Applications whos secrets should be included. If an application is
+            in the exclude set, it will not be included even if it is in this set.
         """
         if not exclude:
             exclude = set()
+        if not include:
+            include = set()
         secrets: list[Secret] = []
         for application in self.all_applications():
             if application.name in exclude:
+                continue
+            if include and application.name not in include:
                 continue
             secrets.extend(application.secrets.values())
         return secrets
