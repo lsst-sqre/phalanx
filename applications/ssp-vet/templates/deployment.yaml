@@ -199,6 +199,15 @@ spec:
             - name: "ssp-api-db"
               mountPath: "/var/lib/ssp-api"
             {{- end }}
+            {{- with .backupsSubPath }}
+            - name: "data-rw"
+              mountPath: "/backups"
+              subPath: {{ . | quote }}
+            # The app's own database, which the API backs up with its own.
+            - name: "state"
+              mountPath: "/var/lib/ssp-vet"
+              readOnly: true
+            {{- end }}
             {{- include "ssp-vet.liveMount" $ | nindent 12 }}
         {{- end }}
         {{- end }}

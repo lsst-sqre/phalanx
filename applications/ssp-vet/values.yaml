@@ -117,6 +117,12 @@ submitApi:
   # `PGPASSWORD`, each optional (the API warns at startup if one is missing)
   secretName: "ssp-vet-submit"
 
+  # -- Path within the data volume where the API saves hourly backups of its
+  # database and the app's, mounted at `/backups`. It must exist and be
+  # writable by the API's user.
+  # @default -- None: no backups
+  backupsSubPath: null
+
   database:
     # -- Size of the volume for the API's database, mounted at
     # `/var/lib/ssp-api` in the `ssp-api` container only. No volume if unset.

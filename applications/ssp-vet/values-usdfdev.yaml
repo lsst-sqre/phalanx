@@ -44,6 +44,7 @@ env:
 submitApi:
   enabled: true
   homeSubPath: "user/mjuric/projects/github.com/mjuric/ssp-home"
+  backupsSubPath: "repo/dp2_prep/u/mjuric/ssp-submit-backups"
   database:
     size: "50Gi"
     storageClassName: "wekafs--sdf-k8s01"
