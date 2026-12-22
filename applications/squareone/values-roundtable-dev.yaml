@@ -1,3 +1,11 @@
+# Temporary: test the all-users service token listing on
+# /admin/service-tokens from the squareone tickets/DM-57284 branch
+# (lsst-sqre/squareone#833). It needs the Gafaelfawr token listing route
+# deployed from the tickets/DM-57253 branch (lsst-sqre/phalanx#7452).
+image:
+  tag: "tickets-DM-57284"
+  pullPolicy: "Always"
+
 config:
   enableSentry: true
   sentryTracesSampleRate: 1.0
