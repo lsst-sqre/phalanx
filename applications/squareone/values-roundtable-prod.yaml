@@ -1,3 +1,12 @@
+# Temporary: test the GitHub project admin pages under
+# /admin/github-projects from the squareone tickets/DM-57329 branch
+# (lsst-sqre/squareone#880). They call Gafaelfawr's
+# /auth/api/v1/github/* routes, which the released Gafaelfawr serves here
+# with githubTokenExchange enabled.
+image:
+  tag: "tickets-DM-57329"
+  pullPolicy: "Always"
+
 config:
   enableSentry: true
   sentryTracesSampleRate: 1.0
