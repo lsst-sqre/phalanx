@@ -3,7 +3,7 @@ Renaming an RSP instance
 ########################
 
 At times it may be necessary to rename an instance.
-Perhaps the instance was installed with a name that no longer fits a site's naming conventions, or maybe the name needed to become more descriptive.
+Perhaps the instance was installed with a name that no longer fits a site's naming conventions, or maybe the name should become more descriptive.
 
 Preparation
 ===========
@@ -22,15 +22,15 @@ For example, if you're using Keycloak, you need to provision a new client ID and
 Branch Maintenance
 ------------------
 
-We assume you are working from a git branch.
+Presumably you have a git branch tracking the rename process.
 
-Use ``git mv`` to rename all the values files from the old name to the new name, and then edit the values file contents to reflect the new name.
+Use ``git mv`` to rename all the values files from the old name to the new name.
 You must also move the directory in ``docs/environments/``.
 
-At this point, go through the values files (and the documentation for the environment) and update any content that needs refreshing.
-This will be mostly, but not entirely, changing the former URL to the new URL.
+Next, go through the values files (and the documentation for the environment) and update any content that needs refreshing.
+This will be mostly, but not entirely, changing the old name to the new name, and the former URL to the new URL.
 
-Next, in Argo CD, for the ``science-platform`` app, first go to parameters, and remove ``values-<oldname>.yaml``.
+After that, in Argo CD, for the ``science-platform`` app, first go to parameters, and remove ``values-<oldname>.yaml``.
 Go to the summary and change the branch from ``main`` to the new branch; then add ``values-<newname>`` on the parameters page again.
 
 Make sure that ``targetRevision`` is pointing to your branch rather than to ``main``; you will change this back when ready to merge.
@@ -53,17 +53,19 @@ Mixed Workload
 
 If you need to preserve some of the applications in the cluster then your job becomes trickier, because you cannot do a complete cluster teardown.
 
-The tricky part comes in with swapping in the new OIDC clients for both Argo CD and Gafaelfawr.
+The tricky part comes in with swapping in the new OIDC clients for both
+Argo CD and Gafaelfawr, because you will (necessarily) break Argo CD
+while changing clients, and thus you must use ``kubectl`` to recover it.
 
 After updating the relevant value files, run ``phalanx application template argocd <newname>``.
-You will then extract the ``configmap/argocd-cm`` from it, and manually apply that yaml with ``'kubectl``.
+You will then extract the ``configmap/argocd-cm`` from it, and manually apply that yaml with ``kubectl``.
 Having done that, ``kubectl rollout restart deployment argocd-dex-server -n argocd``; if all went well, Argo CD should once again be accessible but with the new RSP URL.
 
 Then do the same thing for Gafaelfawr: template the application, extract the configmap, apply it to the live configuration, and restart the deployment.
 
-Once those things have been done, your new RSP environment should be live.
+Once those things have been done, your new RSP environment should be live and Argo CD should be working again.
 
-Sync the other applications to pick up the new instance name and whatever changed content you require.
+Sync the other applications (in Argo CD) to pick up the new instance name and whatever changed content you require.
 
 Cleanup
 =======
@@ -73,5 +75,3 @@ At this point there's very little left to do.
 Change the ``targetRevision`` back to ``main``, and open a PR from the branch against ``main``.
 After review, merge the PR; then go back through and resynchronize everything.
 That resync should not have any functional changes (the branch name will change back to ``main`` but you already should have been running with all the new content).
-
-
