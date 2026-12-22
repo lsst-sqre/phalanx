@@ -18,12 +18,6 @@ rubintv:
       value: &s3E "https://sdfembs3.sdf.slac.stanford.edu"
     - name: RAPID_ANALYSIS_LOCATION
       value: "USDF"
-    - name: DDV_DEPLOY_BRANCH
-      value: "main"
-    - name: DDV_BASE_HREF
-      value: "/rubintv/ddv/"
-    - name: DDV_CLIENT_WS_ADDRESS
-      value: "rubintv/ws/ddv"
     - name: RUBINTV_INSTANCE_ENV
       value: "dev"
     - name: RUBINTV_LOG_LEVEL
@@ -36,6 +30,16 @@ rubintv:
       value: /etc/secrets/zephyr-token
     - name: RUBINTV_JIRA_TOKEN_FILE
       value: /etc/secrets/jira-token
+
+    ddvBuild:
+      enabled: true
+      env:
+      - name: DDV_DEPLOY_BRANCH
+        value: "main"
+      - name: DDV_BASE_HREF
+        value: "/rubintv/ddv/"
+      - name: DDV_CLIENT_WS_ADDRESS
+        value: "rubintv/ws/ddv"
 
     pvcMountpoint:
     - name: rubintv-scratch
