@@ -57,4 +57,4 @@ submitApi:
 # inputs (OOMKilled 2026-12-21). ssp-api's resources are separate (submitApi).
 resources:
   limits:
-    memory: "16Gi"
+    memory: "32Gi"
