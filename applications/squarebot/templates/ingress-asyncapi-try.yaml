@@ -1,0 +1,40 @@
+# The "Try it out" endpoint behind the AsyncAPI docs page requires the
+# exec:admin scope. POST /squarebot/asyncapi/try hands the request body to
+# Squarebot's Kafka broker, either publishing it to a real topic or
+# delivering it to the app's subscribers in-process, so it must not be
+# reachable through the anonymous squarebot ingress. This path wins the
+# longest-prefix match over that catch-all. The AsyncAPI docs page itself
+# (/squarebot/asyncapi) stays anonymous. There is no login redirect because
+# the docs page calls this endpoint with fetch(), so an unauthenticated
+# caller gets a 401 rather than a redirect it cannot follow.
+apiVersion: gafaelfawr.lsst.io/v1alpha1
+kind: GafaelfawrIngress
+metadata:
+  name: {{ template "squarebot.fullname" . }}-asyncapi-try
+  labels:
+    {{- include "squarebot.labels" . | nindent 4 }}
+config:
+  loginRedirect: false
+  scopes:
+    all:
+      - "exec:admin"
+  service: "squarebot"
+template:
+  metadata:
+    name: {{ template "squarebot.fullname" . }}-asyncapi-try
+    {{- with .Values.ingress.annotations }}
+    annotations:
+      {{- toYaml . | nindent 6 }}
+    {{- end }}
+  spec:
+    rules:
+      - host: {{ required "global.host must be set" .Values.global.host | quote }}
+        http:
+          paths:
+            - path: "{{ .Values.ingress.path }}/asyncapi/try"
+              pathType: "Prefix"
+              backend:
+                service:
+                  name: {{ template "squarebot.fullname" . }}
+                  port:
+                    number: {{ .Values.service.port }}
