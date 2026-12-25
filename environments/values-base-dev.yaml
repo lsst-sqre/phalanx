@@ -1,0 +1,23 @@
+name: "base-dev"
+fqdn: "base-dev.lsst.codes"
+title: "Rubin Base-Dev environment (LS)"
+titleLong: "Rubin Base-Dev data facility in La Serena"
+description: >-
+  The Base-Dev development environment for the Rubin Science Platform at the
+  Vera C. Rubin Observatory site in La Serena.
+  It is used as a development environment.
+appOfAppsName: "science-platform"
+onepassword:
+  connectUrl: "https://roundtable-dev.lsst.cloud/1password"
+  vaultTitle: "RSP ruka.lsst.codes"  # fix this up later
+vaultPathPrefix: "secret/phalanx/ruka" # and maybe this
+
+applications:
+  mobu: true
+  nublado: true
+  portal: true
+  squareone: true
+
+namespaceLabels:
+  gafaelfawr:
+    k8up-enabled: "true"

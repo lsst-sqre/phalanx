@@ -1,14 +1,14 @@
 argo-cd:
   configs:
     cm:
-      url: "https://ruka.lsst.codes/argo-cd"
+      url: "https://base-dev.lsst.codes/argo-cd"
       oidc.config: |
         name: Keycloak
         issuer: https://keycloak.ls.lsst.org/realms/master
-        clientID: argocd-ruka
+        clientID: argocd-base-dev
         clientSecret: $dex.clientSecret
         requestedScopes: ["openid", "profile", "email", "groups"]
-      ui.bannercontent: "ruka-dev"
+      ui.bannercontent: "base-dev"
     rbac:
       policy.csv: |
         g, k8s-manke-admins, role:admin
@@ -17,4 +17,4 @@ argo-cd:
 
   server:
     ingress:
-      hostname: "ruka.lsst.codes"
+      hostname: "base-dev.lsst.codes"
