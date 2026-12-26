@@ -11,7 +11,7 @@ config:
     enabled: true
 
   cilogon:
-    clientId: "cilogon:/client_id/46f9ae932fd30e9fb1b246972a3c0720"
+    clientId: "cilogon:oa4mp,2012:/client_id/14d4ff3e90b91ea1cc626e6821fc979d"
     enrollmentUrl: "https://id-dev.lsst.cloud/registry/co_petitions/start/coef:6"
     test: true
 
