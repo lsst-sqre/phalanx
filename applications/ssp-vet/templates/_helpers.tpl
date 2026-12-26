@@ -28,7 +28,7 @@ Running from the live checkout: its packages come before the image's.
 {{- define "ssp-vet.liveEnv" -}}
 {{- if .Values.liveSource.subPath }}
 - name: "PYTHONPATH"
-  value: "/opt/ssp-live/core/src:/opt/ssp-live/cli/src:/opt/ssp-live/api/src:/opt/ssp-live/review/src:/opt/ssp-live/orbit/src:/opt/ssp-live/vet/src"
+  value: "/opt/ssp-live/core/src:/opt/ssp-live/cli/src:/opt/ssp-live/api/src:/opt/ssp-live/review/src:/opt/ssp-live/orbit/src:/opt/ssp-live/vet/src:/opt/ssp-live/cutouts/src"
 {{- end }}
 {{- end }}
 

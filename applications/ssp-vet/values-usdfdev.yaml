@@ -39,6 +39,8 @@ env:
   SSP_VET_INBOX: "/batches-inbox"
   # The ssp-api container next to the app (submitApi): Prepare for the MPC.
   SSP_VET_SUBMIT_API: "http://127.0.0.1:8790"
+  # The cutout service's key: a second entry in the riverSecretName Secret.
+  SSP_VET_CUTOUTS_KEY: "/etc/ssp-vet-river/cutouts.key"
 
 # The submission API, as mjuric (it shares ssp-home with his `ssp` command line).
 submitApi:
