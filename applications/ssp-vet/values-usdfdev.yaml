@@ -1,5 +1,5 @@
 image:
-  tag: "6d90e49"
+  tag: "7357b3b"
   pullSecrets: ["ssp-vet-pull"]
 
 data:
