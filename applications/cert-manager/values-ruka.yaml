@@ -1,4 +1,4 @@
 config:
   route53:
-    awsAccessKeyId: "AKIAQSJOS2SFLUEVXZDB"
+    awsAccessKeyId: "AKIAQSJOS2SFG7RISGVJ"
     hostedZone: "Z06873202D7WVTZUFOQ42"
