@@ -41,6 +41,8 @@ env:
   SSP_VET_SUBMIT_API: "http://127.0.0.1:8790"
   # The cutout service's key: a second entry in the riverSecretName Secret.
   SSP_VET_CUTOUTS_KEY: "/etc/ssp-vet-river/cutouts.key"
+  # An upload may choose the linkage test in place of the current rules (ssp-submit RULES.md).
+  SSP_VET_LINKAGE_TEST: "1"
 
 # The submission API, as mjuric (it shares ssp-home with his `ssp` command line).
 submitApi:
