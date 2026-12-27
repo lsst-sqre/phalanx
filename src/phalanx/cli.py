@@ -49,6 +49,7 @@ __all__ = [
     "recover_scale_up",
     "secrets",
     "secrets_audit",
+    "secrets_description",
     "secrets_list",
     "secrets_onepassword_secrets",
     "secrets_schema",
@@ -694,6 +695,27 @@ def secrets_audit(
     if report:
         sys.stdout.write(report)
         sys.exit(1)
+
+
+@secrets.command("description")
+@click.argument("environments", nargs=-1)
+@click.option(
+    "-c",
+    "--config",
+    type=click.Path(path_type=Path),
+    default=None,
+    help="Path to root of Phalanx configuration.",
+)
+@_report_usage_errors
+def secrets_description(
+    environments: tuple[str, ...], *, config: Path | None
+) -> None:
+    """Collect descriptions of all in-use secrets."""
+    if not config:
+        config = _find_config()
+    factory = Factory(config)
+    secrets_service = factory.create_secrets_service()
+    sys.stdout.write(secrets_service.describe_secrets(environments or None))
 
 
 @secrets.command("list")

@@ -4,7 +4,9 @@ import binascii
 import os
 from base64 import b64decode
 from collections import defaultdict
+from collections.abc import Iterable
 from dataclasses import dataclass, field
+from typing import Any
 
 import yaml
 from pydantic import SecretStr
@@ -163,6 +165,37 @@ class SecretsService:
         # Generate the textual report.
         return report.to_text()
 
+    def describe_secrets(self, environments: Iterable[str] | None) -> str:
+        """Generate a YAML description of every secret for every environment.
+
+        Parameters
+        ----------
+        environments
+            Environments to include in the dump, or `None` for all
+            environments.
+
+        Returns
+        -------
+        str
+            YAML describing all secrets.
+        """
+        all_secrets: defaultdict[str, dict[str, list[dict[str, Any]]]]
+        all_secrets = defaultdict(lambda: defaultdict(list))
+        if environments is None:
+            environments = self._config.list_environments()
+        for environment_name in sorted(environments):
+            environment = self._config.load_environment(environment_name)
+            secrets = environment.all_secrets()
+            for secret in secrets:
+                application = secret.application
+                data = secret.model_dump(
+                    exclude={"application", "value"},
+                    exclude_defaults=True,
+                    mode="json",
+                )
+                all_secrets[environment_name][application].append(data)
+        return yaml.dump(all_secrets)
+
     def generate_static_template(self, env_name: str) -> str:
         """Generate a template for providing static secrets.
 
@@ -178,7 +211,7 @@ class SecretsService:
 
         Returns
         -------
-        dict
+        str
             YAML template the user can fill out, as a string.
         """
         environment = self._config.load_environment(env_name)
