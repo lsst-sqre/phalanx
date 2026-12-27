@@ -10,6 +10,11 @@ cadc-tap:
     username: "TAP_SCHEMA"
     useVaultPassword: false
 
+  config:
+    gcsBucket: "rubin-tap-results-demo-us"
+    gcsSignedResults: true
+    googleCredentialsEnabled: false
+
   cloudsql:
     enabled: true
     instanceConnectionName: "science-platform-demo-9e05:us-central1:science-platform-dev-e9e11de2"
