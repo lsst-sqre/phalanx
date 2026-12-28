@@ -2,8 +2,10 @@
 
 from contextlib import suppress
 from datetime import timedelta
+from typing import Any
 
 import hvac
+from hvac.adapters import JSONAdapter
 from hvac.exceptions import Forbidden, InvalidPath
 from pydantic import SecretStr
 
@@ -20,6 +22,14 @@ from ..models.vault import (
 )
 
 __all__ = ["VaultClient", "VaultStorage"]
+
+
+class ListAsGetAdapter(JSONAdapter):
+    """Make GET instead of LIST calls since some proxies don't handle LIST."""
+
+    def list(self, url: str, **kwargs: Any) -> Any:
+        params = {**(kwargs.pop("params", None) or {}), "list": "true"}
+        return self.get(url, params=params, **kwargs)
 
 
 class VaultClient:
@@ -60,7 +70,7 @@ class VaultClient:
     ) -> None:
         self.url = url
         _, self.path = path.split("/", 1)
-        self._vault = hvac.Client(url)
+        self._vault = hvac.Client(url, adapter=ListAsGetAdapter)
         self._vault.secrets.kv.default_kv_version = 2
         match credentials:
             case VaultAppRoleCredentials():

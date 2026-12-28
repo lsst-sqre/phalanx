@@ -179,5 +179,3 @@ jobs:
 
       - name: Build documentation
         run: uv run --only-group=nox nox -s docs
-        env:
-          OOK_TOKEN: ${{ secrets.OOK_TOKEN }}
