@@ -1,5 +1,8 @@
 cadc-tap:
   config:
+    gcsBucket: "rubin-tap-results-stable-us"
+    gcsSignedResults: true
+    googleCredentialsEnabled: false
     pg:
       username: "ssotap_idfprod"
 
