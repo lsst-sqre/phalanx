@@ -22,14 +22,11 @@ from ..yaml import YAMLFoldedString
 
 __all__ = [
     "ConditionalMixin",
-    "ConditionalOIDCClientsGenerateRules",
     "ConditionalSecretConfig",
     "ConditionalSecretCopyRules",
     "ConditionalSecretGenerateRules",
     "ConditionalSimpleSecretGenerateRules",
     "ConditionalSourceSecretGenerateRules",
-    "OIDCClientSecret",
-    "OIDCClientsGenerateRules",
     "PullSecret",
     "RegistryPullSecret",
     "ResolvedSecrets",
@@ -44,35 +41,6 @@ __all__ = [
     "StaticSecret",
     "StaticSecrets",
 ]
-
-
-class OIDCClientSecret(BaseModel):
-    """Configuration for a single OpenID Connect client of our server.
-
-    This must match the corresponding Gafaelfawr model, since its
-    serialization to JSON will be parsed as part of the Gafaelfawr
-    configuration.
-    """
-
-    model_config = ConfigDict(extra="forbid", populate_by_name=True)
-
-    id: str = Field(
-        ..., title="Client ID", description="Unique identifier of the client"
-    )
-
-    secret: str = Field(
-        ...,
-        title="Client secret",
-        description="Secret used to authenticate this client",
-    )
-
-    return_uri: str = Field(
-        ...,
-        title="Return URL",
-        description=(
-            "Acceptable return URL when authenticating users for this client"
-        ),
-    )
 
 
 class ConditionalMixin(BaseModel):
@@ -120,7 +88,6 @@ class SecretGenerateType(StrEnum):
     rsa_private_key = "rsa-private-key"
     bcrypt_password_hash = "bcrypt-password-hash"
     mtime = "mtime"
-    oidc_clients = "oidc-clients"
 
 
 class SimpleSecretGenerateRules(BaseModel):
@@ -224,54 +191,11 @@ class ConditionalSourceSecretGenerateRules(
     """Conditional rules for generating a secret from another secret."""
 
 
-class OIDCClientsGenerateRules(BaseModel):
-    """Rules for generating a secret from the OIDC clients."""
-
-    model_config = ConfigDict(extra="forbid", populate_by_name=True)
-
-    type: Literal[SecretGenerateType.oidc_clients] = Field(
-        ..., title="Secret type", description="Type of secret"
-    )
-
-    @property
-    def always_generate(self) -> bool:
-        """Whether to always generate this secret."""
-        return True
-
-    def generate(self, source: dict[str, OIDCClientSecret]) -> SecretStr:
-        """Generate a new secret using these rules.
-
-        Parameters
-        ----------
-        source
-            OpenID Connect client information.
-
-        Returns
-        -------
-        pydantic.SecretStr
-            New secret.
-        """
-        clients = [
-            v.model_dump(mode="json") for _, v in sorted(source.items())
-        ]
-        return SecretStr(json.dumps(clients))
-
-
-class ConditionalOIDCClientsGenerateRules(
-    OIDCClientsGenerateRules, ConditionalMixin
-):
-    """Conditional rules for generating an OpenID Connect client secret."""
-
-
 type SecretGenerateRules = (
-    SimpleSecretGenerateRules
-    | SourceSecretGenerateRules
-    | OIDCClientsGenerateRules
+    SimpleSecretGenerateRules | SourceSecretGenerateRules
 )
 type ConditionalSecretGenerateRules = (
-    ConditionalSimpleSecretGenerateRules
-    | ConditionalSourceSecretGenerateRules
-    | ConditionalOIDCClientsGenerateRules
+    ConditionalSimpleSecretGenerateRules | ConditionalSourceSecretGenerateRules
 )
 
 
@@ -497,13 +421,6 @@ class StaticSecrets(BaseModel):
         ),
     )
 
-    oidc_clients: dict[str, OIDCClientSecret] = Field(
-        {},
-        title="OpenID Connect clients",
-        description="Secrets for environment OpenID Connect clients",
-        alias="oidc-clients",
-    )
-
     pull_secret: PullSecret | None = Field(
         None,
         title="Pull secret",
@@ -567,7 +484,6 @@ class StaticSecrets(BaseModel):
             Dictionary suitable for dumping as YAML to make a template.
         """
         result = self.model_dump(by_alias=True, exclude_unset=True)
-        result["oidc-clients"] = {}
         if self.pull_secret:
             result["pull-secret"] = self.pull_secret.model_dump()
         result["vault-write-token"] = None

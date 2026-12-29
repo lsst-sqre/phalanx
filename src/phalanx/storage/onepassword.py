@@ -12,12 +12,7 @@ from ..exceptions import (
     NoOnepasswordCredentialsError,
 )
 from ..models.environments import EnvironmentBaseConfig
-from ..models.secrets import (
-    OIDCClientSecret,
-    PullSecret,
-    StaticSecret,
-    StaticSecrets,
-)
+from ..models.secrets import PullSecret, StaticSecret, StaticSecrets
 
 __all__ = ["OnepasswordClient", "OnepasswordStorage"]
 
@@ -103,27 +98,9 @@ class OnepasswordClient:
         # Return the static secrets.
         return StaticSecrets(
             applications=applications,
-            oidc_clients=self._get_oidc_clients(),
             pull_secret=self._get_pull_secret(),
             vault_write_token=self._get_vault_write_token(),
         )
-
-    def _get_oidc_clients(self) -> dict[str, OIDCClientSecret]:
-        """Get the OpenID Connect clients for an environment from 1Password.
-
-        Returns
-        -------
-        dict of OIDCClientSecret
-            Dicttionary mapping human-readable client names to configuration
-            information and secrets for that client.
-        """
-        fields = {"id", "secret", "return_uri"}
-        clients = self._parse_structured_item("oidc-clients", fields)
-        if clients is None:
-            return {}
-        return {
-            k: OIDCClientSecret.model_validate(v) for k, v in clients.items()
-        }
 
     def _get_pull_secret(self) -> PullSecret | None:
         """Get the pull secret for an environment from 1Password.
@@ -165,10 +142,9 @@ class OnepasswordClient:
     ) -> dict[str, dict[str, str]] | None:
         """Parse a structured 1Password item.
 
-        Several 1Password items (oidc-clients, pull-secret) use the same
-        structured format of labeled sections with fields chosen from a
-        defined set of possible field names. This method parses a generic
-        instance of such.
+        The pull secret uses a structured format of labeled sections with
+        fields chosen from a defined set of possible field names. This method
+        parses a generic instance of such.
 
         Parameters
         ----------

@@ -22,8 +22,6 @@ from ..exceptions import (
 )
 from ..models.environments import Environment, EnvironmentBaseConfig
 from ..models.secrets import (
-    OIDCClientSecret,
-    OIDCClientsGenerateRules,
     PullSecret,
     ResolvedSecrets,
     Secret,
@@ -616,7 +614,6 @@ class SecretsService:
                     resolved=resolved,
                     current_value=vault_values.get(config.key),
                     static_value=static_value,
-                    oidc_clients=static_secrets.oidc_clients,
                     regenerate=regenerate,
                 )
                 if secret:
@@ -637,7 +634,6 @@ class SecretsService:
         resolved: dict[str, dict[str, SecretStr]],
         current_value: SecretStr | None,
         static_value: SecretStr | None,
-        oidc_clients: dict[str, OIDCClientSecret],
         regenerate: bool = False,
     ) -> SecretStr | None:
         """Resolve a single secret.
@@ -653,8 +649,6 @@ class SecretsService:
             Current secret value in Vault, if known.
         static_value
             User-provided static secret value, if any.
-        oidc_clients
-            OpenID Connect client information for this environment.
         regenerate
             Whether to regenerate any generated secrets.
 
@@ -690,8 +684,6 @@ class SecretsService:
                 if not other:
                     return None
                 value = config.generate.generate(other)
-            elif isinstance(config.generate, OIDCClientsGenerateRules):
-                value = config.generate.generate(oidc_clients)
             else:
                 value = config.generate.generate()
         else:
