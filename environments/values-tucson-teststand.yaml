@@ -8,7 +8,7 @@ description: >-
 
 appOfAppsName: "science-platform"
 onepassword:
-  connectUrl: "https://roundtable-dev.lsst.cloud/1password"
+  connectUrl: "https://connect.tu.lsst.org"
   vaultTitle: "RSP tucson-teststand.lsst.codes"
 vaultPathPrefix: "secret/phalanx/tucson-teststand"
 
