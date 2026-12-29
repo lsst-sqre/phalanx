@@ -26,6 +26,7 @@ Guides
    :maxdepth: 2
 
    seal
+   policies
    external
    migration
    temporary
