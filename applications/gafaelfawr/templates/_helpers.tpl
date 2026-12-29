@@ -113,14 +113,9 @@ Common environment variables
       key: "oidc-client-secret"
 {{- end }}
 {{- if .Values.config.oidcServer.enabled }}
-- name: "GAFAELFAWR_OIDC_SERVER_CLIENTS"
-  valueFrom:
-    secretKeyRef:
-      name: "gafaelfawr"
-      key: "oidc-server-secrets"
-{{- if (not .Values.config.oidcServer.issuer) }}
 - name: "GAFAELFAWR_OIDC_SERVER_CLIENT_SUFFIX"
   value: ".clients.{{ .Values.global.host }}"
+{{- if (not .Values.config.oidcServer.issuer) }}
 - name: "GAFAELFAWR_OIDC_SERVER_ISSUER"
   value: {{ .Values.global.baseUrl | quote }}
 {{- end }}
