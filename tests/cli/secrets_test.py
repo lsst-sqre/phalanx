@@ -110,6 +110,15 @@ def test_audit_onepassword_missing(
     data.assert_text_matches(result.output, "secrets/audit-missing")
 
 
+def test_description(data: PhalanxData) -> None:
+    result = run_cli("secrets", "description")
+    assert result.exit_code == 0
+    data.assert_text_matches(result.output, "secrets/description")
+    result = run_cli("secrets", "description", "idfdev")
+    assert result.exit_code == 0
+    data.assert_text_matches(result.output, "secrets/description-idfdev")
+
+
 def test_list(data: PhalanxData) -> None:
     result = run_cli("secrets", "list", "idfdev")
     assert result.exit_code == 0
