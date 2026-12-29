@@ -1,3 +1,9 @@
+# Temporary: test the admin token listing route from the Gafaelfawr
+# t/DM-57253-token-listing branch (lsst-sqre/gafaelfawr#1540).
+image:
+  tag: "t-DM-57253-token-listing"
+  pullPolicy: "Always"
+
 config:
   slackAlerts: false
   updateSchema: true
