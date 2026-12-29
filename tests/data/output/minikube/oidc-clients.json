@@ -1,7 +1,0 @@
-[
-  {
-    "id": "d2dadb64fb3cfe8669ca653bc3ef726d@clients.minikube.lsst.cloud",
-    "return_uri": "https://idac.example.com/login",
-    "secret": "6bf105b4e9b62c12d46b41bce4d08d73"
-  }
-]

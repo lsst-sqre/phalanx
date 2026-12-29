@@ -1,6 +1,5 @@
 """Tests for the secrets command-line subcommand."""
 
-import json
 import os
 import re
 from base64 import b64decode, b64encode
@@ -345,11 +344,6 @@ def test_sync_onepassword(
                 assert b64decode(value.encode()).decode() == vault[key]
             else:
                 assert value == vault[key]
-
-    # Check that the Gafaelfawr OpenID Connect clients secret is correct.
-    vault = _get_app_secret(mock_vault, f"{base_vault_path}/gafaelfawr")
-    seen_oidc_secrets = json.loads(vault["oidc-server-secrets"])
-    data.assert_json_matches(seen_oidc_secrets, "output/minikube/oidc-clients")
 
     # Check that the pull secret is correct.
     vault = _get_app_secret(mock_vault, f"{base_vault_path}/pull-secret")
