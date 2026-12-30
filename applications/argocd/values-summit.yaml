@@ -72,8 +72,7 @@ argo-cd:
     rbac:
       policy.csv: |
         g, k8s-yagan-admins, role:admin
-        g, sqre, role:admin
-
+        g, k8s-squre, role:admin
         g, rsp-summit, role:readonly
 
   server:
