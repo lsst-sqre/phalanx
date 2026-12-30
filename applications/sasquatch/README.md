@@ -27,7 +27,7 @@ Rubin Observatory's telemetry service
 | benchmark.enabled | bool | `false` |  |
 | chronograf.enabled | bool | `true` | Whether to enable Chronograf |
 | chronograf.env | object | See `values.yaml` | Additional environment variables for Chronograf |
-| chronograf.envFromSecret | string | `"sasquatch"` | Name of secret to use. The keys `generic_client_id`, `generic_client_secret`, and `token_secret` should be set. |
+| chronograf.envFromSecret | string | `"sasquatch-chronograf-oidc"` | Name of the Chronograf OIDC secret containing `GENERIC_CLIENT_ID`, `GENERIC_CLIENT_SECRET`, and `TOKEN_SECRET`. |
 | chronograf.image.repository | string | `"docker.io/library/chronograf"` | Docker image to use for Chronograf |
 | chronograf.image.tag | string | `"1.11.7"` | Docker tag to use for Chronograf |
 | chronograf.ingress.className | string | `"nginx"` | Ingress class to use |
