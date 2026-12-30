@@ -8,7 +8,7 @@ description: >-
   It is used as a development environment.
 appOfAppsName: "science-platform"
 onepassword:
-  connectUrl: "https://roundtable-dev.lsst.cloud/1password"
+  connectUrl: "https://connect.dev.lsst.org"
   vaultTitle: "RSP ruka.lsst.codes"  # fix this up later
 vaultPathPrefix: "secret/phalanx/ruka" # and maybe this
 
