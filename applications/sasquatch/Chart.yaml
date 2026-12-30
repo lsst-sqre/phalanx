@@ -32,10 +32,6 @@ dependencies:
   - name: influxdb-users
     condition: influxdb-users.enabled
     version: 1.0.0
-  - name: kafka-connect-manager
-    alias: kafka-connect-manager
-    condition: kafka-connect-manager.enabled
-    version: 1.0.0
   - name: kapacitor
     alias: kapacitor
     condition: kapacitor.enabled
