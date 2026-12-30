@@ -58,10 +58,6 @@ dependencies:
     condition: telegraf.enabled
     version: 1.0.0
   - name: telegraf
-    alias: telegraf-standby
-    condition: telegraf-standby.enabled
-    version: 1.0.0
-  - name: telegraf
     alias: telegraf-local
     condition: telegraf-local.enabled
     version: 1.0.0

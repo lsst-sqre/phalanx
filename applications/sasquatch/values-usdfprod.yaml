@@ -576,9 +576,6 @@ telegraf:
         excludePrefixes: []
         refreshInterval: "300s"
 
-telegraf-standby:
-  enabled: false
-
 kafdrop:
   ingress:
     enabled: true

@@ -122,7 +122,6 @@ Rubin Observatory's telemetry service
 | squareEvents.enabled | bool | `false` | Enable the Square Events subchart with topic and user configurations |
 | strimzi-kafka | object | `{}` |  |
 | tap.enabled | bool | `false` | Whether to enable the tap subchart |
-| telegraf-standby.enabled | bool | `false` | Whether to enable the telegraf-standby subchart |
 | telegraf.enabled | bool | `false` | Whether to enable the telegraf subchart |
 | trickster.config.backends.default.cache_name | string | `"default"` | Name of the cache to use with this backend |
 | trickster.config.backends.default.negative_cache_name | string | `"general"` | Name of the negative cache to use with this backend |
@@ -933,62 +932,3 @@ Rubin Observatory's telemetry service
 | telegraf-local.topicDiscovery.image.repo | string | `"ghcr.io/lsst-sqre/sasquatch"` | Kafka topic discovery sidecar image repository |
 | telegraf-local.topicDiscovery.image.tag | string | `"1.5.0"` | Kafka topic discovery sidecar image tag |
 | telegraf-local.topicDiscovery.resources | object | See `values.yaml` | Kubernetes resources requests and limits for topic discovery sidecars |
-| telegraf-standby.affinity | object | `{}` | Affinity for pod assignment |
-| telegraf-standby.args | list | `[]` | Arguments passed to the Telegraf agent on startup |
-| telegraf-standby.enabled | bool | `false` | Wether Telegraf is enabled |
-| telegraf-standby.env | list | See `values.yaml` | Telegraf agent environment variables |
-| telegraf-standby.envFromSecret | string | `""` | Name of the secret with values to be added to the environment. |
-| telegraf-standby.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy |
-| telegraf-standby.image.repo | string | `"docker.io/library/telegraf"` | Telegraf image repository |
-| telegraf-standby.image.tag | string | The appVersion of the chart | Telegraf image tag |
-| telegraf-standby.imagePullSecrets | list | `[]` | Secret names to use for Docker pulls |
-| telegraf-standby.influxdb.urls | list | `["http://sasquatch-influxdb.sasquatch:8086"]` | URL of the InfluxDB v1 instance to write to |
-| telegraf-standby.kafkaConsumers.test.collection_jitter | string | "0s" | Data collection jitter. This is used to jitter the collection by a random amount. Each plugin will sleep for a random time within jitter before collecting. |
-| telegraf-standby.kafkaConsumers.test.compression_codec | int | 3 | Compression codec. 0 : None, 1 : Gzip, 2 : Snappy, 3 : LZ4, 4 : ZSTD |
-| telegraf-standby.kafkaConsumers.test.consumer_fetch_default | string | "1MB" | Maximum amount of data the server should return for a fetch request. |
-| telegraf-standby.kafkaConsumers.test.data_format | string | `"avro"` | Input data format. Supported values are `avro` and `json_v2`. |
-| telegraf-standby.kafkaConsumers.test.database | string | `""` | Name of the InfluxDB v1 database to write to (required) |
-| telegraf-standby.kafkaConsumers.test.debug | bool | false | Run Telegraf in debug mode. |
-| telegraf-standby.kafkaConsumers.test.enabled | bool | `false` | Enable the Telegraf Kafka consumer. |
-| telegraf-standby.kafkaConsumers.test.fields | list | `[]` | List of Avro fields to be recorded as InfluxDB fields.  If not specified, any Avro field that is not marked as a tag will become an InfluxDB field. |
-| telegraf-standby.kafkaConsumers.test.flush_interval | string | "10s" | Data flushing interval for all outputs. Don’t set this below interval. Maximum flush_interval is flush_interval + flush_jitter |
-| telegraf-standby.kafkaConsumers.test.flush_jitter | string | "0s" | Jitter the flush interval by a random amount. This is primarily to avoid large write spikes for users running a large number of telegraf instances. |
-| telegraf-standby.kafkaConsumers.test.max_processing_time | string | "1s" | Maximum processing time for a single message. |
-| telegraf-standby.kafkaConsumers.test.max_undelivered_messages | int | 10000 | Maximum number of undelivered messages. Should be a multiple of metric_batch_size, setting it too low may never flush the broker's messages. |
-| telegraf-standby.kafkaConsumers.test.measurementRenameRegex | list | `[]` | List of regular expression renames applied to measurement names before writing to InfluxDB. Each entry has a `pattern` and a `replacement`. |
-| telegraf-standby.kafkaConsumers.test.metric_batch_size | int | 1000 | Sends metrics to the output in batches of at most metric_batch_size metrics. |
-| telegraf-standby.kafkaConsumers.test.metric_buffer_limit | int | 100000 | Caches metric_buffer_limit metrics for each output, and flushes this buffer on a successful write. This should be a multiple of metric_batch_size and could not be less than 2 times metric_batch_size. |
-| telegraf-standby.kafkaConsumers.test.offset | string | `"oldest"` | Kafka consumer offset. Possible values are `oldest` and `newest`. |
-| telegraf-standby.kafkaConsumers.test.precision | string | "1us" | Data precision. |
-| telegraf-standby.kafkaConsumers.test.replicaCount | int | `1` | Number of Telegraf Kafka consumer replicas. Increase this value to increase the consumer throughput. |
-| telegraf-standby.kafkaConsumers.test.tags | list | `[]` | List of input fields to be recorded as InfluxDB tags.  The input fields specified as tags will be converted to strings before ingestion into InfluxDB. |
-| telegraf-standby.kafkaConsumers.test.timestamp_field | string | `"private_efdStamp"` | Input field to be used as the InfluxDB timestamp (optional).  If unspecified or set to the empty string, Telegraf will use the time it received the measurement. |
-| telegraf-standby.kafkaConsumers.test.timestamp_format | string | `"unix"` | Timestamp format. Possible values are `unix` (the default if unset) a timestamp in seconds since the Unix epoch, `unix_ms` (milliseconds), `unix_us` (microsseconds), or `unix_ns` (nanoseconds). |
-| telegraf-standby.kafkaConsumers.test.topicDiscovery.enabled | bool | `false` | Discover Kafka topics dynamically for this consumer. When enabled, topicRegexps is ignored. |
-| telegraf-standby.kafkaConsumers.test.topicDiscovery.excludePrefixes | list | `[]` | Case-sensitive literal topic prefixes to exclude. Exclusions take precedence over inclusions. |
-| telegraf-standby.kafkaConsumers.test.topicDiscovery.includePrefixes | list | `[]` | Case-sensitive literal topic prefixes to include. A topic matching any prefix is included. |
-| telegraf-standby.kafkaConsumers.test.topicDiscovery.refreshInterval | string | `"30s"` | How often to refresh the discovered Kafka topic list. This must be a positive number followed by `s`, `m`, or `h`. |
-| telegraf-standby.kafkaConsumers.test.topicRegexps | list | `[".*Test"]` | List of regular expressions to specify the Kafka topics consumed by this agent. |
-| telegraf-standby.kafkaConsumers.test.union_field_separator | string | `""` | Union field separator: if a single Avro field is flattened into more than one InfluxDB field (e.g. an array `a`, with four members, would yield `a0`, `a1`, `a2`, `a3`; if the field separator were `_`, these would be `a_0`...`a_3`. |
-| telegraf-standby.kafkaConsumers.test.union_mode | string | `"nullable"` | Union mode: this can be one of `flatten`, `nullable`, or `any`. See `values.yaml` for extensive discussion. |
-| telegraf-standby.kafkaConsumers.test_json_v2.compression_codec | int | `3` |  |
-| telegraf-standby.kafkaConsumers.test_json_v2.data_format | string | `"json_v2"` |  |
-| telegraf-standby.kafkaConsumers.test_json_v2.database | string | `""` |  |
-| telegraf-standby.kafkaConsumers.test_json_v2.enabled | bool | `false` |  |
-| telegraf-standby.kafkaConsumers.test_json_v2.offset | string | `"oldest"` |  |
-| telegraf-standby.kafkaConsumers.test_json_v2.replicaCount | int | `1` |  |
-| telegraf-standby.kafkaConsumers.test_json_v2.tags[0] | string | `"tag"` |  |
-| telegraf-standby.kafkaConsumers.test_json_v2.timestamp_field | string | `"timestamp"` |  |
-| telegraf-standby.kafkaConsumers.test_json_v2.timestamp_format | string | `"unix"` |  |
-| telegraf-standby.kafkaConsumers.test_json_v2.topicRegexps[0] | string | `".*JsonV2Test"` |  |
-| telegraf-standby.kafkaVersion | string | `"4.0.0"` |  |
-| telegraf-standby.nodeSelector | object | `{}` | Node labels for pod assignment |
-| telegraf-standby.podAnnotations | object | `{}` | Annotations for the Telegraf pods |
-| telegraf-standby.podLabels | object | `{}` | Labels for the Telegraf pods |
-| telegraf-standby.registry.url | string | `"http://sasquatch-schema-registry.sasquatch:8081"` | Schema Registry URL |
-| telegraf-standby.resources | object | See `values.yaml` | Kubernetes resources requests and limits |
-| telegraf-standby.tolerations | list | `[]` | Tolerations for pod assignment |
-| telegraf-standby.topicDiscovery.image.pullPolicy | string | `"IfNotPresent"` | Kafka topic discovery sidecar image pull policy |
-| telegraf-standby.topicDiscovery.image.repo | string | `"ghcr.io/lsst-sqre/sasquatch"` | Kafka topic discovery sidecar image repository |
-| telegraf-standby.topicDiscovery.image.tag | string | `"1.5.0"` | Kafka topic discovery sidecar image tag |
-| telegraf-standby.topicDiscovery.resources | object | See `values.yaml` | Kubernetes resources requests and limits for topic discovery sidecars |
