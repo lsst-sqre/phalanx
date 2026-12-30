@@ -74,8 +74,6 @@ strimzi-kafka:
     enabled: true
     storage:
       size: 500Gi
-  connect:
-    enabled: true
 
 schema-registry:
   enabled: true

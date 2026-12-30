@@ -94,11 +94,6 @@ strimzi-kafka:
       enabled: true
     telegraf:
       enabled: true
-  connect:
-    enabled: true
-    config:
-      key.converter: org.apache.kafka.connect.json.JsonConverter
-      key.converter.schemas.enable: false
   cruiseControl:
     enabled: true
     metricsConfig:
