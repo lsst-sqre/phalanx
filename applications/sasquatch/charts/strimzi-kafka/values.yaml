@@ -337,45 +337,6 @@ kafkaExporter:
       memory: 1Gi
       cpu: 2
 
-connect:
-  # -- Enable Kafka Connect
-  enabled: false
-
-  # -- Custom strimzi-kafka image with connector plugins used by sasquatch
-  image: ghcr.io/lsst-sqre/strimzi-0.47.0-kafka-4.0.0:tickets-DM-43491
-
-  # -- Number of Kafka Connect replicas to run
-  replicas: 3
-
-  config:
-    # -- Set the converter for the message ke
-    key.converter: io.confluent.connect.avro.AvroConverter
-
-    # -- Enable converted schemas for the message key
-    key.converter.schemas.enable: true
-
-    # -- URL for the schema registry
-    key.converter.schema.registry.url: http://sasquatch-schema-registry.sasquatch:8081
-
-    # -- Converter for the message value
-    value.converter: io.confluent.connect.avro.AvroConverter
-
-    # -- Enable converted schemas for the message value
-    value.converter.schemas.enable: true
-
-    # -- URL for the schema registry
-    value.converter.schema.registry.url: http://sasquatch-schema-registry.sasquatch:8081
-
-  # -- Kubernetes requests and limits for Kafka Connect
-  # @default -- See `values.yaml`
-  resources:
-    requests:
-      memory: 2Gi
-      cpu: 1
-    limits:
-      memory: 4Gi
-      cpu: 2
-
 registry:
   ingress:
     # -- Whether to enable an ingress for the Schema Registry

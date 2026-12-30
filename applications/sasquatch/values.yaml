@@ -197,16 +197,8 @@ influxdb-users:
   # -- Whether to enable management of additional InfluxDB users
   enabled: false
 
-kafka-connect-manager:
-  # -- Whether to enable the Kafka Connect Manager
-  enabled: false
-
 telegraf:
   # -- Whether to enable the telegraf subchart
-  enabled: false
-
-telegraf-standby:
-  # -- Whether to enable the telegraf-standby subchart
   enabled: false
 
 rest-proxy:

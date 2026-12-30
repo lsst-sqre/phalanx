@@ -17,8 +17,6 @@ strimzi-kafka:
     storage:
       size: 100Gi
       storageClassName: "premium-rwo"
-  connect:
-    enabled: false
   mirrormaker2:
     enabled: false
 

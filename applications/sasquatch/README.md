@@ -92,7 +92,6 @@ Rubin Observatory's telemetry service
 | kafdrop-remote.kafka.topicPrefixes | string | None, must be set if enabled | Prefixes of the remote topics kafdrop-remote has access to. |
 | kafdrop-remote.kafka.user | string | `"kafdrop-remote"` | Kafka user to use for kafdrop-remote |
 | kafdrop.enabled | bool | `true` | Whether to enable the kafdrop subchart |
-| kafka-connect-manager.enabled | bool | `false` | Whether to enable the Kafka Connect Manager |
 | kapacitor.enabled | bool | `true` | Whether to enable Kapacitor |
 | kapacitor.envVars | object | See `values.yaml` | Additional environment variables to set |
 | kapacitor.existingSecret | string | `"sasquatch"` | Use `influxdb-user` and `influxdb-password` keys from this secret |
@@ -123,7 +122,6 @@ Rubin Observatory's telemetry service
 | squareEvents.enabled | bool | `false` | Enable the Square Events subchart with topic and user configurations |
 | strimzi-kafka | object | `{}` |  |
 | tap.enabled | bool | `false` | Whether to enable the tap subchart |
-| telegraf-standby.enabled | bool | `false` | Whether to enable the telegraf-standby subchart |
 | telegraf.enabled | bool | `false` | Whether to enable the telegraf subchart |
 | trickster.config.backends.default.cache_name | string | `"default"` | Name of the cache to use with this backend |
 | trickster.config.backends.default.negative_cache_name | string | `"general"` | Name of the negative cache to use with this backend |
@@ -646,63 +644,6 @@ Rubin Observatory's telemetry service
 | kafdrop-remote.service.annotations | object | `{}` | Additional annotations to add to the service |
 | kafdrop-remote.service.port | int | `9000` | Service port |
 | kafdrop-remote.tolerations | list | `[]` | Tolerations configuration |
-| kafka-connect-manager.cluster.name | string | `"sasquatch"` | Name used for the Kafka cluster, and used by Strimzi for many annotations |
-| kafka-connect-manager.enabled | bool | `false` | Whether to enable Kafka Connect Manager |
-| kafka-connect-manager.env.kafkaBrokerUrl | string | `"sasquatch-kafka-bootstrap.sasquatch:9092"` | Kafka broker URL |
-| kafka-connect-manager.env.kafkaConnectUrl | string | `"http://sasquatch-connect-api.sasquatch:8083"` | Kafka connnect URL |
-| kafka-connect-manager.env.kafkaUsername | string | `"kafka-connect-manager"` | Username for SASL authentication |
-| kafka-connect-manager.image.pullPolicy | string | `"IfNotPresent"` | Pull policy for Kafka Connect Manager |
-| kafka-connect-manager.image.repository | string | `"ghcr.io/lsst-sqre/kafkaconnect"` | Docker image to use for Kafka Connect Manager |
-| kafka-connect-manager.image.tag | string | `"1.3.1"` | Docker tag to use for Kafka Connect Manager |
-| kafka-connect-manager.influxdbSink.autoUpdate | bool | `true` | Whether to check for new Kafka topics |
-| kafka-connect-manager.influxdbSink.checkInterval | string | `"15000"` | The interval, in milliseconds, to check for new topics and update the connector |
-| kafka-connect-manager.influxdbSink.connectInfluxDb | string | `"efd"` | InfluxDB database to write to |
-| kafka-connect-manager.influxdbSink.connectInfluxErrorPolicy | string | `"NOOP"` | Error policy, see connector documetation for details |
-| kafka-connect-manager.influxdbSink.connectInfluxMaxRetries | string | `"10"` | The maximum number of times a message is retried |
-| kafka-connect-manager.influxdbSink.connectInfluxRetryInterval | string | `"60000"` | The interval, in milliseconds, between retries. Only valid when the connectInfluxErrorPolicy is set to `RETRY`. |
-| kafka-connect-manager.influxdbSink.connectInfluxUrl | string | `"http://sasquatch-influxdb.sasquatch:8086"` | InfluxDB URL |
-| kafka-connect-manager.influxdbSink.connectProgressEnabled | bool | `false` | Enables the output for how many records have been processed |
-| kafka-connect-manager.influxdbSink.connectors | object | See `values.yaml` | Connector instances to deploy. See `example` for the fields that can be set. |
-| kafka-connect-manager.influxdbSink.excludedTopicsRegex | string | `""` | Regex to exclude topics from the list of selected topics from Kafka |
-| kafka-connect-manager.influxdbSink.tasksMax | int | `1` | Maxium number of tasks to run the connector |
-| kafka-connect-manager.influxdbSink.timestamp | string | `"private_efdStamp"` | Timestamp field to be used as the InfluxDB time. If not specified use `sys_time()`. |
-| kafka-connect-manager.jdbcSink.autoCreate | string | `"true"` | Whether to automatically create the destination table |
-| kafka-connect-manager.jdbcSink.autoEvolve | string | `"false"` | Whether to automatically add columns in the table schema |
-| kafka-connect-manager.jdbcSink.batchSize | string | `"3000"` | Specifies how many records to attempt to batch together for insertion into the destination table |
-| kafka-connect-manager.jdbcSink.connectionUrl | string | `"jdbc:postgresql://localhost:5432/mydb"` | Database connection URL |
-| kafka-connect-manager.jdbcSink.dbTimezone | string | `"UTC"` | Name of the JDBC timezone that should be used in the connector when inserting time-based values |
-| kafka-connect-manager.jdbcSink.enabled | bool | `false` | Whether the JDBC Sink connector is deployed |
-| kafka-connect-manager.jdbcSink.insertMode | string | `"insert"` | The insertion mode to use. Supported modes are: `insert`, `upsert` and `update`. |
-| kafka-connect-manager.jdbcSink.maxRetries | string | `"10"` | The maximum number of times to retry on errors before failing the task |
-| kafka-connect-manager.jdbcSink.name | string | `"postgres-sink"` | Name of the connector to create |
-| kafka-connect-manager.jdbcSink.retryBackoffMs | string | `"3000"` | The time in milliseconds to wait following an error before a retry attempt is made |
-| kafka-connect-manager.jdbcSink.tableNameFormat | string | `"${topic}"` | A format string for the destination table name |
-| kafka-connect-manager.jdbcSink.tasksMax | string | `"10"` | Number of Kafka Connect tasks |
-| kafka-connect-manager.jdbcSink.topicRegex | string | `".*"` | Regex for selecting topics |
-| kafka-connect-manager.s3Sink.behaviorOnNullValues | string | `"fail"` | How to handle records with a null value (for example, Kafka tombstone records). Valid options are `ignore` and `fail`. |
-| kafka-connect-manager.s3Sink.checkInterval | string | `"15000"` | The interval, in milliseconds, to check for new topics and update the connector |
-| kafka-connect-manager.s3Sink.enabled | bool | `false` | Whether the Amazon S3 Sink connector is deployed |
-| kafka-connect-manager.s3Sink.excludedTopicRegex | string | `""` | Regex to exclude topics from the list of selected topics from Kafka |
-| kafka-connect-manager.s3Sink.flushSize | string | `"1000"` | Number of records written to store before invoking file commits |
-| kafka-connect-manager.s3Sink.locale | string | `"en-US"` | The locale to use when partitioning with TimeBasedPartitioner |
-| kafka-connect-manager.s3Sink.name | string | `"s3-sink"` | Name of the connector to create |
-| kafka-connect-manager.s3Sink.partitionDurationMs | string | `"3600000"` | The duration of a partition in milliseconds, used by TimeBasedPartitioner. Default is 1h for an hourly based partitioner |
-| kafka-connect-manager.s3Sink.pathFormat | string | `"'year'=YYYY/'month'=MM/'day'=dd/'hour'=HH"` | Pattern used to format the path in the S3 object name |
-| kafka-connect-manager.s3Sink.rotateIntervalMs | string | `"600000"` | The time interval in milliseconds to invoke file commits. Set to 10 minutes by default |
-| kafka-connect-manager.s3Sink.s3BucketName | string | `""` | S3 bucket name. The bucket must already exist at the s3 provider |
-| kafka-connect-manager.s3Sink.s3PartRetries | int | `3` | Maximum number of retry attempts for failed requests. Zero means no retries. |
-| kafka-connect-manager.s3Sink.s3PartSize | int | `5242880` | The part size in S3 multi-part uploads. Valid values: [5242880,…,2147483647] |
-| kafka-connect-manager.s3Sink.s3Region | string | `"us-east-1"` | S3 region |
-| kafka-connect-manager.s3Sink.s3RetryBackoffMs | int | `200` | How long to wait in milliseconds before attempting the first retry of a failed S3 request |
-| kafka-connect-manager.s3Sink.s3SchemaCompatibility | string | `"NONE"` | S3 schema compatibility |
-| kafka-connect-manager.s3Sink.schemaCacheConfig | int | `5000` | The size of the schema cache used in the Avro converter |
-| kafka-connect-manager.s3Sink.storeUrl | string | `""` | The object storage connection URL, for non-AWS s3 providers |
-| kafka-connect-manager.s3Sink.tasksMax | int | `1` | Number of Kafka Connect tasks |
-| kafka-connect-manager.s3Sink.timestampExtractor | string | `"Record"` | The extractor determines how to obtain a timestamp from each record |
-| kafka-connect-manager.s3Sink.timestampField | string | `""` | The record field to be used as timestamp by the timestamp extractor. Only applies if timestampExtractor is set to RecordField. |
-| kafka-connect-manager.s3Sink.timezone | string | `"UTC"` | The timezone to use when partitioning with TimeBasedPartitioner |
-| kafka-connect-manager.s3Sink.topicsDir | string | `"topics"` | Top level directory to store the data ingested from Kafka |
-| kafka-connect-manager.s3Sink.topicsRegex | string | `".*"` | Regex to select topics from Kafka |
 | kapacitor.affinity | object | None, must be set if you want to control pod affinity | Affinity for pod assignment |
 | kapacitor.namespaceOverride | string | `""` | Override the deployment namespace |
 | kapacitor.override_config.toml | string | None, must be specified if you want to override default. | If specified, replace pod config with this TOML |
@@ -792,16 +733,6 @@ Rubin Observatory's telemetry service
 | strimzi-kafka.brokerMigration.tolerations | list | `[]` | Tolerations for Kafka broker pod assignment |
 | strimzi-kafka.cluster.monitorLabel | object | `{}` | Site wide label required for gathering Prometheus metrics if they are enabled |
 | strimzi-kafka.cluster.name | string | `"sasquatch"` | Name used for the Kafka cluster, and used by Strimzi for many annotations |
-| strimzi-kafka.connect.config."key.converter" | string | `"io.confluent.connect.avro.AvroConverter"` | Set the converter for the message ke |
-| strimzi-kafka.connect.config."key.converter.schema.registry.url" | string | `"http://sasquatch-schema-registry.sasquatch:8081"` | URL for the schema registry |
-| strimzi-kafka.connect.config."key.converter.schemas.enable" | bool | `true` | Enable converted schemas for the message key |
-| strimzi-kafka.connect.config."value.converter" | string | `"io.confluent.connect.avro.AvroConverter"` | Converter for the message value |
-| strimzi-kafka.connect.config."value.converter.schema.registry.url" | string | `"http://sasquatch-schema-registry.sasquatch:8081"` | URL for the schema registry |
-| strimzi-kafka.connect.config."value.converter.schemas.enable" | bool | `true` | Enable converted schemas for the message value |
-| strimzi-kafka.connect.enabled | bool | `false` | Enable Kafka Connect |
-| strimzi-kafka.connect.image | string | `"ghcr.io/lsst-sqre/strimzi-0.47.0-kafka-4.0.0:tickets-DM-43491"` | Custom strimzi-kafka image with connector plugins used by sasquatch |
-| strimzi-kafka.connect.replicas | int | `3` | Number of Kafka Connect replicas to run |
-| strimzi-kafka.connect.resources | object | See `values.yaml` | Kubernetes requests and limits for Kafka Connect |
 | strimzi-kafka.controller.affinity | object | `{"podAntiAffinity":{"requiredDuringSchedulingIgnoredDuringExecution":[{"labelSelector":{"matchExpressions":[{"key":"strimzi.io/pool-name","operator":"In","values":["controller"]}]},"topologyKey":"kubernetes.io/hostname"}]}}` | Affinity for controller pod assignment |
 | strimzi-kafka.controller.backup | bool | `false` | Whether to label the controller PVCs for backup by k8up, enabled on the summit and base environments |
 | strimzi-kafka.controller.enabled | bool | `false` | Enable node pool for the kafka controllers |
@@ -991,62 +922,3 @@ Rubin Observatory's telemetry service
 | telegraf-local.topicDiscovery.image.repo | string | `"ghcr.io/lsst-sqre/sasquatch"` | Kafka topic discovery sidecar image repository |
 | telegraf-local.topicDiscovery.image.tag | string | `"1.5.0"` | Kafka topic discovery sidecar image tag |
 | telegraf-local.topicDiscovery.resources | object | See `values.yaml` | Kubernetes resources requests and limits for topic discovery sidecars |
-| telegraf-standby.affinity | object | `{}` | Affinity for pod assignment |
-| telegraf-standby.args | list | `[]` | Arguments passed to the Telegraf agent on startup |
-| telegraf-standby.enabled | bool | `false` | Wether Telegraf is enabled |
-| telegraf-standby.env | list | See `values.yaml` | Telegraf agent environment variables |
-| telegraf-standby.envFromSecret | string | `""` | Name of the secret with values to be added to the environment. |
-| telegraf-standby.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy |
-| telegraf-standby.image.repo | string | `"docker.io/library/telegraf"` | Telegraf image repository |
-| telegraf-standby.image.tag | string | The appVersion of the chart | Telegraf image tag |
-| telegraf-standby.imagePullSecrets | list | `[]` | Secret names to use for Docker pulls |
-| telegraf-standby.influxdb.urls | list | `["http://sasquatch-influxdb.sasquatch:8086"]` | URL of the InfluxDB v1 instance to write to |
-| telegraf-standby.kafkaConsumers.test.collection_jitter | string | "0s" | Data collection jitter. This is used to jitter the collection by a random amount. Each plugin will sleep for a random time within jitter before collecting. |
-| telegraf-standby.kafkaConsumers.test.compression_codec | int | 3 | Compression codec. 0 : None, 1 : Gzip, 2 : Snappy, 3 : LZ4, 4 : ZSTD |
-| telegraf-standby.kafkaConsumers.test.consumer_fetch_default | string | "1MB" | Maximum amount of data the server should return for a fetch request. |
-| telegraf-standby.kafkaConsumers.test.data_format | string | `"avro"` | Input data format. Supported values are `avro` and `json_v2`. |
-| telegraf-standby.kafkaConsumers.test.database | string | `""` | Name of the InfluxDB v1 database to write to (required) |
-| telegraf-standby.kafkaConsumers.test.debug | bool | false | Run Telegraf in debug mode. |
-| telegraf-standby.kafkaConsumers.test.enabled | bool | `false` | Enable the Telegraf Kafka consumer. |
-| telegraf-standby.kafkaConsumers.test.fields | list | `[]` | List of Avro fields to be recorded as InfluxDB fields.  If not specified, any Avro field that is not marked as a tag will become an InfluxDB field. |
-| telegraf-standby.kafkaConsumers.test.flush_interval | string | "10s" | Data flushing interval for all outputs. Don’t set this below interval. Maximum flush_interval is flush_interval + flush_jitter |
-| telegraf-standby.kafkaConsumers.test.flush_jitter | string | "0s" | Jitter the flush interval by a random amount. This is primarily to avoid large write spikes for users running a large number of telegraf instances. |
-| telegraf-standby.kafkaConsumers.test.max_processing_time | string | "1s" | Maximum processing time for a single message. |
-| telegraf-standby.kafkaConsumers.test.max_undelivered_messages | int | 10000 | Maximum number of undelivered messages. Should be a multiple of metric_batch_size, setting it too low may never flush the broker's messages. |
-| telegraf-standby.kafkaConsumers.test.measurementRenameRegex | list | `[]` | List of regular expression renames applied to measurement names before writing to InfluxDB. Each entry has a `pattern` and a `replacement`. |
-| telegraf-standby.kafkaConsumers.test.metric_batch_size | int | 1000 | Sends metrics to the output in batches of at most metric_batch_size metrics. |
-| telegraf-standby.kafkaConsumers.test.metric_buffer_limit | int | 100000 | Caches metric_buffer_limit metrics for each output, and flushes this buffer on a successful write. This should be a multiple of metric_batch_size and could not be less than 2 times metric_batch_size. |
-| telegraf-standby.kafkaConsumers.test.offset | string | `"oldest"` | Kafka consumer offset. Possible values are `oldest` and `newest`. |
-| telegraf-standby.kafkaConsumers.test.precision | string | "1us" | Data precision. |
-| telegraf-standby.kafkaConsumers.test.replicaCount | int | `1` | Number of Telegraf Kafka consumer replicas. Increase this value to increase the consumer throughput. |
-| telegraf-standby.kafkaConsumers.test.tags | list | `[]` | List of input fields to be recorded as InfluxDB tags.  The input fields specified as tags will be converted to strings before ingestion into InfluxDB. |
-| telegraf-standby.kafkaConsumers.test.timestamp_field | string | `"private_efdStamp"` | Input field to be used as the InfluxDB timestamp (optional).  If unspecified or set to the empty string, Telegraf will use the time it received the measurement. |
-| telegraf-standby.kafkaConsumers.test.timestamp_format | string | `"unix"` | Timestamp format. Possible values are `unix` (the default if unset) a timestamp in seconds since the Unix epoch, `unix_ms` (milliseconds), `unix_us` (microsseconds), or `unix_ns` (nanoseconds). |
-| telegraf-standby.kafkaConsumers.test.topicDiscovery.enabled | bool | `false` | Discover Kafka topics dynamically for this consumer. When enabled, topicRegexps is ignored. |
-| telegraf-standby.kafkaConsumers.test.topicDiscovery.excludePrefixes | list | `[]` | Case-sensitive literal topic prefixes to exclude. Exclusions take precedence over inclusions. |
-| telegraf-standby.kafkaConsumers.test.topicDiscovery.includePrefixes | list | `[]` | Case-sensitive literal topic prefixes to include. A topic matching any prefix is included. |
-| telegraf-standby.kafkaConsumers.test.topicDiscovery.refreshInterval | string | `"30s"` | How often to refresh the discovered Kafka topic list. This must be a positive number followed by `s`, `m`, or `h`. |
-| telegraf-standby.kafkaConsumers.test.topicRegexps | list | `[".*Test"]` | List of regular expressions to specify the Kafka topics consumed by this agent. |
-| telegraf-standby.kafkaConsumers.test.union_field_separator | string | `""` | Union field separator: if a single Avro field is flattened into more than one InfluxDB field (e.g. an array `a`, with four members, would yield `a0`, `a1`, `a2`, `a3`; if the field separator were `_`, these would be `a_0`...`a_3`. |
-| telegraf-standby.kafkaConsumers.test.union_mode | string | `"nullable"` | Union mode: this can be one of `flatten`, `nullable`, or `any`. See `values.yaml` for extensive discussion. |
-| telegraf-standby.kafkaConsumers.test_json_v2.compression_codec | int | `3` |  |
-| telegraf-standby.kafkaConsumers.test_json_v2.data_format | string | `"json_v2"` |  |
-| telegraf-standby.kafkaConsumers.test_json_v2.database | string | `""` |  |
-| telegraf-standby.kafkaConsumers.test_json_v2.enabled | bool | `false` |  |
-| telegraf-standby.kafkaConsumers.test_json_v2.offset | string | `"oldest"` |  |
-| telegraf-standby.kafkaConsumers.test_json_v2.replicaCount | int | `1` |  |
-| telegraf-standby.kafkaConsumers.test_json_v2.tags[0] | string | `"tag"` |  |
-| telegraf-standby.kafkaConsumers.test_json_v2.timestamp_field | string | `"timestamp"` |  |
-| telegraf-standby.kafkaConsumers.test_json_v2.timestamp_format | string | `"unix"` |  |
-| telegraf-standby.kafkaConsumers.test_json_v2.topicRegexps[0] | string | `".*JsonV2Test"` |  |
-| telegraf-standby.kafkaVersion | string | `"4.0.0"` |  |
-| telegraf-standby.nodeSelector | object | `{}` | Node labels for pod assignment |
-| telegraf-standby.podAnnotations | object | `{}` | Annotations for the Telegraf pods |
-| telegraf-standby.podLabels | object | `{}` | Labels for the Telegraf pods |
-| telegraf-standby.registry.url | string | `"http://sasquatch-schema-registry.sasquatch:8081"` | Schema Registry URL |
-| telegraf-standby.resources | object | See `values.yaml` | Kubernetes resources requests and limits |
-| telegraf-standby.tolerations | list | `[]` | Tolerations for pod assignment |
-| telegraf-standby.topicDiscovery.image.pullPolicy | string | `"IfNotPresent"` | Kafka topic discovery sidecar image pull policy |
-| telegraf-standby.topicDiscovery.image.repo | string | `"ghcr.io/lsst-sqre/sasquatch"` | Kafka topic discovery sidecar image repository |
-| telegraf-standby.topicDiscovery.image.tag | string | `"1.5.0"` | Kafka topic discovery sidecar image tag |
-| telegraf-standby.topicDiscovery.resources | object | See `values.yaml` | Kubernetes resources requests and limits for topic discovery sidecars |

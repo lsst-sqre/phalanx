@@ -88,8 +88,6 @@ strimzi-kafka:
       enabled: true
     telegraf:
       enabled: true
-  connect:
-    enabled: false
   cruiseControl:
     enabled: true
     metricsConfig:
