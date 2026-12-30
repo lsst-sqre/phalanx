@@ -9,7 +9,7 @@ description: >-
 
 appOfAppsName: "science-platform"
 onepassword:
-  connectUrl: "https://roundtable.lsst.cloud/1password"
+  connectUrl: "https://connect.ls.lsst.org"
   vaultTitle: "RSP dac-lsp.lsst.codes"
 vaultPathPrefix: "secret/phalanx/lonko"
 
