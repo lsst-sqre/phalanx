@@ -424,7 +424,7 @@ class KubernetesStorage:
             "--namespace",
             service.namespace,
             "--timeout",
-            "5m",
+            "8m",
         )
 
     def wait_for_resource_no_finalizers(
@@ -445,7 +445,7 @@ class KubernetesStorage:
         ResourceNoFinalizersTimeoutError
             The associated finalizers are not removed after waiting.
         """
-        timeout_seconds = 60 * 5  # 5 minutes
+        timeout_seconds = 60 * 8  # 8 minutes
         wait_seconds = 5
         retries = ceil(timeout_seconds / wait_seconds)
 

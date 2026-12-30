@@ -213,7 +213,7 @@ class ArgoCDStorage:
         self,
         application: str,
         *,
-        timeout: timedelta = timedelta(minutes=2),
+        timeout: timedelta = timedelta(minutes=8),
         kind: str | None = None,
     ) -> None:
         """Sync all or part of a specific Argo CD application.
