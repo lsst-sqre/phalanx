@@ -394,7 +394,7 @@ class HelmStorage:
         environment: str,
         values: dict[str, str],
         *,
-        timeout: timedelta = timedelta(minutes=4),
+        timeout: timedelta = timedelta(minutes=8),
     ) -> None:
         """Install or upgrade an application using Helm.
 
