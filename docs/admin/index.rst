@@ -29,6 +29,7 @@ Administrators operate infrastructure, manage secrets, and are involved in the d
    sync-argo-cd
    secrets/index
    application-branch
+   renaming
    set-quotas
    data-release
 

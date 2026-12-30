@@ -11,8 +11,8 @@ config:
   updateSchema: true
 
   oidc:
-    clientId: "rsp-ruka"
-    audience: "rsp-ruka"
+    clientId: "rsp-base-dev"
+    audience: "rsp-base-dev"
     loginUrl: "https://keycloak.ls.lsst.org/realms/master/protocol/openid-connect/auth"
     tokenUrl: "https://keycloak.ls.lsst.org/realms/master/protocol/openid-connect/token"
     issuer: "https://keycloak.ls.lsst.org/realms/master"
