@@ -75,57 +75,11 @@ influxdb-users:
           databases:
             - name: lsst.square.metrics
               privilege: READ
-    - name: influxdb-enterprise
-      hostname: sasquatch-influxdb-enterprise-data
-      users:
-        - username: sasquatch
-          passwordSecretRef:
-            name: sasquatch
-            key: influxdb-sasquatch-password
-          databases:
-            - name: lsst.square.metrics
-              privilege: READ
-            - name: efd
-              privilege: READ
-
-influxdb-enterprise:
-  enabled: true
-  image:
-    tag: 1.12.4
-  license:
-    secret:
-      name: sasquatch
-      key: influxdb-enterprise-license
-  meta:
-    ingress:
-      enabled: true
-      hostname: data-dev.lsst.cloud
-    persistence:
-      enabled: true
-      accessMode: ReadWriteOnce
-      size: 16Gi
-    sharedSecret:
-      secret:
-        name: sasquatch
-        key: influxdb-enterprise-shared-secret
-  data:
-    replicas: 2
-    config:
-      antiEntropy:
-        enabled: true
-    ingress:
-      enabled: true
-      hostname: data-dev.lsst.cloud
-    persistence:
-      enabled: true
-      accessMode: ReadWriteOnce
-      size: 1Ti
 
 telegraf:
   enabled: true
   influxdb:
     urls:
-      - "http://sasquatch-influxdb-enterprise-data.sasquatch:8086"
       - "http://sasquatch-influxdb.sasquatch:8086"
   kafkaConsumers:
     example:
@@ -239,9 +193,6 @@ backup:
     - name: "kapacitor"
       enabled: true
       retentionDays: 3
-    - name: "influxdb-enterprise-incremental"
-      enabled: true
-      bind: sasquatch-influxdb-enterprise-meta
     - name: "influxdb-oss-full"
       enabled: true
       retentionDays: 3
