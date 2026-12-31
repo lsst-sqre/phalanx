@@ -1,13 +1,4 @@
 strimzi-kafka:
-  mirrormaker2:
-    enabled: false
-    source:
-      bootstrapServer: sasquatch-summit-kafka-bootstrap.lsst.codes:9094
-      topicsPattern: "lsst.sal.*, registry-schemas"
-    replication:
-      policy:
-        separator: "."
-        class: "org.apache.kafka.connect.mirror.DefaultReplicationPolicy"
   cluster:
     monitorLabel:
       lsst.io/monitor: "true"
@@ -90,8 +81,6 @@ strimzi-kafka:
         memory: 128Gi
         cpu: 32
   users:
-    replicator:
-      enabled: true
     telegraf:
       enabled: true
   cruiseControl:

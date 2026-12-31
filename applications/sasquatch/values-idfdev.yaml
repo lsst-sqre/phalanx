@@ -24,8 +24,6 @@ strimzi-kafka:
           loadBalancerIP: "34.45.111.124"
           host: sasquatch-dev-kafka-2.lsst.cloud
   users:
-    replicator:
-      enabled: true
     telegraf:
       enabled: true
   controller:
