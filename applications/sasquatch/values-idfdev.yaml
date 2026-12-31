@@ -257,11 +257,10 @@ tap:
 ppdbtap:
   enabled: true
 
-# Send alerts to squadcast
 kapacitor:
   enabled: true
   squadcast:
-    enabled: true
+    enabled: false
 
 grafana:
   enabled: true
