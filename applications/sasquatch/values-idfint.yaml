@@ -111,14 +111,7 @@ kafdrop:
     enabled: true
 
 rest-proxy:
-  enabled: true
-  ingress:
-    enabled: true
-  kafka:
-    topicPrefixes:
-      - lsst.example
-      - lsst.backpack
-      - lsst.benchmark
+  enabled: false
 
 chronograf:
   ingress:
