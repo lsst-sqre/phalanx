@@ -32,6 +32,18 @@ data:
     {{- else if eq .Values.uws.type "external" -}}
       {{- $uwsUrl = printf "jdbc:postgresql://%s:%v/%s" .Values.uws.external.host .Values.uws.external.port .Values.uws.database -}}
     {{- end }}
+
+    {{- /* With IAM authentication, Cloud SQL users are the service account */ -}}
+    {{- $tsUser := .Values.tapSchema.username -}}
+    {{- $uwsUser := .Values.uws.username -}}
+    {{- if .Values.cloudsql.iamAuth -}}
+      {{- if eq .Values.tapSchema.type "cloudsql" -}}
+        {{- $tsUser = include "cadc-tap.iamUsername" . -}}
+      {{- end -}}
+      {{- if eq .Values.uws.type "cloudsql" -}}
+        {{- $uwsUser = include "cadc-tap.iamUsername" . -}}
+      {{- end -}}
+    {{- end }}
     # tomcat connector
     tomcat.connector.connectionTimeout=20000
     tomcat.connector.keepAliveTimeout=120000
@@ -45,7 +57,7 @@ data:
 
     # tap_schema database: jdbc/tapschemauser and
     # jdbc/tapadm are the same connection, different pools.
-    tapschemauser.username={{ .Values.tapSchema.username }}
+    tapschemauser.username={{ $tsUser }}
     tapschemauser.driverClassName={{ $tsDriver }}
     tapschemauser.url={{ $tsUrl }}
     tapschemauser.maxActive={{ .Values.tapSchema.tapschemauser.maxActive }}
@@ -59,7 +71,7 @@ data:
     tap.url=jdbc:postgresql://{{ .Values.config.pg.host }}/{{ .Values.config.pg.database }}
     tap.maxActive=100
     {{- else }}
-    tap.username={{ .Values.tapSchema.username }}
+    tap.username={{ $tsUser }}
     tap.driverClassName={{ $tsDriver }}
     tap.url={{ $tsUrl }}
     tap.maxActive={{ .Values.tapSchema.tapuser.maxActive }}
@@ -68,7 +80,7 @@ data:
     tapuser.maxActive={{ .Values.tapSchema.tapuser.maxActive }}
 
     # jdbc/uws
-    uws.username={{ .Values.uws.username }}
+    uws.username={{ $uwsUser }}
     uws.driverClassName=org.postgresql.Driver
     uws.url={{ $uwsUrl }}
     uws.maxActive={{ .Values.uws.maxActive }}

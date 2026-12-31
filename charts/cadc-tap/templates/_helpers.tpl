@@ -73,6 +73,16 @@ Validate database type is one of the allowed values.
 {{- end -}}
 
 {{/*
+IAM database username of the Cloud SQL service account.
+*/}}
+{{- define "cadc-tap.iamUsername" -}}
+  {{- if not .Values.cloudsql.enabled -}}
+    {{- fail "cloudsql.iamAuth requires cloudsql.enabled" -}}
+  {{- end -}}
+  {{- required "cloudsql.serviceAccount must be set to a valid Google service account" .Values.cloudsql.serviceAccount | trimSuffix ".gserviceaccount.com" -}}
+{{- end -}}
+
+{{/*
 Generate Cloud SQL proxy init container if needed.
 */}}
 {{- define "cadc-tap.cloudSqlProxyContainer" -}}
@@ -83,6 +93,9 @@ Generate Cloud SQL proxy init container if needed.
     - "-ip_address_types=PRIVATE"
     - "-log_debug_stdout=true"
     - "-structured_logs=true"
+    {{- if .Values.cloudsql.iamAuth }}
+    - "-enable_iam_login"
+    {{- end }}
     - "-instances={{ required "cloudsql.instanceConnectionName must be specified" .Values.cloudsql.instanceConnectionName }}=tcp:5432"
   image: "{{ .Values.cloudsql.image.repository }}:{{ .Values.cloudsql.image.tag }}"
   imagePullPolicy: {{ .Values.cloudsql.image.pullPolicy | quote }}

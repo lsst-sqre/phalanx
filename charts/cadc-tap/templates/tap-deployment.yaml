@@ -163,7 +163,11 @@ spec:
                   name: "cadc-tap"
                   key: "pgpassword"
             {{- end }}
-            {{- if .Values.tapSchema.useVaultPassword }}
+            {{- if and .Values.cloudsql.iamAuth (eq .Values.tapSchema.type "cloudsql") }}
+            # Ignored, Cloud SQL Auth Proxy logs in with IAM
+            - name: "TAP_SCHEMA_PASSWORD"
+              value: "unused"
+            {{- else if .Values.tapSchema.useVaultPassword }}
             - name: "TAP_SCHEMA_PASSWORD"
               valueFrom:
                 secretKeyRef:
@@ -173,7 +177,10 @@ spec:
             - name: "TAP_SCHEMA_PASSWORD"
               value: "{{ .Values.tapSchema.password }}"
             {{- end }}
-            {{- if .Values.uws.useVaultPassword }}
+            {{- if and .Values.cloudsql.iamAuth (eq .Values.uws.type "cloudsql") }}
+            - name: "UWS_DB_PASSWORD"
+              value: "unused"
+            {{- else if .Values.uws.useVaultPassword }}
             - name: "UWS_DB_PASSWORD"
               valueFrom:
                 secretKeyRef:

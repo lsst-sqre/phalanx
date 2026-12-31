@@ -55,6 +55,10 @@ cloudsql:
     # -- Pull policy for Cloud SQL Auth Proxy images
     pullPolicy: "IfNotPresent"
 
+  # -- Log in to the database as `cloudsql.serviceAccount` using IAM
+  # authentication instead of a password. Requires `cloudsql.enabled`.
+  iamAuth: false
+
   # -- Instance connection name for a Cloud SQL PostgreSQL instance
   # @default -- None, must be set if Cloud SQL is used
   instanceConnectionName: null

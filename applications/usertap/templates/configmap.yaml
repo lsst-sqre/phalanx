@@ -1,3 +1,10 @@
+{{- $iamUser := "" }}
+{{- if .Values.cloudsql.iamAuth }}
+{{- if not .Values.cloudsql.enabled }}
+{{- fail "cloudsql.iamAuth requires cloudsql.enabled" }}
+{{- end }}
+{{- $iamUser = required "cloudsql.serviceAccount must be set" .Values.cloudsql.serviceAccount | trimSuffix ".gserviceaccount.com" }}
+{{- end }}
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -56,19 +63,19 @@ data:
     tomcat.connector.proxyPort=443
 
     org.opencadc.youcat.tapadm.maxActive=1
-    org.opencadc.youcat.tapadm.username={{ .Values.youcat.tapadm.username }}
+    org.opencadc.youcat.tapadm.username={{ $iamUser | default .Values.youcat.tapadm.username }}
     # Set from an env var
     # org.opencadc.youcat.tapadm.password=
     org.opencadc.youcat.tapadm.url={{ .Values.youcat.tapadm.url }}
 
     org.opencadc.youcat.tapuser.maxActive=1
-    org.opencadc.youcat.tapuser.username={{ .Values.youcat.tapuser.username }}
+    org.opencadc.youcat.tapuser.username={{ $iamUser | default .Values.youcat.tapuser.username }}
     # Set from an env var
     # org.opencadc.youcat.tapuser.password=
     org.opencadc.youcat.tapuser.url={{ .Values.youcat.tapuser.url }}
 
     org.opencadc.youcat.uws.maxActive=1
-    org.opencadc.youcat.uws.username={{ .Values.youcat.uws.username}}
+    org.opencadc.youcat.uws.username={{ $iamUser | default .Values.youcat.uws.username }}
     # Set from an env var
     # org.opencadc.youcat.uws.password=
     org.opencadc.youcat.uws.url={{ .Values.youcat.uws.url }}

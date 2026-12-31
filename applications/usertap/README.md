@@ -7,6 +7,7 @@ YouCat instance for storing and managing user-created tables
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | cloudsql.enabled | bool | `false` | Enable the Cloud SQL Auth Proxy sidecar, used with Cloud SQL databases on Google Cloud |
+| cloudsql.iamAuth | bool | `false` | Log in to the database as `cloudsql.serviceAccount` using IAM authentication instead of a password. Requires `cloudsql.enabled`. |
 | cloudsql.image.pullPolicy | string | `"IfNotPresent"` | Pull policy for Cloud SQL Auth Proxy images |
 | cloudsql.image.repository | string | `"gcr.io/cloudsql-docker/gce-proxy"` | Cloud SQL Auth Proxy image to use |
 | cloudsql.image.tag | string | `"1.38.7"` | Cloud SQL Auth Proxy tag to use |
