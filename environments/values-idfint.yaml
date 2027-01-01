@@ -30,7 +30,7 @@ applications:
   ghostwriter: true
   gke: true
   google-cloud-observability: true
-  herald: true
+  herald: false
   hips: true
   hoverdrive: true
   mobu: true
@@ -38,7 +38,7 @@ applications:
   nublado: true
   portal: true
   ppdbtap: true
-  qserv-kafka: true
+  qserv-kafka: false
   rubin-rag: true
   sasquatch-backpack: true
   sasquatch: true
@@ -49,7 +49,7 @@ applications:
   strimzi-access-operator: true
   strimzi-registry-operator: true
   strimzi: true
-  tap: true
+  tap: false
   times-square: true
   vo-cutouts: true
   wobbly: true
